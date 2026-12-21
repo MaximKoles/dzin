@@ -328,7 +328,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .listedit span{display:inline-flex; align-items:center; gap:6px; background:var(--accent-soft); border-radius:999px; padding:4px 10px; font-size:12.5px; margin:0 6px 6px 0; color:var(--ink)}
   .listedit button{border:none; background:none; color:var(--muted); cursor:pointer; font-size:13px; padding:0 2px}
   .addline{display:flex; gap:8px; margin-top:8px}
-  .addline input{flex:1; border:1px solid var(--line); border-radius:var(--r-sm); padding:7px 10px; font-size:13px; background:var(--card); color:var(--ink)}
+  .addline input{flex:1; min-width:0; border:1px solid var(--line); border-radius:var(--r-sm); padding:7px 10px; font-size:13px; background:var(--card); color:var(--ink)}
   .btn{background:var(--btn-bg); color:var(--btn-ink); border:none; border-radius:999px; padding:11px 16px; font-size:13.5px; font-weight:700; cursor:pointer; transition:transform var(--tr-fast), filter var(--tr-fast)}
   .btn.light{background:var(--btn-light-bg); color:var(--btn-light-ink); border:1px solid var(--line); box-shadow:0 2px 8px rgba(26,29,34,.06)}
   .btn.wide{width:100%}
@@ -642,6 +642,47 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .update-status.ok{color:var(--green)}
   .update-status.err{color:var(--red)}
   @media (max-width:360px){ .addline .btn{padding:8px 10px; font-size:12px} }
+  /* ── SVG-иконки вместо эмодзи, крупные элементы редактирования и защита от зума на iOS ── */
+  svg.bi{width:16px; height:16px; flex:none; vertical-align:-3px; margin-right:6px}
+  .btn>svg{width:16px; height:16px; flex:none; vertical-align:-3px; margin-right:6px}
+  .hero .btn.primary svg.bi{width:17px; height:17px}
+  .typetoggle button svg.bi{width:17px; height:17px; vertical-align:-3px; margin-right:5px}
+  .pickchip svg{width:14px; height:14px; flex:none}
+  .pwa-x svg{width:15px; height:15px; display:block}
+  #toast>svg{width:15px; height:15px; margin-right:7px; vertical-align:-3px}
+  .install-card-line svg{width:15px; height:15px; vertical-align:-2px; margin-left:4px; color:var(--green)}
+  .hintico{display:inline-block; width:13px; height:13px; vertical-align:-2px; margin:0 1px}
+  .listedit button svg{width:14px; height:14px; display:block}
+  /* на сенсорных экранах поля не меньше 16px — иначе iOS Safari зумит страницу при фокусе */
+  @media (hover: none), (pointer: coarse){
+    .txt, .sel, .addline input, .inlineadd input, .row input[type=number], .daterow input, #op-search, .listedit .ren-inp, .prokey-input{font-size:16px}
+    /* удобное редактирование справочников с телефона: крупные чипы, кнопки и поля */
+    .listedit{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:2px}
+    .listedit span{font-size:14.5px; line-height:1.2; padding:4px 4px 4px 14px; min-height:46px; gap:2px; margin:0}
+    .listedit button{min-width:38px; min-height:38px; border-radius:10px; padding:0}
+    .listedit button svg{width:17px; height:17px}
+    .listedit button.ren{background:rgba(26,29,34,.05)}
+    .listedit button.delc{color:var(--red); background:rgba(194,54,54,.07)}
+    .listedit .ren-inp{font-size:16px; min-height:42px; width:150px; padding:6px 10px}
+    .listedit .rename-row{padding:3px 4px 3px 8px; gap:2px}
+    .rename-row button{min-width:38px; min-height:38px}
+    .addline{gap:8px; margin-top:10px}
+    .addline input{min-height:46px; padding:10px 12px}
+    .addline .btn{min-height:46px; padding:10px 14px; font-size:14px}
+    .addline .btn svg.bi{width:16px; height:16px; margin-right:2px}
+    .chips .chip{min-height:38px; padding:8px 14px; font-size:13.5px}
+    .row input[type=number]{min-height:42px; width:110px}
+    .daterow input{min-height:38px; padding:6px 10px}
+    .sel{min-height:46px; padding:10px 12px}
+    .txt{min-height:44px; padding:10px 12px}
+    textarea.txt{min-height:76px}
+    .inlineadd input{min-height:44px; padding:10px 12px}
+    .inlineadd .btn{min-height:44px; padding:10px 12px; font-size:13px}
+    .prokey-input{min-height:44px}
+    #op-search{min-height:42px; padding:10px 12px}
+    #update-btn{min-height:38px; padding:8px 14px !important; font-size:13px !important}
+    .row .btn{padding:8px 14px !important; font-size:13px !important}
+  }
 </style>
 </head>
 <body>
@@ -674,8 +715,8 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <div class="goalline" id="goal-line"><span>Цель месяца</span><span id="goal-val">—</span></div>
       </div>
       <div id="fabs">
-        <button id="fab-inc" onclick="openEntry('income')">＋ Приход</button>
-        <button id="fab-exp" onclick="openEntry('expense')">− Расход</button>
+        <button id="fab-inc" onclick="openEntry('income')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Приход</button>
+        <button id="fab-exp" onclick="openEntry('expense')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Расход</button>
       </div>
       <div class="card homepie" id="home-pie-card">
         <h2 class="h2row">Доли прихода <span id="home-pie-range"></span></h2>
@@ -695,7 +736,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
           </svg>
           <div class="big">Начните с первой записи</div>
           <p>Записывайте доходы и расходы за 10 секунд: сумма — обязательно, тип, клиент и источник — по желанию. Сводка и аналитика соберутся сами. Данные остаются на вашем устройстве.</p>
-          <button class="btn wide primary" onclick="openEntry()">＋ Записать первую операцию</button>
+          <button class="btn wide primary" onclick="openEntry()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Записать первую операцию</button>
           <div style="height:8px"></div>
           <button class="btn light wide" onclick="loadDemo()">Посмотреть на демо-данных</button>
           <div class="hero-demo-note">Пример за 4 месяца — удаляется одной кнопкой</div>
@@ -748,7 +789,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
             <div class="chips" id="client-sort-chips"></div>
             <div style="height:12px"></div>
           </div>
-          <div class="addline" style="margin-top:0; margin-bottom:10px"><input id="new-cli-page" placeholder="Имя нового клиента"><button class="btn" onclick="addClientPage()">＋ Добавить</button></div>
+          <div class="addline" style="margin-top:0; margin-bottom:10px"><input id="new-cli-page" placeholder="Имя нового клиента"><button class="btn" onclick="addClientPage()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить</button></div>
           <div id="cli-list"></div>
         </div>
         <div class="card">
@@ -805,30 +846,30 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     <div class="wrap">
       <div class="card" id="card-refs">
         <h2>Мои типы и источники</h2>
-        <div class="card-intro">Замените примеры на свои — это займёт минуту. Нажмите ✕, чтобы убрать лишнее, ✎ — чтобы переименовать, и добавьте свои варианты.</div>
+        <div class="card-intro">Замените примеры на свои — это займёт минуту. Нажмите <svg class="hintico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> чтобы убрать лишнее, <svg class="hintico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> — чтобы переименовать, и добавьте свои варианты.</div>
         <div class="subdir">
           <h3>Типы дохода</h3>
           <div class="fldhint">За что вы получаете деньги — например, «Консультация» или «Сайт».</div>
           <div class="listedit" id="lst-srv"></div>
-          <div class="addline"><input id="new-srv" placeholder="Новый тип дохода" maxlength="40"><button class="btn" onclick="addItem('services','new-srv')">＋ Добавить</button></div>
+          <div class="addline"><input id="new-srv" placeholder="Новый тип дохода" maxlength="40"><button class="btn" onclick="addItem('services','new-srv')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить</button></div>
         </div>
         <div class="subdir">
           <h3>Источники дохода</h3>
           <div class="fldhint">Откуда приходят клиенты — например, «Соцсети» или «Рекомендации».</div>
           <div class="listedit" id="lst-src"></div>
-          <div class="addline"><input id="new-src" placeholder="Новый источник" maxlength="40"><button class="btn" onclick="addItem('sources','new-src')">＋ Добавить</button></div>
+          <div class="addline"><input id="new-src" placeholder="Новый источник" maxlength="40"><button class="btn" onclick="addItem('sources','new-src')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить</button></div>
         </div>
         <div class="subdir">
           <h3>Категории расходов</h3>
           <div class="fldhint">На что вы тратите — например, «Реклама» или «Подписки».</div>
           <div class="listedit" id="lst-cat"></div>
-          <div class="addline"><input id="new-cat" placeholder="Новая категория" maxlength="40"><button class="btn" onclick="addItem('categories','new-cat')">＋ Добавить</button></div>
+          <div class="addline"><input id="new-cat" placeholder="Новая категория" maxlength="40"><button class="btn" onclick="addItem('categories','new-cat')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить</button></div>
         </div>
         <div class="subdir">
           <h3>Теги-значки</h3>
           <div class="fldhint">Необязательные метки для записей — например, «Срочно» или «Постоянный клиент».</div>
           <div class="listedit" id="lst-tag"></div>
-          <div class="addline"><input id="new-tag" placeholder="Новый тег" maxlength="24"><button class="btn" onclick="addItem('tags','new-tag')">＋ Добавить</button></div>
+          <div class="addline"><input id="new-tag" placeholder="Новый тег" maxlength="24"><button class="btn" onclick="addItem('tags','new-tag')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Добавить</button></div>
         </div>
       </div>
       <div class="card">
@@ -845,7 +886,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <div class="chips" id="theme-chips"></div>
         <div style="height:4px"></div>
         <div class="row" style="border-bottom:none"><span>Звук монетки при записи дохода</span><button id="sound-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="setSound(!S.sound)">Вкл</button></div>
-        <div class="row" style="border-bottom:none"><span>Кнопка «− Расход» на главной</span><button id="expfab-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="setExpFab(S.showExpFab===false)">Вкл</button></div>
+        <div class="row" style="border-bottom:none"><span>Кнопка «Расход» на главной</span><button id="expfab-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="setExpFab(S.showExpFab===false)">Вкл</button></div>
       </div>
       <div class="card" id="pro-settings-card">
         <h2>Дзынь Pro</h2>
@@ -854,21 +895,21 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div class="card">
         <h2>Данные</h2>
-        <button class="btn light wide" onclick="backupAll()">🛡 Скачать копию записей (файл)</button>
+        <button class="btn light wide" onclick="backupAll()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.8 3.4 7.8 8 9 4.6-1.2 8-4.2 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Скачать копию записей (файл)</button>
         <div style="height:8px"></div>
-        <button class="btn light wide" onclick="restoreBackup()">⤴ Восстановить из копии…</button>
+        <button class="btn light wide" onclick="restoreBackup()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Восстановить из копии…</button>
         <input type="file" id="restore-file" accept=".json,application/json" style="display:none">
         <div style="height:8px"></div>
-        <button class="btn wide" onclick="importTableCSV()">⬆ Импорт из CSV (Google Таблица или экспорт Дзынь)</button>
+        <button class="btn wide" onclick="importTableCSV()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Импорт из CSV (Google Таблица или экспорт Дзынь)</button>
         <input type="file" id="import-file" accept=".csv,text/csv" style="display:none">
         <div style="height:8px"></div>
-        <button class="btn light wide" onclick="exportCSV()">⬇ Экспорт операций в CSV/Excel</button>
+        <button class="btn light wide" onclick="exportCSV()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Экспорт операций в CSV/Excel</button>
         <div style="height:8px"></div>
-        <button class="btn light wide" onclick="loadDemo()">↺ Загрузить демо-данные (заменит текущие)</button>
+        <button class="btn light wide" onclick="loadDemo()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>Загрузить демо-данные (заменит текущие)</button>
         <div style="height:8px"></div>
-        <button id="demo-clear-btn" class="btn light wide" style="display:none" onclick="clearDemo()">✕ Удалить демо-данные (свои записи останутся)</button>
+        <button id="demo-clear-btn" class="btn light wide" style="display:none" onclick="clearDemo()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Удалить демо-данные (свои записи останутся)</button>
         <div id="demo-clear-gap" style="height:8px; display:none"></div>
-        <button class="btn light wide" style="color:var(--red)" onclick="clearAll()">🗑 Очистить все данные</button>
+        <button class="btn light wide" style="color:var(--red)" onclick="clearAll()"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Очистить все данные</button>
         <div style="height:10px"></div>
         <div class="about" style="font-size:11.5px">Копия — один файл со всеми данными (записи, клиенты, настройки): им переносятся на новый телефон. CSV — только операции для Excel. Удалённое можно вернуть: в течение 6 секунд — кнопкой «Вернуть» во всплывающем сообщении, в любой момент — в корзине ниже.<br><b>Важно:</b> данные хранятся в браузере (IndexedDB + localStorage). Очистка данных браузера или смена устройства без резервной копии удалит записи — скачивайте копию регулярно. Импорт из CSV не ограничен лимитом бесплатной версии.</div>
       </div>
@@ -883,7 +924,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div class="card">
         <h2>О приложении</h2>
-        <div class="about"><b>Дзынь · v3.3.3</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
+        <div class="about"><b>Дзынь · v3.3.4</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
         <div style="height:10px"></div>
         <button id="update-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="checkUpdates()">Проверить обновления</button>
         <div class="update-status" id="update-status"></div>
@@ -906,8 +947,8 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       <div class="sheet-body">
       <h3><span id="mtitle">Новая запись</span></h3>
       <div class="typetoggle">
-        <button id="tt-inc" class="on inc" onclick="setType('income')">＋ Приход</button>
-        <button id="tt-exp" onclick="setType('expense')">− Расход</button>
+        <button id="tt-inc" class="on inc" onclick="setType('income')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Приход</button>
+        <button id="tt-exp" onclick="setType('expense')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>Расход</button>
       </div>
       <div class="daterow topdate"><span>Дата операции</span><input type="date" id="op-date"></div>
       <div class="moneyfield" id="amount-box">
@@ -1003,7 +1044,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <ol class="steps">
           <li id="start-step-install"><b>Установите Дзынь на рабочий стол.</b> <span id="start-install-hint"></span> <button type="button" class="linkbtn" onclick="closeStartModal();openInstallSheet()">Как установить</button></li>
           <li><b>Удалите демо-данные.</b> Кнопка ниже — свои записи останутся, демо-записи не считаются в лимит.</li>
-          <li><b>Создайте первую запись.</b> Нажмите «＋ Приход» или «− Расход».</li>
+          <li><b>Создайте первую запись.</b> Нажмите «Приход» или «Расход».</li>
         </ol>
       </div>
       <div style="height:14px"></div>
@@ -1031,7 +1072,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.3';
+const APP_VERSION='v3.3.4';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -1457,7 +1498,7 @@ function renderHome(){
   const list=document.getElementById('op-list'); list.innerHTML='';
   const ops=monthOps(k).filter(o=>(!filterSrv||o.service===filterSrv)&&(!filterSrc||o.kind===filterSrc)&&(!filterTag||o.tags.includes(filterTag))
     &&(!q||[o.service,o.client,o.kind,o.comment,(o.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))).sort(byDesc);
-  if(!ops.length){list.innerHTML=emptyHTML(S.ops.length?(hasF?'Ничего не найдено в этом месяце по выбранным фильтрам':'В '+monthLabel(k)+' пока нет операций'):'Операций пока нет — нажмите «＋ Приход»')}
+  if(!ops.length){list.innerHTML=emptyHTML(S.ops.length?(hasF?'Ничего не найдено в этом месяце по выбранным фильтрам':'В '+monthLabel(k)+' пока нет операций'):'Операций пока нет — нажмите «Приход»')}
   ops.forEach(o=>list.insertAdjacentHTML('beforeend',opRowHTML(o,true)));
   renderHomePie(k);
 }
@@ -1499,7 +1540,7 @@ function renderBackupHint(){
   if(!backupDue()){el.style.display='none'; el.innerHTML=''; return;}
   el.innerHTML='<div class="backup-strip"><div><b>Сохраните копию записей.</b> Один файл со всеми записями — пригодится, если почистите браузер или смените телефон.</div>'
     +'<button class="backup-btn" onclick="backupAll()">Скачать копию</button>'
-    +'<button class="pwa-x" title="Скрыть на 3 дня" aria-label="Скрыть на 3 дня" onclick="snoozeBackupHint()">✕</button></div>';
+    +'<button class="pwa-x" title="Скрыть на 3 дня" aria-label="Скрыть на 3 дня" onclick="snoozeBackupHint()">'+ICO.x+'</button></div>';
   el.style.display='block';
 }
 function snoozeBackupHint(){S.backupSnoozeUntil=Date.now()+3*24*60*60*1000; persist(); renderBackupHint();}
@@ -1561,7 +1602,17 @@ const ICO={
   edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.2 4.8a2 2 0 0 1 2.8 2.8L7.9 18.9 4 20Z"/><path d="M13.6 7.4l3 3"/></svg>',
   dup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 5.5v-1a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/></svg>',
   add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.8 3.4 7.8 8 9 4.6-1.2 8-4.2 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  restore:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>'
 };
 
 /* строка операции: withClient — показывать имя клиента (на главной).
@@ -1667,12 +1718,12 @@ function showClientCard(){
     +'<div style="height:6px"></div>'
     +'<button class="btn light wide" onclick="saveClientNote()">Сохранить комментарий</button>'
     +'<div style="height:10px"></div>'
-    +'<button class="btn wide" onclick="openEntry(\'income\',curClient)">＋ Записать для клиента</button>'
+    +'<button class="btn wide" onclick="openEntry(\'income\',curClient)">'+ICO.plus+' Записать для клиента</button>'
     +'<div style="height:6px"></div>'
-    +'<button class="btn light wide" onclick="renameClientForm()">✎ Переименовать</button>'
+    +'<button class="btn light wide" onclick="renameClientForm()">'+ICO.edit+' Переименовать</button>'
     +'<div id="rename-box" style="display:none" class="addline"><input id="rename-inp" class="txt"><button class="btn" onclick="renameClientSave()">OK</button></div>'
     +'<div style="height:6px"></div>'
-    +'<button class="btn light wide" style="color:var(--red)" onclick="deleteClient()">🗑 Удалить клиента</button>'
+    +'<button class="btn light wide" style="color:var(--red)" onclick="deleteClient()">'+ICO.trash+' Удалить клиента</button>'
     +'</div>'
     +'<div class="card"><h2>История операций</h2><div id="cli-ops">'
     +(ops.length?ops.map(o=>opRowHTML(o,false)).join(''):emptyHTML('У клиента пока нет операций'))
@@ -2082,16 +2133,16 @@ function renderSettings(){
         const w=document.createElement('span'); w.className='rename-row';
         const inp=document.createElement('input'); inp.className='ren-inp'; inp.id='rename-inp'; inp.value=x; inp.maxLength=40;
         inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); saveRename()} else if(e.key==='Escape'){e.preventDefault(); cancelRename()}};
-        const ok=document.createElement('button'); ok.type='button'; ok.className='ok'; ok.textContent='✓'; ok.title='Сохранить'; ok.setAttribute('aria-label','Сохранить название'); ok.onclick=saveRename;
-        const no=document.createElement('button'); no.type='button'; no.textContent='✕'; no.title='Отмена'; no.setAttribute('aria-label','Отмена'); no.onclick=cancelRename;
+        const ok=document.createElement('button'); ok.type='button'; ok.className='ok'; ok.innerHTML=ICO.check; ok.title='Сохранить'; ok.setAttribute('aria-label','Сохранить название'); ok.onclick=saveRename;
+        const no=document.createElement('button'); no.type='button'; no.innerHTML=ICO.x; no.title='Отмена'; no.setAttribute('aria-label','Отмена'); no.onclick=cancelRename;
         w.appendChild(inp); w.appendChild(ok); w.appendChild(no); box.appendChild(w); return;
       }
       const sp=document.createElement('span');
       sp.appendChild(document.createTextNode(x));
       const r=document.createElement('button'); r.type='button'; r.className='ren'; r.title='переименовать'; r.setAttribute('aria-label','Переименовать «'+x+'»');
-      r.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+      r.innerHTML=ICO.edit;
       r.onclick=()=>startRename(key,i);
-      const b=document.createElement('button'); b.type='button'; b.textContent='✕'; b.title='удалить'; b.setAttribute('aria-label','Удалить «'+x+'»');
+      const b=document.createElement('button'); b.type='button'; b.className='delc'; b.innerHTML=ICO.x; b.title='удалить'; b.setAttribute('aria-label','Удалить «'+x+'»');
       b.onclick=()=>deleteListItem(key,i);
       sp.appendChild(r); sp.appendChild(b); box.appendChild(sp);
     });
@@ -2100,7 +2151,7 @@ function renderSettings(){
 function setGoal(v){const n=Math.max(0,Math.round(+v||0)); S.goal=n; persist(); renderHome(); toast(n?'Цель обновлена':'Цель сброшена')}
 function setLimit(v){const n=Math.max(1,Math.round(+v||1)); S.limit=n; persist(); renderHome(); toast('Лимит обновлён: '+n+'/мес')}
 function setExpFab(v){S.showExpFab=!!v; persist(); renderHome(); renderSettings();
-  toast(v?'Кнопка «− Расход» показывается':'Кнопка «− Расход» скрыта — на главной только «＋ Приход»')}
+  toast(v?'Кнопка «Расход» показывается':'Кнопка «Расход» скрыта — на главной только «Приход»')}
 function limitInfo(k){
   const key=k||curMonth||monthKeyNow(), u=usedForDate(key+'-01'), left=Math.max(0,FREE_LIMIT-u);
   const buy=document.getElementById('lm-buy'), keyBtn=document.getElementById('lm-key'), closeBtn=document.getElementById('lm-close');
@@ -2264,11 +2315,11 @@ function drawSelects(){
   /* по умолчанию — прочерк; «последний источник» больше не подставляется; последний пункт — добавить свой */
   ss.innerHTML='<option value="">—</option>'
     +S.sources.map(x=>'<option'+(entry.pick===x?' selected':'')+'>'+esc(x)+'</option>').join('')
-    +'<option value="__add__">＋ Добавить свой источник…</option>';
+    +'<option value="__add__">+ Добавить свой источник…</option>';
   const sc=document.getElementById('sel-cat');
   sc.innerHTML='<option value="">—</option>'
     +S.categories.map(x=>'<option'+(entry.type==='expense'&&entry.pick===x?' selected':'')+'>'+esc(x)+'</option>').join('')
-    +'<option value="__add__">＋ Добавить свою категорию…</option>';
+    +'<option value="__add__">+ Добавить свою категорию…</option>';
 }
 /* свои типы, источники и категории прямо из формы записи */
 const INLINE_ADD={
@@ -2331,7 +2382,7 @@ function drawServiceChips(){
   mk('','—');
   if(entry.service&&!S.services.includes(entry.service))mk(entry.service,entry.service);
   S.services.forEach(s=>mk(s,s));
-  const add=document.createElement('button'); add.type='button'; add.className='pickchip addchip'; add.textContent='＋ Свой тип…';
+  const add=document.createElement('button'); add.type='button'; add.className='pickchip addchip'; add.innerHTML=ICO.plus+' Свой тип…';
   add.onclick=()=>openInlineAdd('service'); box.appendChild(add);
 }
 function drawTagChips(){
@@ -2483,7 +2534,7 @@ function restoreTrash(id){
   removePrepayFeature();
   persist(); renderAll();
   if(document.getElementById('scr-settings').style.display==='block')renderSettings();
-  toast('Восстановлено ✓');
+  toast('✓ Восстановлено');
 }
 function renderTrashCard(){
   const el=document.getElementById('trash-list'); if(!el)return;
@@ -2827,7 +2878,8 @@ let toastTimer=null;
 const COIN_SVG='<svg class="tico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="10" r="6.5" fill="#1FBF8F"/><circle cx="9" cy="10" r="3.9" stroke="#FFFFFF" stroke-width="1.1"/><path d="M16.2 7a5.4 5.4 0 0 1 0 6" stroke="#17A67A" stroke-width="1.5" stroke-linecap="round"/></svg>';
 function hideToast(){const t=document.getElementById('toast'); clearTimeout(toastTimer); if(t){t.classList.remove('show'); t.innerHTML='';}}
 function toast(msg,coin,action){const t=document.getElementById('toast');
-  t.innerHTML=(coin?COIN_SVG:'')+esc(msg)+(action?' <button class="tact">'+esc(action.label)+'</button>':'');
+  const msgHtml=esc(msg).replace(/^✓\s*/, ICO.check+' ');
+  t.innerHTML=(coin?COIN_SVG:'')+msgHtml+(action?' <button class="tact">'+esc(action.label)+'</button>':'');
   t.classList.remove('coin'); if(coin){void t.offsetWidth; t.classList.add('coin')}
   t.classList.add('show');
   clearTimeout(toastTimer);
@@ -2923,7 +2975,7 @@ function renderPwaHint(){
   if(installEvt){
     el.innerHTML='<div class="pwa-strip"><div>Поставьте Дзынь на рабочий стол — запуск с иконки, без адресной строки</div>'
       +'<button class="pwa-btn" onclick="doInstall()">Установить</button>'
-      +'<button class="pwa-x" title="Скрыть на 7 дней" aria-label="Скрыть" onclick="dismissPwaHint()">✕</button></div>';
+      +'<button class="pwa-x" title="Скрыть на 7 дней" aria-label="Скрыть" onclick="dismissPwaHint()">'+ICO.x+'</button></div>';
     el.style.display='block'; return;
   }
   let txt='';
@@ -2934,7 +2986,7 @@ function renderPwaHint(){
   else return;
   el.innerHTML='<div class="pwa-strip"><div>'+txt+'</div>'
     +'<button class="pwa-btn" onclick="openInstallSheet()">Как установить</button>'
-    +'<button class="pwa-x" title="Скрыть на 7 дней" aria-label="Скрыть" onclick="dismissPwaHint()">✕</button></div>';
+    +'<button class="pwa-x" title="Скрыть на 7 дней" aria-label="Скрыть" onclick="dismissPwaHint()">'+ICO.x+'</button></div>';
   el.style.display='block';
 }
 function dismissPwaHint(){try{localStorage.setItem('dzin_pwa_hint_until',String(Date.now()+7*24*60*60*1000))}catch(e){}; renderPwaHint();}
@@ -3007,7 +3059,7 @@ function renderInstallCard(){
   const el=document.getElementById('install-card-body'); if(!el)return;
   const env=detectEnv();
   if(isInstalled()){
-    el.innerHTML='<div class="install-card-line"><b>Дзынь установлена ✓</b> Вы открыли её с рабочего стола — всё готово.</div>';
+    el.innerHTML='<div class="install-card-line"><b>Дзынь установлена '+ICO.check+'</b> Вы открыли её с рабочего стола — всё готово.</div>';
     return;
   }
   el.innerHTML='<div class="install-card-line">'+(env.mobile
