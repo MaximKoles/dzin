@@ -13,65 +13,60 @@
 <meta property="og:image" content="https://maximkoles.github.io/dzin/icon-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon-192.png">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
     --accent:#1FBF8F; --accent-deep:#0E7A55; --accent-soft:#E6F7F0;
     --ink:#1A1D22; --muted:#5C6671; --bg:#F7F8FA; --card:#FFFFFF;
-    --line:#E6E9EF; --track:#ECEEF2; --dark:#14181F; --dark-2:#1C222B;
-    --warn-bg:#FEF5DC; --warn-ink:#7A5200;
-    --shadow:0 2px 6px rgba(26,29,34,.04), 0 22px 46px -16px rgba(26,29,34,.16);
+    --line:#E6E9EF; --track:#ECEEF2; --dark:#1A1D22; --warn-bg:#FEF5DC; --warn-ink:#7A5200;
+    --shadow:0 2px 6px rgba(26,29,34,.04), 0 18px 40px -14px rgba(26,29,34,.14);
     --shadow-soft:0 2px 10px rgba(26,29,34,.06);
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden}
   a{color:var(--accent-deep)}
   .wrap{max-width:1120px; margin:0 auto; padding:0 22px}
+  .kicker{font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-deep); margin-bottom:14px}
   /* header */
-  header{position:fixed; top:0; left:0; right:0; z-index:40; transition:background .3s ease, border-color .3s ease, backdrop-filter .3s ease; border-bottom:1px solid transparent}
-  header.scrolled{background:rgba(247,248,250,.9); backdrop-filter:blur(12px); border-color:rgba(230,233,239,.9)}
-  .head{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0}
+  header{position:fixed; top:0; left:0; right:0; z-index:30; background:rgba(247,248,250,.82); backdrop-filter:blur(12px); border-bottom:1px solid rgba(230,233,239,.7)}
+  .head{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
   .brand svg{width:34px; height:32px; flex:none}
   .brand b{font-size:19px; letter-spacing:-.2px; display:block; line-height:1.05}
   .brand span{font-size:11.5px; color:var(--muted); display:block}
-  nav{display:flex; align-items:center; gap:20px; font-size:13.5px; font-weight:600}
-  nav a{color:var(--muted); text-decoration:none}
+  nav{display:flex; align-items:center; gap:22px; font-size:13.5px; font-weight:600}
+  nav a{color:var(--muted); text-decoration:none; transition:color .2s}
   nav a:hover{color:var(--ink)}
   .nav-cta{background:var(--ink); color:#fff !important; padding:9px 16px; border-radius:999px; font-weight:800}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:14px 24px; font-size:15px; font-weight:800; text-decoration:none; border:none; cursor:pointer; transition:transform .12s ease, filter .12s ease}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:14px 24px; font-size:15px; font-weight:800; text-decoration:none; border:none; cursor:pointer; transition:transform .15s ease, filter .15s ease}
   .btn:hover{filter:brightness(1.06)}
   .btn:active{transform:scale(.98)}
   .btn.primary{background:linear-gradient(135deg,#25CB93 0%,#0EA46F 100%); color:#fff; box-shadow:0 12px 26px -8px rgba(14,164,111,.6)}
   .btn.dark{background:var(--ink); color:#fff}
   .btn.light{background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
-  .btn.ghost-light{background:#fff; color:var(--ink)}
-  /* motion */
-  .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .9s cubic-bezier(.16,1,.3,1)}
-  .reveal.visible{opacity:1; transform:none}
-  .w{display:inline-block; overflow:hidden; vertical-align:top; padding-bottom:.08em; margin-bottom:-.08em}
-  .wi{display:inline-block; transform:translateY(112%); opacity:0; transition:transform .95s cubic-bezier(.16,1,.3,1), opacity .7s ease; transition-delay:calc(var(--i,0)*55ms)}
-  .split-ready.in .wi{transform:translateY(0); opacity:1}
   /* hero */
-  .hero{min-height:100vh; display:flex; align-items:center; padding:120px 0 70px; position:relative; overflow:hidden}
-  .hero-bg{position:absolute; inset:0; pointer-events:none; background:radial-gradient(620px 460px at 78% 42%, rgba(31,191,143,.18) 0%, rgba(31,191,143,0) 70%), radial-gradient(480px 360px at 8% 12%, rgba(91,141,239,.08) 0%, rgba(91,141,239,0) 70%)}
-  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center; position:relative; z-index:1}
+  .hero{min-height:100vh; display:flex; align-items:center; padding:120px 0 70px; position:relative}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; width:100%}
+  .hero::before{content:''; position:absolute; right:3%; top:8%; width:480px; height:480px; border-radius:50%; background:radial-gradient(circle, rgba(31,191,143,.16) 0%, rgba(31,191,143,0) 68%); pointer-events:none}
   .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--accent-deep); background:var(--accent-soft); padding:6px 12px; border-radius:999px; margin-bottom:18px; letter-spacing:.1px}
-  h1{font-size:clamp(36px,5vw,58px); line-height:1.05; letter-spacing:-1.6px; margin:0 0 20px; max-width:620px}
-  .lead{font-size:18px; color:var(--muted); margin:0 0 28px; max-width:500px}
+  h1{font-size:clamp(38px,5vw,62px); line-height:1.04; letter-spacing:-1.8px; margin:0 0 20px; max-width:620px; font-weight:800}
+  h1 .accent{color:var(--accent-deep); white-space:nowrap}
+  .lead{font-size:18px; color:var(--muted); margin:0 0 28px; max-width:520px}
   .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
   .trust{font-size:12.5px; color:var(--muted); margin-top:14px}
-  .scroll-hint{position:absolute; left:50%; bottom:22px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11px; color:var(--muted); letter-spacing:.4px; z-index:2}
-  .scroll-hint i{display:block; width:1px; height:34px; background:linear-gradient(180deg,var(--accent),rgba(31,191,143,0)); animation:scrollLine 2s ease-in-out infinite}
-  @keyframes scrollLine{0%,100%{transform:scaleY(.55); opacity:.5}50%{transform:scaleY(1); opacity:1}}
+  .js .hero-word{display:inline-block; opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .8s var(--ease)}
+  .loaded .hero-word{opacity:1; transform:none}
+  .js .hero-fade{opacity:0; transform:translateY(16px); transition:opacity .7s ease .35s, transform .8s var(--ease) .35s}
+  .loaded .hero-fade{opacity:1; transform:none}
   /* phone mockup */
-  .phone-wrap{position:relative; display:flex; justify-content:center; align-items:center; min-height:580px}
-  .float-chip{position:absolute; z-index:3; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:12px; font-weight:700; color:var(--ink); box-shadow:var(--shadow-soft); white-space:nowrap; animation:floatChip 6s ease-in-out infinite}
-  .fc1{left:0; top:14%; transform:rotate(-3deg); animation-delay:-1s}
-  .fc2{right:-4px; top:30%; transform:rotate(2deg); animation-delay:-3s}
-  .fc3{left:-2px; bottom:16%; transform:rotate(2deg); animation-delay:-4.5s}
-  @keyframes floatChip{0%,100%{translate:0 0}50%{translate:0 -7px}}
-  .phone{width:300px; border-radius:46px; background:var(--ink); padding:9px; box-shadow:0 34px 80px -24px rgba(26,29,34,.5), 0 4px 14px rgba(26,29,34,.18); position:relative; z-index:2}
+  .phone-wrap{position:relative; display:flex; justify-content:center; align-items:center; min-height:590px}
+  .float-chip{position:absolute; z-index:3; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:12px; font-weight:700; color:var(--ink); box-shadow:var(--shadow-soft); white-space:nowrap}
+  .fc1{left:0; top:13%; transform:rotate(-3deg)}
+  .fc2{right:-4px; top:29%; transform:rotate(2deg)}
+  .fc3{left:-2px; bottom:15%; transform:rotate(2deg)}
+  .phone{width:300px; border-radius:46px; background:var(--ink); padding:9px; box-shadow:0 30px 70px -22px rgba(26,29,34,.45), 0 4px 14px rgba(26,29,34,.18); position:relative; z-index:2}
   .notch{position:absolute; top:16px; left:50%; transform:translateX(-50%); width:82px; height:18px; background:var(--ink); border-radius:999px; z-index:5}
   .app-screen{background:#F1F2F6; border-radius:38px; overflow:hidden; position:relative; min-height:570px; display:flex; flex-direction:column}
   .app-top{display:flex; align-items:center; justify-content:space-between; padding:26px 14px 8px}
@@ -118,161 +113,173 @@
   .phone.saving .sheet-save{transform:scale(.95); filter:brightness(1.2)}
   .coin-pop{position:absolute; left:50%; top:44%; transform:translate(-50%,-50%) scale(.6); background:var(--ink); color:#fff; font-weight:800; font-size:14px; padding:9px 15px; border-radius:999px; opacity:0; pointer-events:none; z-index:8; transition:opacity .25s ease, transform .35s cubic-bezier(.3,1.4,.5,1); box-shadow:0 12px 24px rgba(26,29,34,.25)}
   .coin-pop.show{opacity:1; transform:translate(-50%,-50%) scale(1)}
-  /* problem sticky */
-  .problem{background:var(--dark); color:#F2F5F8; padding:92px 0 80px; position:relative; overflow:hidden}
-  .problem::before{content:''; position:absolute; left:-160px; top:20%; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(31,191,143,.14) 0%, rgba(31,191,143,0) 70%); pointer-events:none}
-  .problem-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:start; position:relative; z-index:1}
-  .problem-sticky{position:sticky; top:110px}
-  .kicker{font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#3BD1A0; margin-bottom:12px}
-  .problem h2{font-size:clamp(32px,4vw,46px); line-height:1.08; letter-spacing:-1.2px; margin:0 0 16px}
-  .problem .sec-lead{color:#A9B3C0; font-size:16px; max-width:420px; margin:0}
-  .problem-cards{display:grid; gap:22px}
-  .problem-card{background:var(--dark-2); border:1px solid rgba(255,255,255,.08); border-radius:24px; padding:26px; min-height:220px; display:flex; flex-direction:column; justify-content:space-between}
-  .problem-card .num{font-size:12px; font-weight:800; color:#3BD1A0; letter-spacing:1px}
-  .problem-card h3{font-size:22px; letter-spacing:-.3px; margin:18px 0 8px; color:#fff}
-  .problem-card p{color:#A9B3C0; font-size:14.5px; margin:0; max-width:430px}
-  /* solution sticky */
-  .solution{padding:100px 0 80px; background:var(--bg)}
-  .solution-head{max-width:700px; margin-bottom:40px}
-  .solution h2{font-size:clamp(32px,4vw,46px); line-height:1.08; letter-spacing:-1.2px; margin:0 0 12px}
-  .solution .sec-lead{color:var(--muted); font-size:16.5px; margin:0}
-  .solution-grid{display:grid; grid-template-columns:.95fr 1.05fr; gap:48px; align-items:start}
-  .solution-sticky{position:sticky; top:92px; display:flex; justify-content:center; padding:10px 0 20px}
-  .phone.stage{width:292px}
-  .stage .app-screen{min-height:560px}
-  .s-screen{position:absolute; inset:0; background:#F1F2F6; border-radius:38px; padding:38px 14px 14px; opacity:0; transform:translateY(16px) scale(.98); transition:opacity .45s ease, transform .55s cubic-bezier(.16,1,.3,1); pointer-events:none; display:flex; flex-direction:column; gap:10px}
-  .s-screen.active{opacity:1; transform:none; pointer-events:auto}
-  .s-head{display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.4px}
-  .s-card{background:#fff; border-radius:16px; padding:13px; box-shadow:0 2px 10px rgba(26,29,34,.05)}
-  .s-amount{background:var(--accent-soft); border-radius:14px; padding:13px; text-align:center; font-size:27px; font-weight:800; letter-spacing:-.6px; font-variant-numeric:tabular-nums}
-  .s-amount small{display:block; font-size:10px; font-weight:700; color:var(--accent-deep); letter-spacing:.2px; margin-bottom:2px; text-transform:uppercase}
-  .s-field{border:1px solid var(--line); border-radius:11px; padding:9px 11px; font-size:12px; color:var(--ink); background:#fff; display:flex; align-items:center; justify-content:space-between; gap:8px}
-  .s-field small{font-size:10px; color:var(--muted); font-weight:600}
-  .s-chips{display:flex; gap:5px; flex-wrap:wrap}
-  .s-chips span{font-size:10.5px; font-weight:700; padding:5px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:#fff}
-  .s-chips .on{background:var(--accent); border-color:var(--accent); color:#0B2A20}
-  .s-btn{background:var(--ink); color:#fff; border-radius:999px; padding:10px 0; text-align:center; font-size:12px; font-weight:800; margin-top:auto}
-  .s-big{font-size:27px; font-weight:800; letter-spacing:-.7px; font-variant-numeric:tabular-nums}
-  .s-delta{display:inline-block; font-size:10px; font-weight:800; color:var(--accent-deep); background:var(--accent-soft); border-radius:999px; padding:2px 7px; margin-top:4px}
-  .s-donut-row{display:flex; align-items:center; gap:12px; margin-top:4px}
-  .s-donut{width:94px; height:94px; border-radius:50%; background:conic-gradient(#1FBF8F 0 42%, #5B8DEF 42% 73%, #F0B429 73% 100%); display:flex; align-items:center; justify-content:center; flex:none}
-  .s-donut-in{width:58px; height:58px; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:8.5px; color:var(--muted); font-weight:700}
-  .s-donut-in b{font-size:10.5px; color:var(--ink)}
-  .s-legend{display:grid; gap:6px; font-size:10.5px; color:var(--muted)}
-  .s-legend div{display:flex; align-items:center; gap:5px}
-  .s-legend i{width:7px; height:7px; border-radius:2px; flex:none}
-  .s-legend b{margin-left:auto; color:var(--ink)}
-  .s-client{display:flex; align-items:center; gap:9px; padding:9px 0; border-bottom:1px solid var(--line); font-size:11px}
-  .s-client:last-child{border-bottom:none}
-  .s-ava{width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; flex:none}
-  .s-client-main{flex:1; min-width:0; line-height:1.25}
-  .s-client-main b{display:block; font-size:11.5px}
-  .s-client-main small{display:block; color:var(--muted); font-size:9.5px}
-  .s-client-amt{font-weight:800; font-size:11px; white-space:nowrap; font-variant-numeric:tabular-nums}
-  .solution-steps{display:flex; flex-direction:column; gap:22px}
-  .step-block{min-height:56vh; display:flex; align-items:center}
-  .step-card{background:var(--card); border:1px solid rgba(230,233,239,.8); border-radius:24px; padding:28px; box-shadow:var(--shadow-soft); width:100%; transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease}
-  .step-block.active .step-card{border-color:rgba(31,191,143,.55); box-shadow:0 18px 40px -18px rgba(31,191,143,.35); transform:translateY(-3px)}
-  .step-kicker{font-size:12px; font-weight:800; color:var(--accent-deep); letter-spacing:.6px; text-transform:uppercase; margin-bottom:10px}
-  .step-card h3{font-size:26px; letter-spacing:-.5px; margin:0 0 10px}
-  .step-card p{color:var(--muted); font-size:15.5px; margin:0}
-  .step-mini{display:none}
+  .scroll-hint{position:absolute; left:50%; bottom:24px; transform:translateX(-50%); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:8px}
+  .scroll-hint i{display:block; width:1px; height:34px; background:linear-gradient(180deg, var(--muted), transparent); animation:hint 2s ease-in-out infinite}
+  @keyframes hint{0%,100%{transform:scaleY(.55); opacity:.4}50%{transform:scaleY(1); opacity:1}}
+  /* reveal */
+  .js .reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .9s var(--ease)}
+  .js .reveal.in{opacity:1; transform:none}
+  .js .reveal[data-delay="1"]{transition-delay:.1s}
+  .js .reveal[data-delay="2"]{transition-delay:.2s}
+  .js .reveal[data-delay="3"]{transition-delay:.3s}
+  /* word / letter scrub */
+  .js [data-scrub-words] .w{opacity:.16}
+  .js [data-fill-letters] .l{color:#CDD2DA}
+  /* pinned scene */
+  .pinned-scene{height:290vh; position:relative}
+  .pin{position:sticky; top:0; height:100vh; display:flex; align-items:center; overflow:hidden}
+  .pin-inner{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; width:100%}
+  .pin-copy .big-heading{font-size:clamp(38px,5vw,68px); line-height:1.04; letter-spacing:-1.6px; margin:0 0 26px; font-weight:800; max-width:520px}
+  .pin-rail{display:flex; align-items:center; gap:10px; margin-top:10px}
+  .pin-dot{width:9px; height:9px; border-radius:50%; background:#D5DAE2; transition:background .3s, transform .3s}
+  .pin-dot.on{background:var(--accent); transform:scale(1.3)}
+  .pin-progress{width:2px; height:110px; background:var(--line); border-radius:2px; margin-top:22px; overflow:hidden}
+  .pin-progress i{display:block; width:100%; height:0; background:var(--accent); border-radius:2px}
+  .pin-stage{position:relative; height:430px; display:flex; align-items:center; justify-content:center}
+  .pin-step{position:absolute; width:min(430px,100%); opacity:0; transform:translateY(30px) scale(.97); transition:opacity .55s ease, transform .65s var(--ease); pointer-events:none}
+  .pin-step.active{opacity:1; transform:none; pointer-events:auto}
+  .step-card{background:var(--card); border-radius:26px; padding:26px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.8)}
+  .step-card .num{width:30px; height:30px; border-radius:50%; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-bottom:16px}
+  .step-card h3{font-size:22px; letter-spacing:-.4px; margin:0 0 8px}
+  .step-card p{font-size:14.5px; color:var(--muted); margin:0 0 18px}
+  .big-amount{font-size:46px; font-weight:800; letter-spacing:-1.4px; font-variant-numeric:tabular-nums; line-height:1}
+  .big-amount span{font-size:24px; color:var(--accent-deep)}
+  .big-field{margin-top:12px; display:inline-flex; align-items:center; gap:6px; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:12.5px; color:var(--muted); font-weight:600}
+  .big-chips{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px}
+  .big-chips span{font-size:13px; font-weight:700; padding:7px 13px; border-radius:999px; background:var(--bg); border:1px solid var(--line); color:var(--muted)}
+  .big-chips .on{background:var(--accent); border-color:var(--accent); color:#0B2A20}
+  .big-client{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:11px 13px; font-size:14px; font-weight:700}
+  .big-client small{font-weight:600; color:var(--muted); font-size:12px}
+  .big-toast{display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:#fff; border-radius:999px; padding:10px 16px; font-size:14px; font-weight:800; margin-bottom:16px}
+  .big-coin{display:inline-flex; background:var(--accent-soft); color:var(--accent-deep); border-radius:999px; padding:8px 14px; font-size:15px; font-weight:800; animation:coinPulse 2.6s ease-in-out infinite}
+  @keyframes coinPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.05)}}
+  .mini-bars{display:flex; align-items:flex-end; gap:8px; height:96px; margin-top:8px}
+  .mini-bars i{flex:1; border-radius:7px 7px 3px 3px; background:var(--accent-soft); position:relative; overflow:hidden}
+  .mini-bars i::after{content:''; position:absolute; left:0; right:0; bottom:0; height:var(--h,60%); background:var(--accent); border-radius:7px 7px 3px 3px}
+  /* statement */
+  .statement{padding:140px 0 120px; text-align:center}
+  .huge{font-size:clamp(42px,7vw,86px); line-height:1.03; letter-spacing:-2.2px; font-weight:800; margin:0 auto 18px; max-width:980px}
+  .statement-sub{font-size:clamp(18px,2vw,25px); color:var(--muted); max-width:760px; margin:0 auto; line-height:1.4}
+  /* shots */
+  .shots{padding:20px 0 90px}
+  .shots-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .shot{background:var(--card); border-radius:22px; padding:18px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.7)}
+  .shot-ui{background:var(--bg); border-radius:16px; padding:14px; height:210px; margin-bottom:15px; overflow:hidden; position:relative}
+  .shot h3{font-size:17px; margin:0 0 5px}
+  .shot p{font-size:13.5px; color:var(--muted); margin:0}
+  .ui-head{display:flex; align-items:center; justify-content:space-between; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; margin-bottom:8px}
+  .ui-badge{font-size:10px; color:var(--accent-deep); background:var(--accent-soft); border-radius:999px; padding:2px 7px; text-transform:none; letter-spacing:0}
+  .ui-chart{width:100%; height:auto; display:block; margin-top:8px}
+  .ui-donut-row{display:flex; align-items:center; gap:14px; padding-top:8px}
+  .ui-donut{width:112px; height:112px; border-radius:50%; background:conic-gradient(#1FBF8F 0 42%, #5B8DEF 42% 73%, #F0B429 73% 100%); display:flex; align-items:center; justify-content:center; flex:none}
+  .ui-donut-in{width:70px; height:70px; border-radius:50%; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:10px; color:var(--muted); font-weight:700}
+  .ui-donut-in b{font-size:12.5px; color:var(--ink)}
+  .ui-legend{display:grid; gap:7px; font-size:11.5px; color:var(--muted); min-width:0}
+  .ui-legend div{display:flex; align-items:center; gap:6px; white-space:nowrap}
+  .ui-legend i{width:8px; height:8px; border-radius:3px; flex:none}
+  .ui-legend b{margin-left:auto; color:var(--ink); font-variant-numeric:tabular-nums}
+  .ui-client{display:flex; align-items:center; gap:9px; padding:8px 0; border-bottom:1px solid var(--line); font-size:11.5px}
+  .ui-client:last-child{border-bottom:none}
+  .ui-ava{width:26px; height:26px; border-radius:50%; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; flex:none}
+  .ui-client-main{flex:1; min-width:0; line-height:1.25}
+  .ui-client-main b{display:block; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ui-client-main small{display:block; color:var(--muted); font-size:10px}
+  .ui-client-amt{font-weight:800; font-size:11px; white-space:nowrap; font-variant-numeric:tabular-nums}
   /* pricing */
-  .pricing-sec{padding:96px 0 84px; background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .sec-head{max-width:680px; margin-bottom:34px}
-  .sec-head h2{font-size:clamp(32px,4vw,46px); line-height:1.08; letter-spacing:-1.2px; margin:0 0 12px}
-  .sec-head p{color:var(--muted); font-size:16.5px; margin:0}
-  .pricing{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch}
-  .price-card{background:var(--bg); border-radius:26px; padding:30px; border:1px solid rgba(230,233,239,.9); display:flex; flex-direction:column; transition:transform .3s ease, box-shadow .3s ease}
-  .price-card:hover{transform:translateY(-4px); box-shadow:var(--shadow)}
+  .pricing{padding:40px 0 90px}
+  .pricing-head{margin-bottom:28px}
+  .pricing-head h2{font-size:clamp(34px,5vw,64px); line-height:1.04; letter-spacing:-1.6px; margin:0; font-weight:800}
+  .plans{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch}
+  .price-card{background:var(--card); border-radius:26px; padding:28px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.8); display:flex; flex-direction:column}
   .price-card.pro{background:var(--ink); color:#fff; border-color:var(--ink); position:relative; overflow:hidden}
   .price-card.pro::after{content:''; position:absolute; right:-60px; bottom:-60px; width:200px; height:200px; border-radius:50%; border:28px solid rgba(31,191,143,.16); pointer-events:none}
   .price-card h3{font-size:20px; margin:0 0 2px}
-  .price{font-size:46px; font-weight:800; letter-spacing:-1.4px; margin:8px 0 16px; line-height:1}
-  .price-card ul{list-style:none; padding:0; margin:0 0 26px; display:grid; gap:11px; font-size:15px}
+  .price{font-size:42px; font-weight:800; letter-spacing:-1.2px; margin:8px 0 14px; line-height:1}
+  .price-card ul{list-style:none; padding:0; margin:0 0 24px; display:grid; gap:10px; font-size:14.5px}
   .price-card li{display:flex; gap:9px; align-items:flex-start}
   .price-card li::before{content:'✓'; color:var(--accent); font-weight:800; flex:none}
   .price-card.pro li::before{color:#3BD1A0}
   .price-card .spacer{flex:1}
+  .price-card .btn.light{background:#fff; color:var(--ink); border:none}
   .price-note{font-size:12px; color:var(--muted); margin-top:12px; line-height:1.5}
   .price-card.pro .price-note{color:#A9AFB8}
   .price-card.pro .price-note a{color:#fff}
   /* data */
-  .data-sec{padding:96px 0 84px; background:linear-gradient(180deg,#F0FAF6 0%, #F7F8FA 100%)}
-  .data-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center}
-  .data-copy h2{font-size:clamp(32px,4vw,46px); line-height:1.08; letter-spacing:-1.2px; margin:0 0 14px}
-  .data-copy p{color:var(--muted); font-size:16px; margin:0 0 12px; max-width:540px}
-  .data-visual{background:#fff; border-radius:26px; padding:24px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.8)}
-  .dv-row{display:flex; align-items:center; gap:13px; padding:13px 0; border-bottom:1px solid var(--line); font-size:14px}
+  .data{padding:30px 0 90px}
+  .data-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:30px; align-items:center}
+  .data-copy h2{font-size:clamp(34px,5vw,60px); line-height:1.05; letter-spacing:-1.5px; margin:0 0 18px; font-weight:800}
+  .data-copy p{color:var(--muted); font-size:15.5px; margin:0 0 12px; max-width:540px}
+  .data-visual{background:var(--card); border-radius:24px; padding:22px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.8)}
+  .dv-row{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:13.5px}
   .dv-row:last-child{border-bottom:none}
-  .dv-ico{width:38px; height:38px; border-radius:13px; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:17px; flex:none}
-  .dv-row b{display:block; font-size:14px}
+  .dv-ico{width:34px; height:34px; border-radius:12px; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:16px; flex:none}
+  .dv-row b{display:block; font-size:13.5px}
   .dv-row small{display:block; color:var(--muted); font-size:12px}
   /* FAQ */
-  .faq-sec{padding:96px 0 70px}
-  .faq{display:grid; gap:10px; max-width:860px}
-  details{background:var(--card); border-radius:16px; padding:17px 19px; box-shadow:var(--shadow-soft); border:1px solid rgba(230,233,239,.8)}
-  summary{cursor:pointer; font-weight:700; font-size:16px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .faq{padding:30px 0 70px}
+  .faq h2{font-size:clamp(32px,4.5vw,52px); line-height:1.06; letter-spacing:-1.3px; margin:0 0 24px; font-weight:800}
+  .faq-list{display:grid; gap:10px; max-width:860px}
+  details{background:var(--card); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow-soft); border:1px solid rgba(230,233,239,.8)}
+  summary{cursor:pointer; font-weight:700; font-size:15.5px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:'+'; font-size:21px; font-weight:400; color:var(--muted); line-height:1}
+  summary::after{content:'+'; font-size:20px; font-weight:400; color:var(--muted); line-height:1}
   details[open] summary::after{content:'−'}
-  details .ans{padding-top:12px; color:var(--muted); font-size:14.5px; line-height:1.65}
+  details .ans{padding-top:12px; color:var(--muted); font-size:14px; line-height:1.65}
   details .ans p{margin:0 0 8px}
   details .ans b{color:var(--ink)}
   details .ans ol{margin:4px 0 12px; padding-left:20px}
   details .ans li{margin-bottom:4px}
   details .ans a{color:var(--accent-deep); font-weight:600}
   /* final */
-  .final{padding:90px 0 100px; text-align:center; background:radial-gradient(600px 300px at 50% 0%, rgba(31,191,143,.18) 0%, rgba(31,191,143,0) 70%), var(--bg)}
-  .final h2{font-size:clamp(34px,4.6vw,52px); line-height:1.06; letter-spacing:-1.4px; margin:0 0 12px}
-  .final p{color:var(--muted); font-size:16px; margin:0 0 26px}
-  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:13px; background:var(--bg)}
+  .final{padding:90px 0 110px; text-align:center}
+  .final h2{font-size:clamp(36px,5.5vw,68px); line-height:1.04; letter-spacing:-1.8px; margin:0 0 14px; font-weight:800}
+  .final p{color:var(--muted); margin:0 0 24px; font-size:16px}
+  footer{border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:13px}
   .foot{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center}
   .foot a{color:var(--ink); text-decoration:none; font-weight:600}
   .foot a:hover{color:var(--accent-deep)}
   @media(max-width:920px){
-    .hero{min-height:0; padding:112px 0 50px}
-    .hero-grid{grid-template-columns:1fr; gap:24px}
-    .phone-wrap{min-height:0; padding:10px 0}
-    .fc1{left:2%; top:4%}.fc2{right:0; top:22%}.fc3{left:0; bottom:6%}
-    .problem{padding:70px 0 60px}
-    .problem-grid{grid-template-columns:1fr; gap:26px}
-    .problem-sticky{position:static}
-    .problem-card{min-height:0}
-    .solution{padding:70px 0 50px}
-    .solution-grid{grid-template-columns:1fr; gap:18px}
-    .solution-sticky{display:none}
-    .solution-steps{gap:16px}
-    .step-block{min-height:0}
-    .step-mini{display:block; margin-top:16px; background:var(--bg); border-radius:16px; padding:12px; border:1px solid var(--line)}
-    .pricing-sec,.data-sec,.faq-sec{padding:70px 0 56px}
-    .pricing,.data-grid{grid-template-columns:1fr}
-    .final{padding:70px 0 76px}
-    nav a:not(.nav-cta){display:none}
+    .hero{padding:104px 0 46px; min-height:0}
+    .hero-grid{grid-template-columns:1fr; gap:26px}
+    .phone-wrap{min-height:0; padding:12px 0}
+    .fc1{left:2%; top:5%}.fc2{right:0; top:22%}.fc3{left:0; bottom:8%}
     .scroll-hint{display:none}
+    .pinned-scene{height:auto}
+    .pin{position:static; height:auto; padding:64px 0; overflow:visible}
+    .pin-inner{grid-template-columns:1fr; gap:26px}
+    .pin-stage{height:auto; min-height:0; display:block}
+    .pin-step{position:relative; opacity:1; transform:none; width:100%; margin-bottom:14px; pointer-events:auto}
+    .pin-rail,.pin-progress{display:none}
+    .statement{padding:76px 0 64px}
+    .shots-grid{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+    .data-grid{grid-template-columns:1fr}
+    nav a:not(.nav-cta){display:none}
   }
   @media(max-width:480px){
     .float-chip{display:none}
-    .phone,.phone.stage{width:280px}
-    .app-screen,.stage .app-screen{min-height:548px}
-    h1{font-size:34px}
+    .phone{width:280px}
+    .app-screen{min-height:548px}
   }
   @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important; transition:none !important}
-    .reveal{opacity:1; transform:none}
-    .wi{transform:none; opacity:1}
+    .js .hero-word,.js .hero-fade,.js .reveal{opacity:1 !important; transform:none !important}
+    .js [data-scrub-words] .w{opacity:1 !important}
+    .js [data-fill-letters] .l{color:var(--ink) !important}
+    .pin-step{opacity:1 !important; transform:none !important; position:relative !important; margin-bottom:14px}
   }
 </style>
 </head>
 <body>
-<header id="site-header">
+<header>
   <div class="wrap head">
     <a class="brand" href="./">
       <svg viewBox="0 0 26 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="12" r="6.8" fill="#1FBF8F"/><circle cx="9.5" cy="12" r="4.1" stroke="#FFFFFF" stroke-width="1.3"/><path d="M19 8.4a6.2 6.2 0 0 1 0 7.2" stroke="#17A67A" stroke-width="1.8" stroke-linecap="round"/><path d="M22.4 6a10.4 10.4 0 0 1 0 12" stroke="#17A67A" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></svg>
       <span><b>Дзынь</b><span>учёт доходов фрилансера</span></span>
     </a>
     <nav>
-      <a href="#features">Возможности</a>
+      <a href="#how">Как это работает</a>
       <a href="#pricing">Сколько стоит</a>
       <a href="#faq">Вопросы</a>
       <a class="nav-cta" href="../?demo=1">Открыть Дзынь</a>
@@ -282,19 +289,18 @@
 
 <main>
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow reveal">Для фрилансеров</div>
-        <h1 data-split>Учёт доходов фрилансера за 10 сек с аналитикой</h1>
-        <p class="lead reveal">«Дзынь» показывает, какие услуги и источники приносят деньги. Записи хранятся на вашем устройстве.</p>
-        <div class="cta-row reveal">
+        <div class="eyebrow hero-fade">Для фрилансеров</div>
+        <h1 data-hero-title>Учёт доходов фрилансера <span class="accent">за 10 сек</span> с аналитикой</h1>
+        <p class="lead hero-fade">«Дзынь» показывает, какие услуги и источники приносят деньги. Записи хранятся на вашем устройстве.</p>
+        <div class="cta-row hero-fade">
           <a class="btn primary" href="../?demo=1">Открыть Дзынь</a>
           <a class="btn light" href="#pricing">Сколько стоит</a>
         </div>
-        <div class="trust reveal">Бесплатно. Без рекламы. Без регистрации.</div>
+        <div class="trust hero-fade">Бесплатно. Без рекламы. Без регистрации.</div>
       </div>
-      <div class="phone-wrap reveal">
+      <div class="phone-wrap hero-fade">
         <span class="float-chip fc1">10 секунд</span>
         <span class="float-chip fc2">Данные на устройстве</span>
         <span class="float-chip fc3">Работает офлайн</span>
@@ -341,111 +347,45 @@
         </div>
       </div>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span>Листайте</span><i></i></div>
+    <div class="scroll-hint" aria-hidden="true">Листайте<i></i></div>
   </section>
 
-  <section class="problem" id="problem">
-    <div class="wrap problem-grid">
-      <div class="problem-sticky reveal">
-        <div class="kicker">Знакомо?</div>
-        <h2 data-split>Доходы приходят. Ясности меньше.</h2>
-        <p class="sec-lead">Биржи, рекомендации, соцсети, прямые клиенты. Деньги есть, а понять, откуда они и что выгодно, всё сложнее.</p>
-      </div>
-      <div class="problem-cards">
-        <div class="problem-card reveal">
-          <div class="num">01</div>
-          <div><h3>Доходы в разных местах</h3><p>Одна оплата пришла с биржи, вторая по рекомендации, третья из соцсетей. В таблице это строки, в голове — каша.</p></div>
+  <section class="pinned-scene" id="how" data-pin>
+    <div class="pin">
+      <div class="wrap pin-inner">
+        <div class="pin-copy">
+          <div class="kicker">01 · Запись</div>
+          <h2 class="big-heading" data-fill-letters>Запись за 10 секунд</h2>
+          <div class="pin-rail" aria-hidden="true"><span class="pin-dot on"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+          <div class="pin-progress" aria-hidden="true"><i></i></div>
         </div>
-        <div class="problem-card reveal">
-          <div class="num">02</div>
-          <div><h3>Записывать лень</h3><p>Пока открыл таблицу, нашёл месяц и вспомнил формулу, желание вести учёт пропало.</p></div>
-        </div>
-        <div class="problem-card reveal">
-          <div class="num">03</div>
-          <div><h3>Непонятно, что выгодно</h3><p>Лендинги приносят больше поддержки? Рекомендации работают лучше рекламы? Без аналитики это догадки.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="solution" id="features">
-    <div class="wrap">
-      <div class="solution-head reveal">
-        <div class="kicker" style="color:var(--accent-deep)">Как работает Дзынь</div>
-        <h2 data-split>Три шага до понятной картины</h2>
-        <p class="sec-lead">Записывайте доходы за 10 секунд и смотрите, какие услуги и источники приносят деньги.</p>
-      </div>
-      <div class="solution-grid">
-        <div class="solution-sticky" aria-hidden="true">
-          <div class="phone stage">
-            <div class="notch"></div>
-            <div class="app-screen">
-              <div class="s-screen active" data-screen="1">
-                <div class="s-head"><span>Новая запись</span><span>Приход</span></div>
-                <div class="s-amount"><small>Сумма</small>42 000 ₽</div>
-                <div class="s-field"><span>Дата</span><small>18 декабря 2026</small></div>
-                <div class="s-chips"><span class="on">Лендинг</span><span>Сайт</span><span>Аудит</span></div>
-                <div class="s-field"><span>Клиент</span><small>Алексей</small></div>
-                <div class="s-field"><span>Источник</span><small>Рекомендации</small></div>
-                <div class="s-btn">Сохранить</div>
-              </div>
-              <div class="s-screen" data-screen="2">
-                <div class="s-head"><span>Декабрь</span><span>Доход</span></div>
-                <div class="s-card">
-                  <div class="s-big">128 500 ₽</div>
-                  <div class="s-delta">↑ 18% к ноябрю</div>
-                  <svg viewBox="0 0 240 70" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="График дохода">
-                    <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FBF8F" stop-opacity=".25"/><stop offset="1" stop-color="#1FBF8F" stop-opacity="0"/></linearGradient></defs>
-                    <path d="M8 54 C38 48 46 34 78 38 C108 42 116 24 148 27 C178 30 190 16 220 18 C230 19 236 14 240 12 L240 66 L8 66 Z" fill="url(#g3)"/>
-                    <path d="M8 54 C38 48 46 34 78 38 C108 42 116 24 148 27 C178 30 190 16 220 18 C230 19 236 14 240 12" fill="none" stroke="#1FBF8F" stroke-width="2.4" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div class="s-card">
-                  <div class="s-donut-row">
-                    <div class="s-donut"><div class="s-donut-in">Всего<b>128 500 ₽</b></div></div>
-                    <div class="s-legend">
-                      <div><i style="background:#1FBF8F"></i>Лендинг <b>42%</b></div>
-                      <div><i style="background:#5B8DEF"></i>Сайт <b>31%</b></div>
-                      <div><i style="background:#F0B429"></i>Аудит <b>27%</b></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="s-screen" data-screen="3">
-                <div class="s-head"><span>Клиенты</span><span>3 клиента</span></div>
-                <div class="s-card">
-                  <div class="s-client"><div class="s-ava">А</div><div class="s-client-main"><b>Алексей</b><small>3 операции · рекомендации</small></div><div class="s-client-amt">67 000 ₽</div></div>
-                  <div class="s-client"><div class="s-ava">М</div><div class="s-client-main"><b>Мария</b><small>2 операции · соцсети</small></div><div class="s-client-amt">45 500 ₽</div></div>
-                  <div class="s-client"><div class="s-ava">К</div><div class="s-client-main"><b>Студия «Кедр»</b><small>1 операция · рекомендации</small></div><div class="s-client-amt">38 000 ₽</div></div>
-                </div>
-                <div class="s-card" style="font-size:11px;color:var(--muted)">Контакты, история операций и сумма по каждому клиенту.</div>
-              </div>
+        <div class="pin-stage">
+          <div class="pin-step active">
+            <div class="step-card">
+              <div class="num">1</div>
+              <h3>Сумма и дата</h3>
+              <p>Крупное поле, знак ₽ подставляется сам.</p>
+              <div class="big-amount">42 000 <span>₽</span></div>
+              <div class="big-field">18 декабря · Приход</div>
             </div>
           </div>
-        </div>
-        <div class="solution-steps">
-          <div class="step-block active" data-step="1">
+          <div class="pin-step">
             <div class="step-card">
-              <div class="step-kicker">01 · Запись</div>
-              <h3>Запись за 10 секунд</h3>
-              <p>Сумма, тип и клиент. Крупное поле, подсказки и звук «дзынь» после сохранения.</p>
-              <div class="step-mini"><div class="s-amount" style="font-size:22px;padding:10px"><small>Сумма</small>42 000 ₽</div><div class="s-chips" style="margin-top:8px"><span class="on">Лендинг</span><span>Сайт</span><span>Аудит</span></div></div>
+              <div class="num">2</div>
+              <h3>Тип и клиент</h3>
+              <p>Выберите услугу тегом, имя клиента находится по подсказке.</p>
+              <div class="big-chips"><span class="on">Лендинг</span><span>Сайт</span><span>Аудит</span></div>
+              <div class="big-client"><span>Алексей</span><small>Рекомендации</small></div>
             </div>
           </div>
-          <div class="step-block" data-step="2">
+          <div class="pin-step">
             <div class="step-card">
-              <div class="step-kicker">02 · Аналитика</div>
-              <h3>Видно, что приносит деньги</h3>
-              <p>Доход по месяцам, доли типов услуг и источников. Сравнение с прошлым месяцем за те же дни.</p>
-              <div class="step-mini"><div class="s-big" style="font-size:22px">128 500 ₽</div><div class="s-delta">↑ 18% к ноябрю</div></div>
-            </div>
-          </div>
-          <div class="step-block" data-step="3">
-            <div class="step-card">
-              <div class="step-kicker">03 · Клиенты</div>
-              <h3>Клиенты под рукой</h3>
-              <p>История операций, контакты и сумма по каждому. Поиск и фильтры по услугам и источникам.</p>
-              <div class="step-mini"><div class="s-client" style="padding:4px 0"><div class="s-ava">А</div><div class="s-client-main"><b>Алексей</b><small>3 операции</small></div><div class="s-client-amt">67 000 ₽</div></div></div>
+              <div class="num">3</div>
+              <h3>Готово</h3>
+              <p>Запись в списке, цифры в сводке и аналитике уже обновились.</p>
+              <div class="big-toast">✓ Записано</div>
+              <div><span class="big-coin">+42 000 ₽</span></div>
+              <div class="mini-bars"><i style="--h:48%"></i><i style="--h:64%"></i><i style="--h:56%"></i><i style="--h:82%"></i><i style="--h:72%"></i><i style="--h:94%"></i></div>
             </div>
           </div>
         </div>
@@ -453,49 +393,102 @@
     </div>
   </section>
 
-  <section class="pricing-sec" id="pricing">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 data-split>Сколько стоит</h2>
+  <section class="statement wrap">
+    <div class="kicker">02 · Аналитика</div>
+    <h2 class="huge" data-scrub-words>Видно, что приносит деньги</h2>
+    <p class="statement-sub" data-scrub-words>Доход по месяцам, доли прихода и клиенты собираются сами.</p>
+  </section>
+
+  <section class="shots wrap" id="features">
+    <div class="shots-grid">
+      <div class="shot reveal">
+        <div class="shot-ui">
+          <div class="ui-head"><span>Доход по месяцам</span><span class="ui-badge">+18% к ноябрю</span></div>
+          <svg class="ui-chart" viewBox="0 0 260 130" role="img" aria-label="График дохода по месяцам">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FBF8F" stop-opacity=".24"/><stop offset="1" stop-color="#1FBF8F" stop-opacity="0"/></linearGradient></defs>
+            <line x1="8" y1="108" x2="252" y2="108" stroke="#E6E9EF" stroke-width="1"/>
+            <path d="M12 92 C40 88 48 72 78 76 C108 80 118 58 148 62 C178 66 190 40 220 38 C236 37 246 30 250 26 L250 108 L12 108 Z" fill="url(#g2)"/>
+            <path d="M12 92 C40 88 48 72 78 76 C108 80 118 58 148 62 C178 66 190 40 220 38 C236 37 246 30 250 26" fill="none" stroke="#1FBF8F" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="78" cy="76" r="3.2" fill="#fff" stroke="#1FBF8F" stroke-width="2"/>
+            <circle cx="148" cy="62" r="3.2" fill="#fff" stroke="#1FBF8F" stroke-width="2"/>
+            <circle cx="220" cy="38" r="3.2" fill="#fff" stroke="#1FBF8F" stroke-width="2"/>
+            <text x="12" y="124" font-size="9" fill="#5C6671">авг</text><text x="78" y="124" font-size="9" fill="#5C6671">сен</text><text x="144" y="124" font-size="9" fill="#5C6671">окт</text><text x="210" y="124" font-size="9" fill="#5C6671">ноя</text>
+          </svg>
+        </div>
+        <h3>Доход по месяцам</h3>
+        <p>График и сравнение с прошлым месяцем за те же дни.</p>
       </div>
-      <div class="pricing">
-        <div class="price-card reveal">
-          <h3>Бесплатно</h3>
-          <div class="price">0 ₽</div>
-          <ul>
-            <li>20 записей в месяц</li>
-            <li>Аналитика, клиенты, экспорт</li>
-            <li>Работает офлайн</li>
-            <li>Без рекламы и аккаунтов</li>
-          </ul>
-          <div class="spacer"></div>
-          <a class="btn dark" href="../?demo=1">Открыть Дзынь</a>
+      <div class="shot reveal" data-delay="1">
+        <div class="shot-ui">
+          <div class="ui-head"><span>Доли прихода</span><span class="ui-badge">Декабрь</span></div>
+          <div class="ui-donut-row">
+            <div class="ui-donut"><div class="ui-donut-in">Всего<b>128 500 ₽</b></div></div>
+            <div class="ui-legend">
+              <div><i style="background:#1FBF8F"></i>Лендинг <b>42%</b></div>
+              <div><i style="background:#5B8DEF"></i>Сайт <b>31%</b></div>
+              <div><i style="background:#F0B429"></i>Аудит <b>27%</b></div>
+            </div>
+          </div>
         </div>
-        <div class="price-card pro reveal">
-          <h3>Дзынь Pro</h3>
-          <div class="price">690 ₽</div>
-          <ul>
-            <li>Безлимит записей</li>
-            <li>Всё из бесплатной версии</li>
-            <li>Обновления линейки 3.x</li>
-            <li>Без подписки</li>
-          </ul>
-          <div class="spacer"></div>
-          <a class="btn ghost-light" href="mailto:info@max-taplink.ru?subject=%D0%94%D0%B7%D1%8B%D0%BD%D1%8C%20Pro">Купить Pro</a>
-          <div class="price-note">Оплата вручную: напишите на <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> или в Telegram <a href="https://t.me/max_taplink" target="_blank" rel="noopener">@max_taplink</a>. Пришлём реквизиты и офлайн-ключ активации.</div>
+        <h3>Доли прихода</h3>
+        <p>Типы услуг и источники: что кормит, а что нет.</p>
+      </div>
+      <div class="shot reveal" data-delay="2">
+        <div class="shot-ui">
+          <div class="ui-head"><span>Клиенты</span><span class="ui-badge">3 клиента</span></div>
+          <div class="ui-client"><div class="ui-ava">А</div><div class="ui-client-main"><b>Алексей</b><small>3 операции</small></div><div class="ui-client-amt">67 000 ₽</div></div>
+          <div class="ui-client"><div class="ui-ava">М</div><div class="ui-client-main"><b>Мария</b><small>2 операции</small></div><div class="ui-client-amt">45 500 ₽</div></div>
+          <div class="ui-client"><div class="ui-ava">К</div><div class="ui-client-main"><b>Студия «Кедр»</b><small>1 операция</small></div><div class="ui-client-amt">38 000 ₽</div></div>
         </div>
+        <h3>Клиенты</h3>
+        <p>История операций, контакты и сумма по каждому.</p>
       </div>
     </div>
   </section>
 
-  <section class="data-sec">
-    <div class="wrap data-grid">
+  <section class="pricing wrap" id="pricing">
+    <div class="pricing-head reveal">
+      <div class="kicker">03 · Тарифы</div>
+      <h2 data-fill-letters>Сколько стоит</h2>
+    </div>
+    <div class="plans">
+      <div class="price-card reveal">
+        <h3>Бесплатно</h3>
+        <div class="price">0 ₽</div>
+        <ul>
+          <li>20 записей в месяц</li>
+          <li>Аналитика, клиенты, экспорт</li>
+          <li>Работает офлайн</li>
+          <li>Без рекламы и аккаунтов</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn dark" href="../?demo=1">Открыть Дзынь</a>
+      </div>
+      <div class="price-card pro reveal" data-delay="1">
+        <h3>Дзынь Pro</h3>
+        <div class="price">690 ₽</div>
+        <ul>
+          <li>Безлимит записей</li>
+          <li>Всё из бесплатной версии</li>
+          <li>Обновления линейки 3.x</li>
+          <li>Без подписки</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn light" href="mailto:info@max-taplink.ru?subject=%D0%94%D0%B7%D1%8B%D0%BD%D1%8C%20Pro">Купить Pro</a>
+        <div class="price-note">Оплата вручную: напишите на <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> или в Telegram <a href="https://t.me/max_taplink" target="_blank" rel="noopener">@max_taplink</a>. Пришлём реквизиты и офлайн-ключ активации.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="data wrap">
+    <div class="data-grid">
       <div class="data-copy reveal">
-        <h2 data-split>Данные остаются у вас</h2>
+        <div class="kicker">04 · Приватность</div>
+        <h2 data-fill-letters>Данные остаются у вас</h2>
         <p>«Дзынь» работает в браузере и хранит записи на устройстве. Аккаунт не нужен, банковские доступы не запрашиваются, реклама не появляется. Приложение работает офлайн и ставится на экран «Домой».</p>
         <p>Очистка браузера удалит записи, поэтому в настройках есть резервная копия JSON и напоминание о ней.</p>
       </div>
-      <div class="data-visual reveal" aria-hidden="true">
+      <div class="data-visual reveal" data-delay="1" aria-hidden="true">
         <div class="dv-row"><div class="dv-ico">🔒</div><div><b>Только на устройстве</b><small>IndexedDB + localStorage в вашем браузере</small></div></div>
         <div class="dv-row"><div class="dv-ico">✈️</div><div><b>Работает офлайн</b><small>Можно установить на экран «Домой»</small></div></div>
         <div class="dv-row"><div class="dv-ico">💾</div><div><b>Резервная копия JSON</b><small>Один файл со всеми записями и клиентами</small></div></div>
@@ -503,61 +496,55 @@
     </div>
   </section>
 
-  <section class="faq-sec" id="faq">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2 data-split>Частые вопросы</h2>
-      </div>
-      <div class="faq">
-        <details open class="reveal">
-          <summary>Это бесплатно?</summary>
-          <div class="ans"><p>Да. В бесплатной версии 20 записей в месяц, аналитика, клиенты и экспорт. Pro снимает лимит записей за 690 ₽.</p></div>
-        </details>
-        <details class="reveal">
-          <summary>Это подписка?</summary>
-          <div class="ans"><p>Нет. 690 ₽ платятся один раз, автосписаний нет.</p></div>
-        </details>
-        <details class="reveal">
-          <summary>Куда попадают данные?</summary>
-          <div class="ans"><p>В браузер на вашем устройстве. На сервер они не отправляются.</p></div>
-        </details>
-        <details class="reveal">
-          <summary>Как установить на телефон?</summary>
-          <div class="ans">
-            <p><b>iPhone или iPad (Safari):</b></p>
-            <ol>
-              <li>Откройте <a href="../">maximkoles.github.io/dzin/</a> в Safari.</li>
-              <li>Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх) в нижней панели.</li>
-              <li>Пролистайте меню вниз и выберите «На экран „Домой“».</li>
-              <li>Нажмите «Добавить» в правом верхнем углу.</li>
-              <li>Иконка «Дзынь» появится на экране «Домой». Открывайте приложение с неё.</li>
-            </ol>
-            <p><b>Android (Chrome):</b></p>
-            <ol>
-              <li>Откройте <a href="../">maximkoles.github.io/dzin/</a> в Chrome.</li>
-              <li>Нажмите меню из трёх точек в правом верхнем углу.</li>
-              <li>Выберите «Установить приложение» или «Добавить на главный экран».</li>
-              <li>Подтвердите установку.</li>
-              <li>Иконка «Дзынь» появится на главном экране.</li>
-            </ol>
-            <p><b>Компьютер (Chrome или Edge):</b></p>
-            <ol>
-              <li>Откройте <a href="../">maximkoles.github.io/dzin/</a>.</li>
-              <li>Нажмите значок установки в адресной строке или откройте меню браузера.</li>
-              <li>Выберите «Установить Дзынь».</li>
-            </ol>
-          </div>
-        </details>
-      </div>
+  <section class="faq wrap" id="faq">
+    <h2 class="reveal">Частые вопросы</h2>
+    <div class="faq-list">
+      <details open class="reveal">
+        <summary>Это бесплатно?</summary>
+        <div class="ans"><p>Да. В бесплатной версии 20 записей в месяц, аналитика, клиенты и экспорт. Pro снимает лимит записей за 690 ₽.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>Это подписка?</summary>
+        <div class="ans"><p>Нет. 690 ₽ платятся один раз, автосписаний нет.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>Куда попадают данные?</summary>
+        <div class="ans"><p>В браузер на вашем устройстве. На сервер они не отправляются.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>Как установить на телефон?</summary>
+        <div class="ans">
+          <p><b>iPhone или iPad (Safari):</b></p>
+          <ol>
+            <li>Откройте <a href="../">maximkoles.github.io/dzin/</a> в Safari.</li>
+            <li>Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх) в нижней панели.</li>
+            <li>Пролистайте меню вниз и выберите «На экран „Домой“».</li>
+            <li>Нажмите «Добавить» в правом верхнем углу.</li>
+            <li>Иконка «Дзынь» появится на экране «Домой». Открывайте приложение с неё.</li>
+          </ol>
+          <p><b>Android (Chrome):</b></p>
+          <ol>
+            <li>Откройте <a href="../">maximkoles.github.io/dzin/</a> в Chrome.</li>
+            <li>Нажмите меню из трёх точек в правом верхнем углу.</li>
+            <li>Выберите «Установить приложение» или «Добавить на главный экран».</li>
+            <li>Подтвердите установку.</li>
+            <li>Иконка «Дзынь» появится на главном экране.</li>
+          </ol>
+          <p><b>Компьютер (Chrome или Edge):</b></p>
+          <ol>
+            <li>Откройте <a href="../">maximkoles.github.io/dzin/</a>.</li>
+            <li>Нажмите значок установки в адресной строке или откройте меню браузера.</li>
+            <li>Выберите «Установить Дзынь».</li>
+          </ol>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section class="final">
-    <div class="wrap">
-      <h2 data-split>Начните вести доходы за 10 секунд</h2>
-      <p class="reveal">Бесплатно. Без регистрации.</p>
-      <div class="reveal"><a class="btn primary" href="../?demo=1">Открыть Дзынь</a></div>
-    </div>
+  <section class="wrap final">
+    <h2 data-scrub-words>Начните вести доходы за 10 секунд</h2>
+    <p class="reveal">Бесплатно. Без регистрации.</p>
+    <a class="btn primary reveal" data-delay="1" href="../?demo=1">Открыть Дзынь</a>
   </section>
 </main>
 
@@ -570,95 +557,162 @@
 
 <script>
 (function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var header = document.getElementById('site-header');
-  function onScroll(){ if(header) header.classList.toggle('scrolled', window.scrollY > 24); }
-  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  var doc=document.documentElement;
+  doc.classList.add('js');
+  var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 
-  /* split headings into words */
   function splitWords(el){
-    var words = (el.textContent || '').trim().split(/\s+/);
-    var html = '';
-    for(var i=0;i<words.length;i++){
-      html += '<span class="w" style="--i:' + i + '"><span class="wi">' + words[i] + '</span></span>' + (i < words.length - 1 ? ' ' : '');
-    }
-    el.innerHTML = html;
-    el.classList.add('split-ready');
-  }
-  var splitEls = document.querySelectorAll('[data-split]');
-  splitEls.forEach(function(el){ splitWords(el); });
-
-  /* reveal on scroll */
-  var revealEls = document.querySelectorAll('.reveal, [data-split]');
-  if('IntersectionObserver' in window && !reduce){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          e.target.classList.add('visible');
-          e.target.classList.add('in');
-          io.unobserve(e.target);
-        }
+    var walker=document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      var text=node.nodeValue; if(!text || !text.trim()) return;
+      var frag=document.createDocumentFragment();
+      var parts=text.split(/(\s+)/);
+      parts.forEach(function(part){
+        if(!part) return;
+        if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); }
+        else { var s=document.createElement('span'); s.className='w'; s.textContent=part; frag.appendChild(s); }
       });
-    }, { threshold: 0.16, rootMargin: '0px 0px -6% 0px' });
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('visible'); el.classList.add('in'); });
+      node.parentNode.replaceChild(frag,node);
+    });
+    return Array.prototype.slice.call(el.querySelectorAll('.w'));
   }
+  function splitLetters(el){
+    var text=el.textContent || '';
+    el.textContent='';
+    var letters=[];
+    for(var i=0;i<text.length;i++){
+      var ch=text[i];
+      if(ch===' '){ el.appendChild(document.createTextNode('\u00A0')); continue; }
+      var s=document.createElement('span'); s.className='l'; s.textContent=ch; el.appendChild(s); letters.push(s);
+    }
+    return letters;
+  }
+
+  /* hero title word reveal */
+  var heroTitle=document.querySelector('[data-hero-title]');
+  if(heroTitle && !reduced){
+    var hw=splitWords(heroTitle);
+    hw.forEach(function(w,i){ w.classList.add('hero-word'); w.style.transitionDelay=(i*45)+'ms'; });
+  }
+
+  /* scroll-scrub words and letter fills */
+  var scrubItems=[];
+  if(!reduced){
+    document.querySelectorAll('[data-scrub-words]').forEach(function(el){
+      scrubItems.push({el:el, words:splitWords(el), mode:'words'});
+    });
+    document.querySelectorAll('[data-fill-letters]').forEach(function(el){
+      scrubItems.push({el:el, letters:splitLetters(el), mode:'letters'});
+    });
+  }
+  function updateScrub(){
+    var vh=window.innerHeight;
+    scrubItems.forEach(function(item){
+      var r=item.el.getBoundingClientRect();
+      if(r.bottom < -160 || r.top > vh+160) return;
+      if(item.mode==='letters'){
+        var start=vh*0.84, end=vh*0.3;
+        var p=clamp((start-r.top)/(Math.max(1,r.height)+(start-end)),0,1);
+        var letters=item.letters, n=letters.length;
+        for(var i=0;i<n;i++){
+          var t=clamp(p*(n+1)-i,0,1);
+          var c=Math.round(205+(26-205)*t);
+          var g=Math.round(210+(29-210)*t);
+          var b=Math.round(218+(34-218)*t);
+          letters[i].style.color='rgb('+c+','+g+','+b+')';
+        }
+      } else {
+        var words=item.words, n=words.length; if(!n) return;
+        var start=vh*0.88, end=vh*0.26;
+        var p=clamp((start-r.top)/(Math.max(1,r.height)+(start-end)),0,1);
+        for(var i=0;i<n;i++){
+          var t=clamp(p*(n+1)-i,0,1);
+          words[i].style.opacity=(0.16+0.84*t).toFixed(3);
+        }
+      }
+    });
+  }
+
+  /* reveal blocks */
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduced){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* pinned scene progress */
+  var pins=document.querySelectorAll('[data-pin]');
+  function updatePins(){
+    var vh=window.innerHeight;
+    pins.forEach(function(sec){
+      if(window.innerWidth < 900 || reduced) return;
+      var r=sec.getBoundingClientRect();
+      var total=sec.offsetHeight - vh;
+      if(total <= 0) return;
+      var p=clamp(-r.top/total, 0, 1);
+      var steps=sec.querySelectorAll('.pin-step');
+      var idx=Math.min(steps.length-1, Math.floor(p*steps.length));
+      if(p >= 0.999) idx=steps.length-1;
+      steps.forEach(function(st,i){ st.classList.toggle('active', i===idx); });
+      sec.querySelectorAll('.pin-dot').forEach(function(d,i){ d.classList.toggle('on', i===idx); });
+      var bar=sec.querySelector('.pin-progress i'); if(bar) bar.style.height=(p*100)+'%';
+    });
+  }
+
+  var ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){ updateScrub(); updatePins(); ticking=false; });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  updateScrub(); updatePins();
+  requestAnimationFrame(function(){ document.body.classList.add('loaded'); });
 
   /* hero phone animation */
-  var phone = document.getElementById('hero-phone');
-  var sheet = document.getElementById('hero-sheet');
-  var amount = document.getElementById('hero-amount');
-  var input = document.getElementById('hero-input');
-  var coin = document.getElementById('hero-coin');
-  var newRow = document.getElementById('hero-new-row');
-  if(phone && !reduce){
+  var phone=document.getElementById('hero-phone');
+  var sheet=document.getElementById('hero-sheet');
+  var amount=document.getElementById('hero-amount');
+  var input=document.getElementById('hero-input');
+  var coin=document.getElementById('hero-coin');
+  var newRow=document.getElementById('hero-new-row');
+  if(phone && !reduced){
     function resetPhone(){
       phone.classList.remove('saving','done');
       sheet.classList.remove('hidden');
       coin.classList.remove('show');
       newRow.classList.remove('show');
-      amount.textContent = '128 500 ₽';
-      input.textContent = '0';
+      amount.textContent='128 500 ₽';
+      input.textContent='0';
     }
-    function cyclePhone(){
+    function cycle(){
       resetPhone();
-      var start = null, dur = 650;
+      var start=null, dur=650;
       function step(ts){
-        if(!start) start = ts;
-        var p = Math.min(1, (ts - start) / dur);
-        input.textContent = new Intl.NumberFormat('ru-RU').format(Math.round(42000 * p));
-        if(p < 1) requestAnimationFrame(step);
+        if(!start) start=ts;
+        var p=Math.min(1,(ts-start)/dur);
+        input.textContent=new Intl.NumberFormat('ru-RU').format(Math.round(42000*p));
+        if(p<1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
-      setTimeout(function(){ phone.classList.add('saving'); }, 2300);
+      setTimeout(function(){ phone.classList.add('saving'); },2300);
       setTimeout(function(){
         phone.classList.add('done');
         sheet.classList.add('hidden');
-        amount.textContent = '170 500 ₽';
+        amount.textContent='170 500 ₽';
         newRow.classList.add('show');
         coin.classList.add('show');
-      }, 2850);
-      setTimeout(function(){ coin.classList.remove('show'); }, 4300);
+      },2850);
+      setTimeout(function(){ coin.classList.remove('show'); },4300);
     }
-    cyclePhone();
-    setInterval(cyclePhone, 8200);
-  } else if(input){ input.textContent = '42 000'; }
-
-  /* sticky solution: switch phone screen by active step */
-  var stepBlocks = document.querySelectorAll('.step-block');
-  var screens = document.querySelectorAll('.s-screen');
-  function setStep(n){
-    screens.forEach(function(s){ s.classList.toggle('active', s.getAttribute('data-screen') === String(n)); });
-    stepBlocks.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-step') === String(n)); });
-  }
-  if('IntersectionObserver' in window && stepBlocks.length){
-    var stepIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting) setStep(e.target.getAttribute('data-step'));
-      });
-    }, { rootMargin: '-42% 0px -42% 0px', threshold: 0 });
-    stepBlocks.forEach(function(b){ stepIO.observe(b); });
+    cycle();
+    setInterval(cycle,8200);
   }
 })();
 </script>
