@@ -865,7 +865,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   <div id="pro-modal" onclick="if(event.target===this)closeProModal()">
     <div class="lmodal">
       <div class="lmt">Ввести ключ Pro</div>
-      <div class="lmx">Ключ выдаётся после оплаты на странице <b>maximkoles.github.io/dzin</b> или по почте <b>info@max-taplink.ru</b>. Вставьте ключ целиком — проверка происходит на устройстве, интернет не нужен.</div>
+      <div class="lmx">Ключ выдаётся после оплаты на странице <b>maximkoles.github.io/dzin</b>, по почте <b>info@max-taplink.ru</b> или в Telegram <b>@max_taplink</b>. Вставьте ключ целиком — проверка происходит на устройстве, интернет не нужен.</div>
       <div style="height:10px"></div>
       <input id="pro-key-input" class="prokey-input" autocomplete="off" placeholder="DZIN-XXXX-XXXX-XXXX-XXXX">
       <div id="pro-key-err" class="prokey-err"></div>
@@ -1816,7 +1816,7 @@ function limitInfo(k){
   }
   document.getElementById('lm-text').innerHTML='В бесплатном тарифе — до <b>'+FREE_LIMIT+' ручных записей в месяц</b>. В месяце «'+capMonth(monthLabel(key))+'» записано <b>'+u+' из '+FREE_LIMIT+'</b>, осталось '+left+'.'
     +'<br><br>Импорт из Google Таблиц (CSV) не ограничен; просмотр, аналитика, экспорт CSV и резервная копия JSON всегда бесплатны — данные не становятся заложниками тарифа.'
-    +'<br><br><b>Дзынь Pro</b> — безлимит ручных записей: 690 ₽ один раз, без подписки, навсегда. Оплата и ключ — на сайте '+PRO_SITE+' или письмом на '+SUPPORT_EMAIL+'.';
+    +'<br><br><b>Дзынь Pro</b> — безлимит ручных записей: 690 ₽ один раз, без подписки, навсегда. Оплата и ключ — на сайте '+PRO_SITE+', письмом на '+SUPPORT_EMAIL+' или в Telegram '+SUPPORT_TG+'.';
   document.getElementById('limit-modal').classList.add('open');
 }
 function closeLimitModal(){document.getElementById('limit-modal').classList.remove('open')}
