@@ -348,20 +348,21 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .trashrow .tdesc{flex:1; min-width:0; font-size:12.5px; line-height:1.4}
   .trashrow .tdate{font-size:11px; color:var(--muted); white-space:nowrap}
   .trashrow button{flex:none; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:4px 12px; font-size:12px; font-weight:600; cursor:pointer; color:var(--accent-deep)}
-  /* таб-бар: у каждой вкладки иконка и подпись; активная — зелёная с чертой сверху */
+  /* таб-бар: по умолчанию только иконки; у активного таба рядом с иконкой проявляется подпись */
   nav{position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px;
     background:var(--card); border-top:1px solid var(--line); display:flex; z-index:40; transition:background var(--tr)}
-  nav button{flex:1; min-width:0; background:none; border:none; padding:7px 0 8px; font-size:10.5px; color:var(--muted); cursor:pointer;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transition:color var(--tr-fast); position:relative}
+  nav button{flex:1; min-width:0; background:none; border:none; padding:12px 0 14px; font-size:12px; color:var(--muted); cursor:pointer;
+    display:flex; flex-direction:row; align-items:center; justify-content:center; transition:color var(--tr-fast); position:relative}
   nav button .ni{width:22px; height:22px; flex:none}
   nav button .ni svg{width:22px; height:22px; display:block}
-  nav button .tabc{position:relative; display:inline-flex; flex-direction:column; align-items:center; gap:2px}
+  nav button .tabc{position:relative; display:inline-flex; align-items:center}
   /* активная вкладка — зелёная черта сверху во всю ширину иконки и подписи */
-  nav button .tabc::before{content:''; position:absolute; top:-7px; left:-2px; right:-2px; height:3px; border-radius:0 0 3px 3px; background:var(--accent); opacity:0; transition:opacity var(--tr-fast)}
-  nav button .nl{max-width:none; opacity:1; overflow:visible; white-space:nowrap; font-weight:600; font-size:10.5px; line-height:1.1}
+  nav button .tabc::before{content:''; position:absolute; top:-12px; left:0; right:0; height:3px; border-radius:0 0 3px 3px; background:var(--accent); opacity:0; transition:opacity var(--tr-fast)}
+  nav button .nl{max-width:0; opacity:0; overflow:hidden; white-space:nowrap; font-weight:700;
+    transition:max-width .32s cubic-bezier(.3,.8,.3,1), opacity .2s ease, margin-left .32s cubic-bezier(.3,.8,.3,1)}
   nav button.on{color:var(--accent-deep)}
   nav button.on .tabc::before{opacity:1}
-  nav button.on .nl{font-weight:700}
+  nav button.on .nl{max-width:96px; opacity:1; margin-left:6px}
   /* модал записи */
   #modal{position:fixed; inset:0; background:var(--backdrop); z-index:50; display:none; align-items:flex-end; justify-content:center}
   #modal.open{display:flex}
@@ -483,10 +484,10 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       background:var(--bg); border-top:none; border-right:1px solid var(--line)}
     nav button{flex:none; flex-direction:row; justify-content:flex-start; width:100%; padding:11px 14px; border-radius:12px;
       font-size:14px; font-weight:600; color:var(--muted)}
-    nav button .tabc{flex-direction:row; gap:12px; width:100%}
+    nav button .tabc{gap:12px; width:100%}
     nav button .tabc::before{display:none}
     nav button .ni{width:22px; height:22px}
-    nav button .nl{max-width:none; opacity:1; overflow:visible; margin-left:0; transition:none; font-weight:inherit; font-size:14px; line-height:normal}
+    nav button .nl{max-width:none; opacity:1; overflow:visible; margin-left:0; transition:none; font-weight:inherit}
     nav button.on{background:var(--accent-soft); color:var(--accent-deep); font-weight:700}
     nav button.on .nl{max-width:none; margin-left:0; font-weight:700}
     nav button:hover{color:var(--ink)}
@@ -879,7 +880,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div class="card">
         <h2>О приложении</h2>
-        <div class="about"><b>Дзынь · v3.3.1</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
+        <div class="about"><b>Дзынь · v3.3.2</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
       </div>
       <div style="height:8px"></div>
     </div>
@@ -1024,7 +1025,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.1';
+const APP_VERSION='v3.3.2';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
