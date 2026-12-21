@@ -346,26 +346,28 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .trashrow .tdesc{flex:1; min-width:0; font-size:12.5px; line-height:1.4}
   .trashrow .tdate{font-size:11px; color:var(--muted); white-space:nowrap}
   .trashrow button{flex:none; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:4px 12px; font-size:12px; font-weight:600; cursor:pointer; color:var(--accent-deep)}
-  /* таб-бар: по умолчанию только иконки; у активного таба рядом с иконкой проявляется подпись */
+  /* таб-бар: у каждой вкладки иконка и подпись; активная — зелёная с чертой сверху */
   nav{position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:430px;
     background:var(--card); border-top:1px solid var(--line); display:flex; z-index:40; transition:background var(--tr)}
-  nav button{flex:1; min-width:0; background:none; border:none; padding:12px 0 14px; font-size:12px; color:var(--muted); cursor:pointer;
-    display:flex; flex-direction:row; align-items:center; justify-content:center; transition:color var(--tr-fast); position:relative}
+  nav button{flex:1; min-width:0; background:none; border:none; padding:7px 0 8px; font-size:10.5px; color:var(--muted); cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; transition:color var(--tr-fast); position:relative}
   nav button .ni{width:22px; height:22px; flex:none}
   nav button .ni svg{width:22px; height:22px; display:block}
-  nav button .tabc{position:relative; display:inline-flex; align-items:center}
+  nav button .tabc{position:relative; display:inline-flex; flex-direction:column; align-items:center; gap:2px}
   /* активная вкладка — зелёная черта сверху во всю ширину иконки и подписи */
-  nav button .tabc::before{content:''; position:absolute; top:-12px; left:0; right:0; height:3px; border-radius:0 0 3px 3px; background:var(--accent); opacity:0; transition:opacity var(--tr-fast)}
-  nav button .nl{max-width:0; opacity:0; overflow:hidden; white-space:nowrap; font-weight:700;
-    transition:max-width .32s cubic-bezier(.3,.8,.3,1), opacity .2s ease, margin-left .32s cubic-bezier(.3,.8,.3,1)}
+  nav button .tabc::before{content:''; position:absolute; top:-7px; left:-2px; right:-2px; height:3px; border-radius:0 0 3px 3px; background:var(--accent); opacity:0; transition:opacity var(--tr-fast)}
+  nav button .nl{max-width:none; opacity:1; overflow:visible; white-space:nowrap; font-weight:600; font-size:10.5px; line-height:1.1}
   nav button.on{color:var(--accent-deep)}
   nav button.on .tabc::before{opacity:1}
-  nav button.on .nl{max-width:96px; opacity:1; margin-left:6px}
+  nav button.on .nl{font-weight:700}
   /* модал записи */
   #modal{position:fixed; inset:0; background:var(--backdrop); z-index:50; display:none; align-items:flex-end; justify-content:center}
   #modal.open{display:flex}
-  .sheet{background:var(--card); width:100%; max-width:430px; border-radius:var(--r-xl) var(--r-xl) 0 0; padding:16px 18px max(22px,env(safe-area-inset-bottom)); max-height:92vh; overflow:auto; box-shadow:var(--shadow-modal); transition:background var(--tr)}
-  .sheet .grab{width:44px; height:4px; background:var(--grab); border-radius:2px; margin:0 auto 12px}
+  .sheet{background:var(--card); width:100%; max-width:430px; border-radius:var(--r-xl) var(--r-xl) 0 0; padding:16px 18px 0; max-height:92vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow-modal); transition:background var(--tr)}
+  .sheet-body{overflow-y:auto; min-height:0; flex:1 1 auto; padding:0 2px 8px; margin:0 -2px; -webkit-overflow-scrolling:touch}
+  .sheet-foot{flex:none; padding:8px 0 max(18px,env(safe-area-inset-bottom)); background:var(--card)}
+  .sheet-foot .err{margin:0 0 6px}
+  .sheet .grab{width:44px; height:4px; background:var(--grab); border-radius:2px; margin:0 auto 12px; flex:none}
   .sheet h3{font-size:17px; display:flex; justify-content:space-between; align-items:center}
   .typetoggle{display:flex; gap:8px; margin:14px 0}
   .typetoggle button{flex:1; border:1.5px solid var(--line); background:var(--card); border-radius:var(--r-md); padding:11px; font-size:15px; font-weight:700; color:var(--muted); cursor:pointer; transition:background var(--tr-fast), border-color var(--tr-fast), color var(--tr-fast)}
@@ -479,10 +481,10 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       background:var(--bg); border-top:none; border-right:1px solid var(--line)}
     nav button{flex:none; flex-direction:row; justify-content:flex-start; width:100%; padding:11px 14px; border-radius:12px;
       font-size:14px; font-weight:600; color:var(--muted)}
-    nav button .tabc{gap:12px; width:100%}
+    nav button .tabc{flex-direction:row; gap:12px; width:100%}
     nav button .tabc::before{display:none}
     nav button .ni{width:22px; height:22px}
-    nav button .nl{max-width:none; opacity:1; overflow:visible; margin-left:0; transition:none; font-weight:inherit}
+    nav button .nl{max-width:none; opacity:1; overflow:visible; margin-left:0; transition:none; font-weight:inherit; font-size:14px; line-height:normal}
     nav button.on{background:var(--accent-soft); color:var(--accent-deep); font-weight:700}
     nav button.on .nl{max-width:none; margin-left:0; font-weight:700}
     nav button:hover{color:var(--ink)}
@@ -545,11 +547,12 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     #scr-analytics .wrap>.card:nth-child(3){grid-column:1; grid-row:2}
     #scr-analytics .wrap>.card:nth-child(4){grid-column:2; grid-row:2}
     /* настройки: две колонки карточек */
-    #scr-settings .wrap{columns:2; column-gap:20px}
-    #scr-settings .card{break-inside:avoid; margin-bottom:20px}
+    #scr-settings .wrap{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start}
+    #scr-settings .card{margin-bottom:0}
     /* запись — центрированное окно вместо нижней шторки */
     #modal{align-items:center; padding:24px}
-    .sheet{max-width:500px; border-radius:var(--r-xl); padding:22px 24px 24px; max-height:88vh}
+    .sheet{max-width:500px; border-radius:var(--r-xl); padding:22px 24px 0; max-height:88vh}
+    .sheet-foot{padding-bottom:20px}
     .sheet .grab{display:none}
     #modal.open .sheet{animation:cardIn .25s ease}
     #toast{left:calc(50% + 118px); bottom:32px}
@@ -578,6 +581,61 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   #start-modal .lmx b{color:var(--ink)}
   #start-modal .steps{margin:0; padding-left:18px}
   #start-modal .steps li{margin-bottom:7px}
+  /* ── онбординг и подсказки новичку ── */
+  #scr-home.is-empty .wrap{display:block}
+  #scr-home.is-empty #onboard{max-width:430px}
+  #scr-home.is-empty #home-splitter{display:none}
+  .hero{padding:2px 2px 0}
+  .hero .big{font-size:20px; font-weight:800; letter-spacing:-.2px; margin:4px 0 6px}
+  .hero p{font-size:13.5px; line-height:1.55; margin-bottom:14px}
+  .heroart{width:104px; margin:0 auto 2px}
+  .hero .btn.primary{padding:14px; font-size:15.5px}
+  .hero-demo-note{font-size:11.5px; color:var(--muted); margin-top:5px; line-height:1.4}
+  .hero-links{display:flex; flex-wrap:wrap; justify-content:center; gap:2px 14px; margin-top:14px}
+  .linkbtn{border:none; background:none; padding:4px 0; font-size:12.5px; font-weight:600; color:var(--accent-deep); cursor:pointer; text-decoration:underline; text-underline-offset:2px; font-family:inherit}
+  .hero-note{font-size:11px; color:var(--muted); margin-top:10px; line-height:1.4}
+  @media (max-height:700px){ .heroart{display:none} }
+  .formhint{font-size:11.5px; color:var(--muted); margin:-6px 0 10px; line-height:1.4}
+  .fldhint{font-size:11.5px; color:var(--muted); margin:-3px 0 6px; line-height:1.4}
+  .inlineadd{display:flex; gap:6px; margin-top:8px}
+  .inlineadd input{flex:1; min-width:0; border:1px solid var(--line); border-radius:10px; padding:9px 11px; font-size:14px; background:var(--card); color:var(--ink)}
+  .inlineadd .btn{flex:none; padding:9px 13px; font-size:12.5px}
+  .pickchip.addchip{border-style:dashed; color:var(--accent-deep); border-color:var(--accent); background:transparent}
+  /* демо-метка на главной */
+  #demo-badge{margin:0 0 10px; grid-column:1/-1}
+  .demo-strip{display:flex; align-items:center; gap:10px; background:var(--tint-blue); border:1px solid rgba(91,141,239,.35); border-radius:var(--r-md); padding:10px 12px; font-size:12.5px; color:var(--ink); line-height:1.45}
+  .demo-strip>div{flex:1}
+  .demo-btn{flex:none; background:var(--btn-bg); color:var(--btn-ink); border:none; border-radius:var(--r-sm); padding:8px 13px; font-size:12.5px; font-weight:700; cursor:pointer}
+  /* установка приложения: компактная плашка, универсальная шторка, карточка в настройках */
+  #pwa-hint{margin:0 0 10px; grid-column:1/-1}
+  .pwa-x{flex:none; background:none; border:none; color:var(--muted); font-size:15px; cursor:pointer; width:36px; height:36px; margin:-6px -8px -6px 0; display:flex; align-items:center; justify-content:center}
+  #install-modal{position:fixed; inset:0; background:var(--backdrop); z-index:58; display:none; align-items:center; justify-content:center; padding:20px}
+  #install-modal.open{display:flex; animation:fadeIn .25s ease}
+  #install-modal .lmodal{background:var(--card); width:min(390px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--shadow-modal); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1); max-height:88vh; overflow:auto}
+  #install-modal .lmt{font-size:17px; font-weight:800; margin-bottom:8px}
+  #install-modal .lmx{font-size:13px; line-height:1.6; color:var(--muted)}
+  #install-modal .lmx b{color:var(--ink)}
+  #install-actions{display:flex; flex-direction:column; gap:8px}
+  .install-steps{margin:0; padding-left:18px}
+  .install-steps li{margin-bottom:7px}
+  .install-note{font-size:12px; color:var(--muted); line-height:1.5; margin-top:8px}
+  .install-why{font-size:12.5px; color:var(--muted); line-height:1.5; margin-bottom:10px}
+  .shareico{display:inline-block; width:15px; height:15px; vertical-align:-2px; margin:0 2px}
+  .install-card-line{font-size:13px; color:var(--muted); line-height:1.55; margin-bottom:10px}
+  /* настройки: справочники под одним заголовком, переименование, подсказки */
+  .subdir{padding-top:12px; margin-top:12px; border-top:1px solid var(--line)}
+  .subdir:first-of-type{padding-top:0; margin-top:0; border-top:none}
+  .subdir h3{font-size:14px; font-weight:700; margin-bottom:2px}
+  .subdir .fldhint{margin:0 0 8px}
+  .card-intro{font-size:12px; color:var(--muted); line-height:1.5; margin:-2px 0 12px}
+  .listedit span{gap:2px}
+  .listedit button{min-width:24px; min-height:24px; display:inline-flex; align-items:center; justify-content:center; padding:2px; border-radius:6px}
+  .listedit button.ren{color:var(--muted)}
+  .listedit .ren-inp{width:132px; border:1px solid var(--accent); border-radius:8px; padding:3px 7px; font-size:12.5px; background:var(--card); color:var(--ink); outline:none}
+  .listedit button.ok{color:var(--accent-deep); font-weight:700}
+  .rename-row{display:inline-flex; align-items:center; gap:3px; margin:0 6px 6px 0; background:var(--accent-soft); border-radius:999px; padding:3px 6px 3px 8px}
+  .addline .btn{padding:8px 12px; font-size:12.5px; white-space:nowrap}
+  @media (max-width:360px){ .addline .btn{padding:8px 10px; font-size:12px} }
 </style>
 </head>
 <body>
@@ -599,10 +657,12 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       <div class="mslider" id="mslider"><div class="mtrack" id="mtrack"></div></div>
       <div id="pwa-hint" style="display:none"></div>
       <div id="backup-hint" style="display:none"></div>
+      <div id="demo-badge" style="display:none"></div>
       <div class="card" id="summary-card">
         <h2 id="sum-title">Сводка месяца</h2>
+        <div class="bigcap" id="sum-cap">Доход за месяц</div>
         <div class="sumbig"><div class="big" id="s-prof">—</div><span class="delta" id="sum-delta" style="display:none"></span></div>
-        <div class="lrow"><span class="lico in">↑</span>Прибыль<b id="s-in">—</b></div>
+        <div class="lrow" id="prof-row"><span class="lico in">↑</span>Прибыль<b id="s-in">—</b></div>
         <div class="lrow" id="exp-row"><span class="lico exp">↓</span>Расход<b id="s-exp">—</b></div>
         <div class="bar" id="goal-barbox"><i id="goal-bar" style="width:0%"></i></div>
         <div class="goalline" id="goal-line"><span>Цель месяца</span><span id="goal-val">—</span></div>
@@ -628,12 +688,17 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
             <path d="M45 19l4.5 4.5M87 19l-4.5 4.5" stroke="#1FBF8F" stroke-width="2" stroke-linecap="round" opacity=".5"/>
           </svg>
           <div class="big">Начните с первой записи</div>
-          <p>Записывайте доходы и расходы за 10 секунд: сумма, источник или категория — и всё. Сводка, тренд и история клиентов собираются сами. Данные остаются на вашем устройстве.</p>
-          <button class="btn wide" style="padding:13px; font-size:15px" onclick="importTableCSV()">⬆ Импортировать операции из CSV</button>
+          <p>Записывайте доходы и расходы за 10 секунд: сумма — обязательно, тип, клиент и источник — по желанию. Сводка и аналитика соберутся сами. Данные остаются на вашем устройстве.</p>
+          <button class="btn wide primary" onclick="openEntry()">＋ Записать первую операцию</button>
           <div style="height:8px"></div>
-          <button class="btn light wide" onclick="openEntry()">＋ Записать первую операцию</button>
-          <div style="height:8px"></div>
-          <button class="btn light wide" onclick="loadDemo()">Загрузить демо-данные за 4 месяца</button>
+          <button class="btn light wide" onclick="loadDemo()">Посмотреть на демо-данных</button>
+          <div class="hero-demo-note">Пример за 4 месяца — удаляется одной кнопкой</div>
+          <div class="hero-links">
+            <button type="button" class="linkbtn" id="onboard-install" onclick="openInstallSheet()">Установить на телефон</button>
+            <button type="button" class="linkbtn" onclick="openRefs()">Настроить под себя</button>
+            <button type="button" class="linkbtn" onclick="importTableCSV()">У меня есть таблица — импорт CSV</button>
+          </div>
+          <div class="hero-note">Бесплатно: 20 ручных записей в месяц · без рекламы и регистрации</div>
         </div>
       </div>
       <div class="card" id="pro-card" style="display:none">
@@ -731,15 +796,42 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 
   <div id="scr-settings" class="tabscr" style="display:none">
     <div class="wrap">
+      <div class="card" id="card-refs">
+        <h2>Мои типы и источники</h2>
+        <div class="card-intro">Замените примеры на свои — это займёт минуту. Нажмите ✕, чтобы убрать лишнее, ✎ — чтобы переименовать, и добавьте свои варианты.</div>
+        <div class="subdir">
+          <h3>Типы дохода</h3>
+          <div class="fldhint">За что вы получаете деньги — например, «Консультация» или «Сайт».</div>
+          <div class="listedit" id="lst-srv"></div>
+          <div class="addline"><input id="new-srv" placeholder="Новый тип дохода" maxlength="40"><button class="btn" onclick="addItem('services','new-srv')">＋ Добавить</button></div>
+        </div>
+        <div class="subdir">
+          <h3>Источники дохода</h3>
+          <div class="fldhint">Откуда приходят клиенты — например, «Соцсети» или «Рекомендации».</div>
+          <div class="listedit" id="lst-src"></div>
+          <div class="addline"><input id="new-src" placeholder="Новый источник" maxlength="40"><button class="btn" onclick="addItem('sources','new-src')">＋ Добавить</button></div>
+        </div>
+        <div class="subdir">
+          <h3>Категории расходов</h3>
+          <div class="fldhint">На что вы тратите — например, «Реклама» или «Подписки».</div>
+          <div class="listedit" id="lst-cat"></div>
+          <div class="addline"><input id="new-cat" placeholder="Новая категория" maxlength="40"><button class="btn" onclick="addItem('categories','new-cat')">＋ Добавить</button></div>
+        </div>
+        <div class="subdir">
+          <h3>Теги-значки</h3>
+          <div class="fldhint">Необязательные метки для записей — например, «Срочно» или «Постоянный клиент».</div>
+          <div class="listedit" id="lst-tag"></div>
+          <div class="addline"><input id="new-tag" placeholder="Новый тег" maxlength="24"><button class="btn" onclick="addItem('tags','new-tag')">＋ Добавить</button></div>
+        </div>
+      </div>
       <div class="card">
-        <h2>Цель и лимит месяца</h2>
+        <h2>Цель месяца</h2>
         <div class="row"><span>Цель по доходу, ₽</span><input type="number" id="inp-goal" onchange="setGoal(this.value)"></div>
         <div class="row"><span>Бесплатный тариф</span><b style="font-size:13px">20 ручных записей/мес</b></div>
       </div>
-      <div class="card" id="pro-settings-card">
-        <h2>Дзынь Pro</h2>
-        <div id="pro-status" class="about" style="margin-bottom:10px"></div>
-        <div id="pro-settings-actions" class="pro-actions"></div>
+      <div class="card" id="install-card">
+        <h2>Приложение на устройстве</h2>
+        <div id="install-card-body"></div>
       </div>
       <div class="card">
         <h2>Оформление</h2>
@@ -748,29 +840,14 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <div class="row" style="border-bottom:none"><span>Звук монетки при записи дохода</span><button id="sound-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="setSound(!S.sound)">Вкл</button></div>
         <div class="row" style="border-bottom:none"><span>Кнопка «− Расход» на главной</span><button id="expfab-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="setExpFab(S.showExpFab===false)">Вкл</button></div>
       </div>
-      <div class="card">
-        <h2>Источники дохода</h2>
-        <div class="listedit" id="lst-src"></div>
-        <div class="addline"><input id="new-src" placeholder="Новый источник"><button class="btn" onclick="addItem('sources','new-src')">+</button></div>
-      </div>
-      <div class="card">
-        <h2>Категории расходов</h2>
-        <div class="listedit" id="lst-cat"></div>
-        <div class="addline"><input id="new-cat" placeholder="Новая категория"><button class="btn" onclick="addItem('categories','new-cat')">+</button></div>
-      </div>
-      <div class="card">
-        <h2>Типы дохода (виды услуг)</h2>
-        <div class="listedit" id="lst-srv"></div>
-        <div class="addline"><input id="new-srv" placeholder="Новый тип дохода"><button class="btn" onclick="addItem('services','new-srv')">+</button></div>
-      </div>
-      <div class="card">
-        <h2>Теги-значки</h2>
-        <div class="listedit" id="lst-tag"></div>
-        <div class="addline"><input id="new-tag" placeholder="Новый тег"><button class="btn" onclick="addItem('tags','new-tag')">+</button></div>
+      <div class="card" id="pro-settings-card">
+        <h2>Дзынь Pro</h2>
+        <div id="pro-status" class="about" style="margin-bottom:10px"></div>
+        <div id="pro-settings-actions" class="pro-actions"></div>
       </div>
       <div class="card">
         <h2>Данные</h2>
-        <button class="btn light wide" onclick="backupAll()">🛡 Скачать резервную копию (всё)</button>
+        <button class="btn light wide" onclick="backupAll()">🛡 Скачать копию записей (файл)</button>
         <div style="height:8px"></div>
         <button class="btn light wide" onclick="restoreBackup()">⤴ Восстановить из копии…</button>
         <input type="file" id="restore-file" accept=".json,application/json" style="display:none">
@@ -799,7 +876,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div class="card">
         <h2>О приложении</h2>
-        <div class="about"><b>Дзынь · v3.2.5</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
+        <div class="about"><b>Дзынь · v3.3.0</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
       </div>
       <div style="height:8px"></div>
     </div>
@@ -816,6 +893,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   <div id="modal" onclick="if(event.target===this)closeEntry()">
     <div class="sheet">
       <div class="grab"></div>
+      <div class="sheet-body">
       <h3><span id="mtitle">Новая запись</span></h3>
       <div class="typetoggle">
         <button id="tt-inc" class="on inc" onclick="setType('income')">＋ Приход</button>
@@ -826,9 +904,16 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" onfocus="unformatAmount(this)" oninput="onAmountInput(this)" onblur="formatAmount(this)">
         <span class="cur">₽</span>
       </div>
+      <div class="formhint" id="form-hint">Обязательна только сумма — остальное можно не заполнять.</div>
       <div id="income-extra">
         <div class="fldlbl">Тип дохода</div>
+        <div class="fldhint">Что вы сделали — например, «Лендинг» или «Консультация».</div>
         <div class="pickchips" id="srv-chips"></div>
+        <div class="inlineadd" id="srv-add" style="display:none">
+          <input id="srv-add-inp" placeholder="Свой тип — например, Консультация" maxlength="40" autocomplete="off">
+          <button type="button" class="btn" onclick="confirmInlineAdd('service')">Добавить</button>
+          <button type="button" class="btn light" onclick="cancelInlineAdd('service')">Отмена</button>
+        </div>
       </div>
       <div id="client-block">
         <div class="fldlbl">Клиент</div>
@@ -841,11 +926,23 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div id="source-wrap">
         <div class="fldlbl">Источник</div>
-        <select id="sel-src" class="sel"></select>
+        <div class="fldhint">Откуда пришёл клиент — например, «Соцсети» или «Рекомендации».</div>
+        <select id="sel-src" class="sel" onchange="onPickChange('source')"></select>
+        <div class="inlineadd" id="src-add" style="display:none">
+          <input id="src-add-inp" placeholder="Свой источник" maxlength="40" autocomplete="off">
+          <button type="button" class="btn" onclick="confirmInlineAdd('source')">Добавить</button>
+          <button type="button" class="btn light" onclick="cancelInlineAdd('source')">Отмена</button>
+        </div>
       </div>
       <div id="expense-extra" style="display:none">
         <div class="fldlbl">Категория расхода</div>
-        <select id="sel-cat" class="sel"></select>
+        <div class="fldhint">На что вы потратили — например, «Подписки» или «Еда».</div>
+        <select id="sel-cat" class="sel" onchange="onPickChange('category')"></select>
+        <div class="inlineadd" id="cat-add" style="display:none">
+          <input id="cat-add-inp" placeholder="Своя категория" maxlength="40" autocomplete="off">
+          <button type="button" class="btn" onclick="confirmInlineAdd('category')">Добавить</button>
+          <button type="button" class="btn light" onclick="cancelInlineAdd('category')">Отмена</button>
+        </div>
       </div>
       <div class="fldlbl">Комментарий</div>
       <textarea id="comment" class="txt" rows="3" placeholder="Например: лендинг для А. — правки в объёме"></textarea>
@@ -853,9 +950,11 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <svg class="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></svg>
         <div class="chips" id="tag-chips"></div>
       </div>
-      <div class="err" id="err"></div>
-      <div style="height:14px"></div>
-      <button class="btn wide" style="padding:14px; font-size:16px" onclick="saveEntry()">Сохранить</button>
+      </div>
+      <div class="sheet-foot">
+        <div class="err" id="err"></div>
+        <button class="btn wide" style="padding:14px; font-size:16px" onclick="saveEntry()">Сохранить</button>
+      </div>
     </div>
   </div>
 
@@ -864,11 +963,11 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       <div class="lmt">Лимит бесплатного тарифа</div>
       <div class="lmx" id="lm-text"></div>
       <div style="height:14px"></div>
-      <button class="btn wide" onclick="openProBuy()">Купить Pro — 690 ₽</button>
-      <div style="height:8px"></div>
-      <button class="btn light wide" onclick="openProKey()">У меня есть ключ Pro</button>
-      <div style="height:8px"></div>
-      <button class="btn light wide" onclick="closeLimitModal()">Не сейчас</button>
+      <div id="lm-actions" class="pro-actions">
+        <button id="lm-buy" class="btn wide" onclick="openProBuy()">Купить Pro — 690 ₽</button>
+        <button id="lm-key" class="btn light wide" onclick="openProKey()">У меня есть ключ Pro</button>
+        <button id="lm-close" class="btn light wide" onclick="closeLimitModal()">Не сейчас</button>
+      </div>
     </div>
   </div>
 
@@ -892,15 +991,24 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       <div class="lmt" id="start-modal-title">Как начать</div>
       <div class="lmx">
         <ol class="steps">
-          <li><b>Установите вкладку на рабочий стол.</b> В Chrome — «Установить», в Safari — «Поделиться → На экран „Домой“».</li>
-          <li><b>Удалите демо-данные.</b> Кнопка ниже или Настройки → Данные.</li>
+          <li id="start-step-install"><b>Установите Дзынь на рабочий стол.</b> <span id="start-install-hint"></span> <button type="button" class="linkbtn" onclick="closeStartModal();openInstallSheet()">Как установить</button></li>
+          <li><b>Удалите демо-данные.</b> Кнопка ниже — свои записи останутся, демо-записи не считаются в лимит.</li>
           <li><b>Создайте первую запись.</b> Нажмите «＋ Приход» или «− Расход».</li>
         </ol>
       </div>
       <div style="height:14px"></div>
-      <button class="btn light wide" onclick="clearDemo()">Удалить демо-данные</button>
+      <button class="btn wide" onclick="clearDemo()">Удалить демо-данные</button>
       <div style="height:8px"></div>
-      <button class="btn wide" onclick="closeStartModal()">Позже</button>
+      <button class="btn light wide" onclick="closeStartModal()">Позже</button>
+    </div>
+  </div>
+
+  <div id="install-modal" onclick="if(event.target===this)closeInstallModal()">
+    <div class="lmodal" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="lmt" id="install-title">Установить Дзынь</div>
+      <div class="lmx" id="install-body"></div>
+      <div style="height:14px"></div>
+      <div id="install-actions"></div>
     </div>
   </div>
 
@@ -913,7 +1021,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.2.5';
+const APP_VERSION='v3.3.0';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -1045,7 +1153,7 @@ function freshState(){
   return {ops:[], sources:['Биржи фриланса','Соцсети','Рекомендации','Поиск','Реклама'],
     categories:['Реклама','Подписки','Налоги','Прочее'],
     services:['Лендинг','Сайт','Поддержка','Аудит','Прочее'],
-    clients:[], contacts:{}, notes:{}, tags:[], goal:0, limit:FREE_LIMIT, theme:'auto', sound:true, showExpFab:true, trash:[], measures:[], pro:null, lastBackupAt:0, backupSnoozeUntil:0, demo:false, manualEntryDone:false, created:new Date().toISOString()};
+    clients:[], contacts:{}, notes:{}, tags:[], goal:0, limit:FREE_LIMIT, theme:'auto', sound:true, showExpFab:true, trash:[], measures:[], pro:null, lastBackupAt:0, backupSnoozeUntil:0, demo:false, preDemoGoal:0, demoDismissed:false, manualEntryDone:false, created:new Date().toISOString()};
 }
 function buildDemo(){
   const st=freshState(), now=new Date(), ops=[];
@@ -1065,7 +1173,7 @@ function buildDemo(){
   const m4=[['Биржи фриланса',10000,'Сайт'],['Рекомендации',26000,'Поддержка'],['Соцсети',8000,'Лендинг'],['Биржи фриланса',16000,'Аудит'],['Поиск',5000,'Сайт'],['Реклама',9000,'Лендинг'],['Рекомендации',22000,'Поддержка']];
   m4.forEach((x,i)=>add(3,(i*4)%27+1,'income',x[1],x[0],'','',x[2],''));
   [['Реклама',3000],['Подписки',1200],['Налоги',6000],['Прочее',600]].forEach((x,i)=>add(3,(i*8)%27+1,'expense',x[1],x[0]));
-  st.ops=ops; st.clients=DEMO_CLIENTS.slice(); st.goal=130000; st.demo=true;
+  st.ops=ops; st.clients=DEMO_CLIENTS.slice(); st.goal=200000; st.demo=true;
   st.contacts={'Алексей':'демо-контакт','Мария':'демо-контакт','Студия «Кедр»':'демо-контакт','ООО «Вектор»':'демо-контакт'};
   st.notes={'Алексей':'Приходит по рекомендации, платит в срок','Мария':'Согласовывает ТЗ до недели','Студия «Кедр»':'Постоянная поддержка, платит в срок'};
   return st;
@@ -1077,8 +1185,11 @@ function clearDemo(){
   const used=new Set(S.ops.map(o=>o.client).filter(Boolean));
   DEMO_CLIENTS.forEach(c=>{if(used.has(c))return; S.clients=S.clients.filter(x=>x!==c); delete S.contacts[c]; delete S.notes[c];});
   S.demo=false; S.demoDismissed=true; curMonth=null;
+  /* цель из демо не должна оставаться у пользователя: возвращаем ту, что была до демо (по умолчанию 0) */
+  S.goal=S.preDemoGoal||0; S.preDemoGoal=0;
   pushTrash('all',snap,'Демо-данные');
   persist(); closeStartModal(); renderAll();
+  if(document.getElementById('scr-settings').style.display==='block')renderSettings();
   toast('Демо-данные удалены',false,{label:'Вернуть',fn:()=>restoreTrash(S.trash[0].id)});
 }
 let IDB=null, idbReady=null, localSavedAt=0;
@@ -1095,6 +1206,8 @@ function normalizeState(p){
   if(!p.lastBackupAt)p.lastBackupAt=0;
   if(!p.backupSnoozeUntil)p.backupSnoozeUntil=0;
   if(p.demo!==true)p.demo=false;
+  if(typeof p.preDemoGoal!=='number')p.preDemoGoal=0;
+  if(p.demoDismissed!==true)p.demoDismissed=false;
   if(p.manualEntryDone!==true)p.manualEntryDone=false;
   p.limit=FREE_LIMIT;
   return p;
@@ -1130,20 +1243,47 @@ function persist(){
   try{localStorage.setItem(KEY,JSON.stringify(S)); localStorage.setItem(KEY+'_at',String(now)); localSavedAt=now;}catch(e){}
   if(idbReady){idbReady.then(function(db){if(db)return idbPut(db,IDB_KEY,{state:S,savedAt:now});}).catch(function(){});}
 }
+function activateDemoState(){
+  /* запоминаем цель, которая была у пользователя до демо, чтобы вернуть её после удаления демо */
+  const keepGoal=S&&!S.demo?(S.goal||0):((S&&S.preDemoGoal)||0);
+  const keepPro=S?S.pro:null;
+  const st=buildDemo(); st.pro=keepPro; st.preDemoGoal=keepGoal;
+  S=st; curMonth=null;
+}
 function maybeLoadDemo(){
   if(!WANT_DEMO||!S||S.ops.length||S.demo||S.demoDismissed)return false;
-  S=buildDemo(); S.demo=true; curMonth=null;
+  activateDemoState();
   return true;
 }
-function showStartModal(){const m=document.getElementById('start-modal'); if(!m)return; m.classList.add('open'); m.setAttribute('aria-hidden','false');}
+const START_MODAL_DELAY=7000;
+function startInstallHint(){
+  const env=detectEnv();
+  if(env.inapp)return 'Сначала откройте сайт в браузере (⋮ → «Открыть в браузере»), затем установите по инструкции.';
+  if(env.ios)return 'В Safari — «Поделиться» → «На экран „Домой“».';
+  if(env.android)return 'В Chrome — меню ⋮ → «Установить приложение».';
+  return 'В Chrome или Edge — значок установки в адресной строке.';
+}
+function showStartModal(){
+  const m=document.getElementById('start-modal'); if(!m)return;
+  const step=document.getElementById('start-step-install');
+  if(step){
+    const hide=isInstalled();
+    step.style.display=hide?'none':'';
+    if(!hide){const h=document.getElementById('start-install-hint'); if(h)h.textContent=startInstallHint();}
+  }
+  m.classList.add('open'); m.setAttribute('aria-hidden','false');
+}
 function closeStartModal(){const m=document.getElementById('start-modal'); if(m){m.classList.remove('open'); m.setAttribute('aria-hidden','true');}}
 function scheduleStartOnboarding(){
-  if(!WANT_DEMO||!S||!S.demo)return;
-  try{if(sessionStorage.getItem('dzin_start_modal_shown')==='1')return;}catch(e){}
-  setTimeout(function(){
-    try{sessionStorage.setItem('dzin_start_modal_shown','1');}catch(e){}
-    if(S&&S.demo)showStartModal();
-  },15000);
+  if(!S||!S.demo)return;
+  let shown=false; try{shown=localStorage.getItem('dzin_start_modal_shown')==='1';}catch(e){}
+  if(shown)return;
+  if(window.__startTimer)clearTimeout(window.__startTimer);
+  window.__startTimer=setTimeout(function(){
+    if(!S||!S.demo)return;
+    try{localStorage.setItem('dzin_start_modal_shown','1');}catch(e){}
+    showStartModal();
+  },START_MODAL_DELAY);
 }
 function afterStorageReady(){
   const demoLoaded=maybeLoadDemo();
@@ -1202,20 +1342,27 @@ function periodKeys(){
   if(!filled.length)return [months[months.length-1]];
   return months.slice(months.indexOf(filled[0]), months.indexOf(filled[filled.length-1])+1);
 }
-function usedThisMonth(){return monthOps(monthKeyNow()).length}
-/* лимит считается по месяцу самой операции, а не по текущему календарю */
-function usedForDate(dstr){return monthOps(monthKeyOf(dstr)).length}
+function usedThisMonth(){return monthOps(monthKeyNow()).filter(o=>!o.demo).length}
+/* лимит считается по месяцу самой операции, а не по текущему календарю; демо-записи в лимит не входят */
+function usedForDate(dstr){return monthOps(monthKeyOf(dstr)).filter(o=>!o.demo).length}
 function limitReachedFor(dstr){return !isPro() && usedForDate(dstr)>=FREE_LIMIT}
 
 /* ── рендер: главная ── */
 function renderHome(){
   const k=curMonth||monthKeyNow(), s=sums(k);
+  const isEmpty=!S.ops.length;
+  const home=document.getElementById('scr-home'); if(home)home.classList.toggle('is-empty',isEmpty);
+  /* пустое состояние = онбординг: пустые сводка, слайдер и список операций не занимают экран */
+  const showEl=(id,on)=>{const el=document.getElementById(id); if(el)el.style.display=on?'':'none'};
+  showEl('mslider',!isEmpty); showEl('summary-card',!isEmpty); showEl('ops-card',!isEmpty);
+  if(isEmpty)curMonth=null;
   renderMonthSlider();
   document.getElementById('sum-title').textContent=capMonth(monthLabel(k));
+  document.getElementById('sum-cap').textContent='Доход за '+MONTHS[+k.slice(5,7)-1];
   document.getElementById('s-prof').textContent=money(s.inc);
   document.getElementById('s-in').textContent=money(s.prof);
   document.getElementById('s-exp').textContent=money(s.exp);
-  /* дельта к предыдущему месяцу — бейдж у большой цифры; текущий месяц сравниваем с таким же числом дней прошлого */
+  /* дельта к предыдущему месяцу — только когда есть с чем сравнивать; текущий месяц сравниваем с теми же днями прошлого */
   const [ky,km]=k.split('-').map(Number), pd=new Date(ky,km-2,1), pk=dateToD(pd).slice(0,7);
   const dEl=document.getElementById('sum-delta');
   let curCmp=s.inc, prevCmp=sums(pk).inc, cmpDays=0;
@@ -1225,7 +1372,7 @@ function renderHome(){
     curCmp=incomeInMonthUpTo(k,cmpDays);
     prevCmp=incomeInMonthUpTo(pk,cmpDays);
   }
-  if(prevCmp||curCmp){
+  if(prevCmp>0){
     const diff=curCmp-prevCmp, dv=diff/Math.abs(prevCmp||1)*100, prevShort=MONTHS[pd.getMonth()].slice(0,3);
     dEl.style.display='';
     if(Math.abs(prevCmp)<1000||Math.abs(dv)>300){
@@ -1236,7 +1383,8 @@ function renderHome(){
     dEl.className='delta '+(diff>=0?'up':'down');
     dEl.title=cmpDays?('Сравнение с '+cmpDays+' дн. прошлого месяца'):'';
   }else{dEl.style.display='none'; dEl.title='';}
-  /* расход и цель показываем, только когда они есть */
+  /* прибыль и расход показываем, только когда они есть: без расходов большая цифра дохода не дублируется */
+  document.getElementById('prof-row').style.display=s.exp>0?'':'none';
   document.getElementById('exp-row').style.display=s.exp>0?'':'none';
   const gb=document.getElementById('goal-barbox'), gl=document.getElementById('goal-line');
   if(S.goal>0){
@@ -1248,14 +1396,22 @@ function renderHome(){
     gb.style.display='none'; gl.style.display='none';
     document.getElementById('goal-val').textContent='';
   }
-  document.getElementById('onboard').style.display=S.ops.length?'none':'block';
-  /* лимит: компактный чип в шапке; Pro-карточка появляется только при блокировке */
-  const used=monthOps(curMonth||monthKeyNow()).length, chip=document.getElementById('limit-chip');
-  if(isPro()){chip.textContent='Pro'; chip.className=''; chip.title='Дзынь Pro: безлимит ручных записей'; document.getElementById('pro-card').style.display='none';}
-  else{chip.textContent=used+' / '+FREE_LIMIT; chip.className=used>=FREE_LIMIT?'max':used>=FREE_LIMIT-5?'warn':''; chip.title='Лимит бесплатного тарифа'; document.getElementById('pro-card').style.display=used>=FREE_LIMIT?'block':'none';}
+  document.getElementById('onboard').style.display=isEmpty?'block':'none';
+  const obi=document.getElementById('onboard-install'); if(obi)obi.style.display=isInstalled()?'none':'';
+  /* демо-метка: пока данные демонстрационные — на главной всегда видно, что это пример */
+  const db=document.getElementById('demo-badge');
+  if(db){
+    if(S.demo){db.style.display='block'; db.innerHTML='<div class="demo-strip"><div><b>Демо-данные.</b> Это пример за 4 месяца, а не ваши записи. Демо не считается в лимит 20 записей.</div><button class="demo-btn" onclick="clearDemo()">Удалить</button></div>';}
+    else{db.style.display='none'; db.innerHTML='';}
+  }
+  /* лимит: компактный чип в шапке; на пустом экране скрыт, Pro-карточка появляется только при блокировке */
+  const used=monthOps(curMonth||monthKeyNow()).filter(o=>!o.demo).length, chip=document.getElementById('limit-chip'), proCard=document.getElementById('pro-card');
+  if(isEmpty){chip.style.display='none'; chip.className=''; proCard.style.display='none';}
+  else if(isPro()){chip.style.display=''; chip.textContent='Pro'; chip.className=''; chip.title='Дзынь Pro: безлимит ручных записей'; proCard.style.display='none';}
+  else{chip.style.display=''; chip.textContent=used+' / '+FREE_LIMIT; chip.className=used>=FREE_LIMIT?'max':used>=FREE_LIMIT-5?'warn':''; chip.title='Лимит бесплатного тарифа: '+used+' из '+FREE_LIMIT+' ручных записей'; proCard.style.display=used>=FREE_LIMIT?'block':'none';}
   renderBackupHint();
   const fabs=document.getElementById('fabs');
-  fabs.style.display=S.ops.length?'flex':'none'; /* на пустом экране кнопка уже есть в онбординге */
+  fabs.style.display=isEmpty?'none':'flex'; /* на пустом экране кнопка уже есть в онбординге */
   fabs.classList.toggle('single',S.showExpFab===false);
   document.getElementById('fab-exp').style.display=S.showExpFab===false?'none':'';
   /* фильтры (тип, источник, тег) — поповер за кнопкой-воронкой справа от заголовка */
@@ -1319,13 +1475,21 @@ function renderHomePie(k){
       return '<div class="dli" title="'+esc(tip)+'"><i style="background:'+it.color+'"></i><span class="nm">'+esc(it.nm)+'</span><span class="amt">'+money(it.v)+' · '+pct+'</span></div>'}).join('')+'</div></div>';
 }
 
-function backupDue(){ if(!S.manualEntryDone||!S.ops.length)return false; const now=Date.now(); if(S.backupSnoozeUntil&&S.backupSnoozeUntil>now)return false; return !S.lastBackupAt||(now-S.lastBackupAt>7*24*60*60*1000); }
+function backupDue(){
+  /* напоминание не в первый же момент: после 3 своих записей или через 3 дня после первой */
+  const own=S.ops.filter(o=>!o.demo).length;
+  if(!own)return false;
+  const age=Date.now()-new Date(S.created||Date.now()).getTime();
+  if(own<3 && !(own>=1 && age>3*24*60*60*1000))return false;
+  const now=Date.now(); if(S.backupSnoozeUntil&&S.backupSnoozeUntil>now)return false;
+  return !S.lastBackupAt||(now-S.lastBackupAt>7*24*60*60*1000);
+}
 function renderBackupHint(){
   const el=document.getElementById('backup-hint'); if(!el)return;
   if(!backupDue()){el.style.display='none'; el.innerHTML=''; return;}
-  el.innerHTML='<div class="backup-strip"><div><b>Резервная копия:</b> данные хранятся в браузере. Очистка браузера или смена устройства без копии удалит записи — скачайте JSON-копию.</div>'
-    +'<button class="backup-btn" onclick="backupAll()">Скачать</button>'
-    +'<button class="pwa-x" title="Скрыть на 3 дня" onclick="snoozeBackupHint()">✕</button></div>';
+  el.innerHTML='<div class="backup-strip"><div><b>Сохраните копию записей.</b> Один файл со всеми записями — пригодится, если почистите браузер или смените телефон.</div>'
+    +'<button class="backup-btn" onclick="backupAll()">Скачать копию</button>'
+    +'<button class="pwa-x" title="Скрыть на 3 дня" aria-label="Скрыть на 3 дня" onclick="snoozeBackupHint()">✕</button></div>';
   el.style.display='block';
 }
 function snoozeBackupHint(){S.backupSnoozeUntil=Date.now()+3*24*60*60*1000; persist(); renderBackupHint();}
@@ -1537,8 +1701,9 @@ function deleteClient(){
   persist(); showClientsList(); renderAll(); undoToast(tid);
 }
 function addClientPage(){const el=document.getElementById('new-cli-page'), v=el.value.trim();
-  if(!v)return; if(S.clients.includes(v)){toast('Уже есть в списке'); return}
-  S.clients.push(v); el.value=''; persist(); renderClients(); toast('Клиент добавлен')}
+  if(!v){toast('Введите имя клиента'); el.focus(); return}
+  if(S.clients.some(c=>c.toLowerCase()===v.toLowerCase())){toast('Уже есть в списке'); return}
+  S.clients.push(v); el.value=''; persist(); renderClients(); toast('Клиент добавлен'); el.focus()}
 
 /* ── рендер: аналитика ── */
 function renderAnalytics(){
@@ -1583,7 +1748,8 @@ function renderAnalytics(){
 }
 /* плавная кривая через точки: Catmull–Rom → кубические безье */
 function smoothPath(pts){
-  if(pts.length<2)return '';
+  if(!pts.length)return '';
+  if(pts.length===1)return 'M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
   let d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
   for(let i=0;i<pts.length-1;i++){
     const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
@@ -1608,12 +1774,14 @@ function profitChart(ks,profs,avg){
   const selK=ks.includes(anSelMonth)?anSelMonth:ks[n-1], selI=ks.indexOf(selK);
   let out='<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>';
   /* подсветка выбранного месяца — под линиями */
-  ks.forEach((k,i)=>{out+='<rect class="mband'+(i===selI?' an-sel':'')+'" data-m="'+k+'" x="'+(pl+step*i+2).toFixed(1)+'" y="6" width="'+(step-4).toFixed(1)+'" height="'+(H-12)+'" rx="8"/>'});
+  if(n>1)ks.forEach((k,i)=>{out+='<rect class="mband'+(i===selI?' an-sel':'')+'" data-m="'+k+'" x="'+(pl+step*i+2).toFixed(1)+'" y="6" width="'+(step-4).toFixed(1)+'" height="'+(H-12)+'" rx="8"/>'});
   out+='<line class="zero" x1="'+pl+'" y1="'+y(0).toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y(0).toFixed(1)+'"/>';
-  out+='<path d="'+curve+' L '+(W-pr).toFixed(1)+' '+y(0).toFixed(1)+' L '+pts[0][0].toFixed(1)+' '+y(0).toFixed(1)+' Z" fill="url(#ga)" stroke="none"/>';
-  out+='<path class="pline" d="'+curve+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>';
-  /* пунктир среднего — поверх линии, чтобы читался сквозь заливку */
-  out+='<path class="pma" d="'+mcurve+'" fill="none" stroke="var(--blue-ink)" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"/>';
+  if(n>1){
+    out+='<path d="'+curve+' L '+(W-pr).toFixed(1)+' '+y(0).toFixed(1)+' L '+pts[0][0].toFixed(1)+' '+y(0).toFixed(1)+' Z" fill="url(#ga)" stroke="none"/>';
+    out+='<path class="pline" d="'+curve+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>';
+    /* пунктир среднего — поверх линии, чтобы читался сквозь заливку */
+    out+='<path class="pma" d="'+mcurve+'" fill="none" stroke="var(--blue-ink)" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"/>';
+  }
   /* кольцо выбранного месяца */
   ks.forEach((k,i)=>{out+='<circle class="mring'+(i===selI?' an-sel':'')+'" data-m="'+k+'" cx="'+pts[i][0].toFixed(1)+'" cy="'+pts[i][1].toFixed(1)+'" r="7.5" fill="none" stroke="var(--accent)" stroke-width="1.5"/>'});
   pts.forEach((p,i)=>{
@@ -1757,11 +1925,13 @@ function dualChart(ks,incs,exps){
   const selK=ks.includes(anSelMonth)?anSelMonth:ks[n-1], selI=ks.indexOf(selK);
   let out='<defs><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>';
   /* подсветка выбранного месяца — под линиями */
-  ks.forEach((k,i)=>{out+='<rect class="mband'+(i===selI?' an-sel':'')+'" data-m="'+k+'" x="'+(pl+step*i+2).toFixed(1)+'" y="6" width="'+(step-4).toFixed(1)+'" height="'+(H-12)+'" rx="8"/>'});
+  if(n>1)ks.forEach((k,i)=>{out+='<rect class="mband'+(i===selI?' an-sel':'')+'" data-m="'+k+'" x="'+(pl+step*i+2).toFixed(1)+'" y="6" width="'+(step-4).toFixed(1)+'" height="'+(H-12)+'" rx="8"/>'});
   out+='<line class="zero" x1="'+pl+'" y1="'+y(0).toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y(0).toFixed(1)+'"/>';
-  out+='<path d="'+ci+' L '+(W-pr).toFixed(1)+' '+y(0).toFixed(1)+' L '+pi[0][0].toFixed(1)+' '+y(0).toFixed(1)+' Z" fill="url(#gi)" stroke="none"/>';
-  out+='<path class="pline2" d="'+ci+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>';
-  out+='<path class="pline2 d2" d="'+ce+'" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>';
+  if(n>1){
+    out+='<path d="'+ci+' L '+(W-pr).toFixed(1)+' '+y(0).toFixed(1)+' L '+pi[0][0].toFixed(1)+' '+y(0).toFixed(1)+' Z" fill="url(#gi)" stroke="none"/>';
+    out+='<path class="pline2" d="'+ci+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>';
+    out+='<path class="pline2 d2" d="'+ce+'" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>';
+  }
   /* кольца выбранного месяца */
   ks.forEach((k,i)=>{
     if(incs[i])out+='<circle class="mring'+(i===selI?' an-sel':'')+'" data-m="'+k+'" cx="'+pi[i][0].toFixed(1)+'" cy="'+pi[i][1].toFixed(1)+'" r="7.5" fill="none" stroke="var(--accent)" stroke-width="1.5"/>';
@@ -1852,23 +2022,69 @@ function renderProSettings(){
     ac.innerHTML='<button class="btn wide" onclick="openProBuy()">Купить Pro — 690 ₽</button><button class="btn light wide" onclick="openProKey()">У меня есть ключ Pro</button>';
   }
 }
+let renaming=null; /* {key, idx} — какой элемент справочника сейчас переименовывается */
+function listUsage(key, v){
+  if(key==='services')return S.ops.filter(o=>o.service===v).length;
+  if(key==='sources')return S.ops.filter(o=>o.type==='income'&&o.kind===v).length;
+  if(key==='categories')return S.ops.filter(o=>o.type==='expense'&&o.kind===v).length;
+  if(key==='tags')return S.ops.filter(o=>(o.tags||[]).includes(v)).length;
+  return 0;
+}
+function deleteListItem(key,i){
+  if(S[key].length<=1&&key!=='tags'){toast('Нельзя удалить последний элемент');return}
+  const v=S[key][i], used=listUsage(key,v);
+  if(used&&!confirm('«'+v+'» используется в '+used+' записях. Удалить из списка? В старых записях название сохранится.'))return;
+  S[key].splice(i,1);
+  const tid=pushTrash('list',{key,idx:i,val:v},LISTNAMES[key]+': «'+v+'»');
+  renaming=null; renderSettings(); renderHome(); undoToast(tid);
+}
+function startRename(key,i){renaming={key:key,idx:i}; renderSettings(); const inp=document.getElementById('rename-inp'); if(inp){inp.focus(); if(inp.select)inp.select()}}
+function cancelRename(){renaming=null; renderSettings();}
+function saveRename(){
+  if(!renaming)return;
+  const inp=document.getElementById('rename-inp'); if(!inp)return;
+  const nv=inp.value.trim(), key=renaming.key, i=renaming.idx, old=S[key][i];
+  if(old===undefined){renaming=null; renderSettings(); return}
+  if(!nv){toast('Введите название'); inp.focus(); return}
+  if(nv===old){renaming=null; renderSettings(); return}
+  if(S[key].some((x,j)=>j!==i&&x.toLowerCase()===nv.toLowerCase())){toast('Уже есть в списке'); inp.focus(); return}
+  S[key][i]=nv;
+  /* переименование подтягивает и старые записи, чтобы аналитика не разъезжалась */
+  if(key==='services')S.ops.forEach(o=>{if(o.service===old)o.service=nv});
+  else if(key==='sources')S.ops.forEach(o=>{if(o.type==='income'&&o.kind===old)o.kind=nv});
+  else if(key==='categories')S.ops.forEach(o=>{if(o.type==='expense'&&o.kind===old)o.kind=nv});
+  else if(key==='tags')S.ops.forEach(o=>{if(Array.isArray(o.tags)&&o.tags.includes(old))o.tags=o.tags.map(t=>t===old?nv:t)});
+  if(filterSrv===old)filterSrv=nv; if(filterSrc===old)filterSrc=nv; if(filterTag===old)filterTag=nv;
+  if(entry.service===old)entry.service=nv; if(entry.pick===old)entry.pick=nv;
+  renaming=null; persist(); renderSettings(); renderHome(); toast('Переименовано: «'+old+'» → «'+nv+'»');
+}
 function renderSettings(){
   document.getElementById('inp-goal').value=S.goal||'';
   renderThemeChips();
   document.getElementById('sound-btn').textContent=S.sound===false?'Выкл':'Вкл';
   const xb=document.getElementById('expfab-btn'); if(xb)xb.textContent=S.showExpFab===false?'Выкл':'Вкл';
-  renderTrashCard(); renderProSettings();
+  renderTrashCard(); renderProSettings(); renderInstallCard();
   const dcb=document.getElementById('demo-clear-btn'); if(dcb){dcb.style.display=S.demo?'':'none'; document.getElementById('demo-clear-gap').style.display=S.demo?'':'none';}
-  [['sources','lst-src'],['categories','lst-cat'],['services','lst-srv'],['tags','lst-tag']].forEach(([key,el])=>{
-    const box=document.getElementById(el); box.innerHTML='';
-    S[key].forEach((x,i)=>{const s=document.createElement('span');
-      const t=document.createTextNode(x); s.appendChild(t);
-      const b=document.createElement('button'); b.textContent='✕'; b.title='удалить';
-      b.onclick=()=>{if(S[key].length<=1&&key!=='tags'){toast('Нельзя удалить последний элемент');return}
-        const v=S[key][i]; S[key].splice(i,1);
-        const tid=pushTrash('list',{key,idx:i,val:v},LISTNAMES[key]+': «'+v+'»');
-        renderSettings(); undoToast(tid)};
-      s.appendChild(b); box.appendChild(s)});
+  [['services','lst-srv'],['sources','lst-src'],['categories','lst-cat'],['tags','lst-tag']].forEach(([key,el])=>{
+    const box=document.getElementById(el); if(!box)return; box.innerHTML='';
+    S[key].forEach((x,i)=>{
+      if(renaming&&renaming.key===key&&renaming.idx===i){
+        const w=document.createElement('span'); w.className='rename-row';
+        const inp=document.createElement('input'); inp.className='ren-inp'; inp.id='rename-inp'; inp.value=x; inp.maxLength=40;
+        inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault(); saveRename()} else if(e.key==='Escape'){e.preventDefault(); cancelRename()}};
+        const ok=document.createElement('button'); ok.type='button'; ok.className='ok'; ok.textContent='✓'; ok.title='Сохранить'; ok.setAttribute('aria-label','Сохранить название'); ok.onclick=saveRename;
+        const no=document.createElement('button'); no.type='button'; no.textContent='✕'; no.title='Отмена'; no.setAttribute('aria-label','Отмена'); no.onclick=cancelRename;
+        w.appendChild(inp); w.appendChild(ok); w.appendChild(no); box.appendChild(w); return;
+      }
+      const sp=document.createElement('span');
+      sp.appendChild(document.createTextNode(x));
+      const r=document.createElement('button'); r.type='button'; r.className='ren'; r.title='переименовать'; r.setAttribute('aria-label','Переименовать «'+x+'»');
+      r.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+      r.onclick=()=>startRename(key,i);
+      const b=document.createElement('button'); b.type='button'; b.textContent='✕'; b.title='удалить'; b.setAttribute('aria-label','Удалить «'+x+'»');
+      b.onclick=()=>deleteListItem(key,i);
+      sp.appendChild(r); sp.appendChild(b); box.appendChild(sp);
+    });
   });
 }
 function setGoal(v){const n=Math.max(0,Math.round(+v||0)); S.goal=n; persist(); renderHome(); toast(n?'Цель обновлена':'Цель сброшена')}
@@ -1876,14 +2092,33 @@ function setLimit(v){const n=Math.max(1,Math.round(+v||1)); S.limit=n; persist()
 function setExpFab(v){S.showExpFab=!!v; persist(); renderHome(); renderSettings();
   toast(v?'Кнопка «− Расход» показывается':'Кнопка «− Расход» скрыта — на главной только «＋ Приход»')}
 function limitInfo(k){
-  const key=k||curMonth||monthKeyNow(), u=monthOps(key).length, left=Math.max(0,FREE_LIMIT-u);
+  const key=k||curMonth||monthKeyNow(), u=usedForDate(key+'-01'), left=Math.max(0,FREE_LIMIT-u);
+  const buy=document.getElementById('lm-buy'), keyBtn=document.getElementById('lm-key'), closeBtn=document.getElementById('lm-close');
+  const txt=document.getElementById('lm-text');
   if(isPro()){
-    document.getElementById('lm-text').innerHTML='<b>Дзынь Pro активен.</b> Безлимит ручных записей подключён — лимит 20 записей в месяц не применяется. Импорт из Google Таблиц, аналитика и экспорт работают как обычно.';
+    txt.innerHTML='<b>Дзынь Pro активен.</b> Безлимит ручных записей подключён — лимит 20 записей в месяц не применяется. Импорт из Google Таблиц, аналитика и экспорт работают как обычно.';
+    if(buy)buy.style.display='none'; if(keyBtn)keyBtn.style.display='none';
+    if(closeBtn){closeBtn.style.display=''; closeBtn.textContent='Понятно'; closeBtn.onclick=closeLimitModal;}
     document.getElementById('limit-modal').classList.add('open'); return;
   }
-  document.getElementById('lm-text').innerHTML='В бесплатном тарифе — до <b>'+FREE_LIMIT+' ручных записей в месяц</b>. В месяце «'+capMonth(monthLabel(key))+'» записано <b>'+u+' из '+FREE_LIMIT+'</b>, осталось '+left+'.'
-    +'<br><br>Импорт из Google Таблиц (CSV) не ограничен; просмотр, аналитика, экспорт CSV и резервная копия JSON всегда бесплатны — данные не становятся заложниками тарифа.'
-    +'<br><br><b>Дзынь Pro</b> — безлимит ручных записей: 690 ₽ один раз, без подписки, навсегда. Оплата и ключ — на сайте '+PRO_SITE+', письмом на '+SUPPORT_EMAIL+' или в Telegram '+SUPPORT_TG+'.';
+  if(left>0){
+    /* информационный экран: лимит ещё не достигнут — без навязывания Pro */
+    txt.innerHTML='В месяце «'+capMonth(monthLabel(key))+'» записано <b>'+u+' из '+FREE_LIMIT+'</b> ручных записей — можно добавить ещё <b>'+left+'</b>.'
+      +(S.demo?'<br><br>Демо-записи в лимит не считаются — учитываются только ваши записи.':'')
+      +'<br><br>Когда лимит закончится, новые записи этого месяца станут недоступны, но сохранённые записи, аналитика и выгрузка продолжат работать.';
+    if(buy){buy.style.display=''; buy.textContent='Понятно'; buy.onclick=closeLimitModal;}
+    if(keyBtn)keyBtn.style.display='none';
+    if(closeBtn)closeBtn.style.display='none';
+  }else{
+    /* лимит достигнут: коротко и по-человечески, без CSV/JSON в первом экране */
+    txt.innerHTML='Вы записали <b>'+FREE_LIMIT+' ручных записей</b> за месяц — это лимит бесплатной версии. Все записи сохранены: смотреть их, аналитику и выгружать можно всегда.'
+      +(S.demo?'<br><br>Демо-записи в лимит не считаются.':'')
+      +'<br><br>Чтобы записывать без ограничений, есть <b>Дзынь Pro</b> — 690 ₽ один раз, без подписки.'
+      +'<br><span style="font-size:12px">Оплата и ключ: на сайте '+PRO_SITE+', письмом на '+SUPPORT_EMAIL+' или в Telegram '+SUPPORT_TG+'.</span>';
+    if(buy){buy.style.display=''; buy.textContent='Купить Pro — 690 ₽'; buy.onclick=openProBuy;}
+    if(keyBtn)keyBtn.style.display='';
+    if(closeBtn){closeBtn.style.display=''; closeBtn.textContent='Не сейчас'; closeBtn.onclick=closeLimitModal;}
+  }
   document.getElementById('limit-modal').classList.add('open');
 }
 function closeLimitModal(){document.getElementById('limit-modal').classList.remove('open')}
@@ -1908,8 +2143,12 @@ function toggleSearchPop(){
 }
 function resetFilters(){filterSrv=filterSrc=filterTag=null; filterQuery=''; const s=document.getElementById('op-search'); if(s)s.value=''; renderHome()}
 function proInfo(){if(isPro()){toast('Дзынь Pro активен: безлимит ручных записей');return;} openProBuy();}
-function addItem(key,inpId){const el=document.getElementById(inpId), v=el.value.trim();
-  if(!v)return; if(S[key].includes(v)){toast('Уже есть в списке');return} S[key].push(v); el.value=''; persist(); renderSettings()}
+function addItem(key,inpId){
+  const el=document.getElementById(inpId), v=el.value.trim();
+  if(!v){toast('Введите название'); el.focus(); return}
+  if(S[key].some(x=>x.toLowerCase()===v.toLowerCase())){toast('Уже есть в списке'); return}
+  S[key].push(v); el.value=''; persist(); renderSettings(); renderHome(); el.focus();
+}
 
 /* ── тема оформления: auto = системная, переключение меняет только токены ── */
 const mqDark=window.matchMedia('(prefers-color-scheme: dark)');
@@ -1954,14 +2193,35 @@ function logoPop(){
 }
 
 /* ── запись ── */
-/* сумма: в поле живут только цифры и запятая, ₽ показывается отдельно */
+/* сумма: пока вводим — оставляем только цифры и разделители; на blur и при сохранении превращаем в число.
+   «15.000» и «15,000» понимаем как 15 000, «15,5» — как 15,5; ₽ показывается отдельно */
 function cleanAmount(v){
-  v=String(v).replace(/[^\d.,]/g,'').replace(/\./g,',');
-  const i=v.indexOf(',');
-  return i<0?v:v.slice(0,i+1)+v.slice(i+1).replace(/,/g,'').slice(0,2);
+  v=String(v).replace(/[^\d.,]/g,'');
+  if(!v)return '';
+  const hasDot=v.indexOf('.')>=0, hasCom=v.indexOf(',')>=0;
+  if(hasDot&&hasCom){
+    const dec=v.lastIndexOf('.')>v.lastIndexOf(',')?'.':',';
+    const idx=v.lastIndexOf(dec);
+    const intPart=v.slice(0,idx).replace(/[.,]/g,'');
+    const frac=v.slice(idx+1).replace(/[.,]/g,'').slice(0,2);
+    return (intPart||'0')+(frac?','+frac:'');
+  }
+  if(hasDot||hasCom){
+    const sep=hasDot?'.':',';
+    const parts=v.split(sep);
+    if(parts.length>1){
+      /* 15.000 / 1.500.000 / 15,000 — разделитель тысяч, а не дробная часть */
+      const thousands=/^[1-9]\d{0,2}$/.test(parts[0])&&parts.slice(1).every(p=>/^\d{3}$/.test(p));
+      if(thousands)return parts.join('');
+      const intPart=parts[0]||'0', frac=(parts[1]||'').slice(0,2);
+      return intPart+(frac?','+frac:'');
+    }
+  }
+  return v;
 }
 function onAmountInput(el){
-  const v=cleanAmount(el.value);
+  /* не переформатируем на лету: «15.000» можно спокойно допечатать, разберём на blur и при сохранении */
+  const v=el.value.replace(/[^\d.,]/g,'');
   if(v!==el.value)el.value=v;
 }
 function unformatAmount(el){el.value=cleanAmount(el.value)}
@@ -1969,7 +2229,12 @@ function formatAmount(el){
   const raw=cleanAmount(el.value);
   if(!raw)return;
   const p=raw.split(',');
-  el.value=new Intl.NumberFormat('ru-RU').format(Number(p[0]||0))+(p.length>1?','+p[1]:'');
+  el.value=new Intl.NumberFormat('ru-RU').format(Number(p[0]||0))+(p[1]?','+p[1]:'');
+}
+function parseAmount(v){
+  const raw=cleanAmount(v).replace(',','.');
+  const n=Math.round(+raw*100)/100;
+  return isFinite(n)?n:0;
 }
 function setType(t){entry.type=t;
   if(t==='expense')entry.tags=[];
@@ -1980,16 +2245,64 @@ function setType(t){entry.type=t;
   document.getElementById('source-wrap').style.display=t==='income'?'block':'none';
   document.getElementById('expense-extra').style.display=t==='expense'?'block':'none';
   document.getElementById('amount-box').classList.toggle('exp',t==='expense');
+  document.getElementById('comment').placeholder=t==='expense'?'Например: подписка на сервис или реклама':'Например: лендинг для А. — правки в объёме';
+  ['srv-add','src-add','cat-add'].forEach(id=>{const b=document.getElementById(id); if(b)b.style.display='none'});
   drawSelects(); drawServiceChips(); drawTagChips();
 }
 function drawSelects(){
   const ss=document.getElementById('sel-src');
-  /* по умолчанию — прочерк; «последний источник» больше не подставляется */
+  /* по умолчанию — прочерк; «последний источник» больше не подставляется; последний пункт — добавить свой */
   ss.innerHTML='<option value="">—</option>'
-    +S.sources.map(x=>'<option'+(entry.pick===x?' selected':'')+'>'+esc(x)+'</option>').join('');
+    +S.sources.map(x=>'<option'+(entry.pick===x?' selected':'')+'>'+esc(x)+'</option>').join('')
+    +'<option value="__add__">＋ Добавить свой источник…</option>';
   const sc=document.getElementById('sel-cat');
   sc.innerHTML='<option value="">—</option>'
-    +S.categories.map(x=>'<option'+(entry.type==='expense'&&entry.pick===x?' selected':'')+'>'+esc(x)+'</option>').join('');
+    +S.categories.map(x=>'<option'+(entry.type==='expense'&&entry.pick===x?' selected':'')+'>'+esc(x)+'</option>').join('')
+    +'<option value="__add__">＋ Добавить свою категорию…</option>';
+}
+/* свои типы, источники и категории прямо из формы записи */
+const INLINE_ADD={
+  service:{box:'srv-add', inp:'srv-add-inp', list:'services', sel:null},
+  source:{box:'src-add', inp:'src-add-inp', list:'sources', sel:'sel-src'},
+  category:{box:'cat-add', inp:'cat-add-inp', list:'categories', sel:'sel-cat'}
+};
+function openInlineAdd(kind){
+  const c=INLINE_ADD[kind]; if(!c)return;
+  ['service','source','category'].forEach(k=>{if(k!==kind){const b=document.getElementById(INLINE_ADD[k].box); if(b)b.style.display='none';}});
+  const box=document.getElementById(c.box), inp=document.getElementById(c.inp);
+  if(!box||!inp)return;
+  box.style.display='flex'; inp.value='';
+  setTimeout(()=>{try{inp.focus()}catch(e){}},30);
+}
+function cancelInlineAdd(kind){
+  const c=INLINE_ADD[kind]; if(!c)return;
+  const box=document.getElementById(c.box), inp=document.getElementById(c.inp);
+  if(box)box.style.display='none'; if(inp)inp.value='';
+  if(c.sel)drawSelects(); else drawServiceChips();
+}
+function confirmInlineAdd(kind){
+  const c=INLINE_ADD[kind]; if(!c)return;
+  const inp=document.getElementById(c.inp); if(!inp)return;
+  const v=inp.value.trim();
+  if(!v){toast('Введите название'); inp.focus(); return}
+  const list=S[c.list];
+  const hit=list.find(x=>x.toLowerCase()===v.toLowerCase());
+  const name=hit||v;
+  if(!hit)list.push(name);
+  if(kind==='service')entry.service=name; else entry.pick=name;
+  persist();
+  const box=document.getElementById(c.box); if(box)box.style.display='none'; inp.value='';
+  if(c.sel)drawSelects(); else drawServiceChips();
+  if(hit)toast('Уже было в списке — выбрано «'+name+'»');
+}
+function onPickChange(kind){
+  const sel=document.getElementById(kind==='source'?'sel-src':'sel-cat'); if(!sel)return;
+  if(sel.value==='__add__'){
+    const list=kind==='source'?S.sources:S.categories;
+    sel.value=(entry.pick&&list.includes(entry.pick))?entry.pick:'';
+    openInlineAdd(kind); return;
+  }
+  entry.pick=sel.value||null;
 }
 /* тип дохода — теги; цвет тега совпадает с цветом точки записи этого типа, по умолчанию прочерк */
 function drawServiceChips(){
@@ -2008,6 +2321,8 @@ function drawServiceChips(){
   mk('','—');
   if(entry.service&&!S.services.includes(entry.service))mk(entry.service,entry.service);
   S.services.forEach(s=>mk(s,s));
+  const add=document.createElement('button'); add.type='button'; add.className='pickchip addchip'; add.textContent='＋ Свой тип…';
+  add.onclick=()=>openInlineAdd('service'); box.appendChild(add);
 }
 function drawTagChips(){
   const box=document.getElementById('tag-chips'); box.innerHTML='';
@@ -2041,6 +2356,8 @@ function openEntry(t,prefClient){
   document.getElementById('cli-suggest').style.display='none';
   document.getElementById('err').style.display='none';
   document.getElementById('op-date').value=dateToD(new Date());
+  document.getElementById('form-hint').style.display='';
+  ['srv-add-inp','src-add-inp','cat-add-inp'].forEach(id=>{const el=document.getElementById(id); if(el)el.value=''});
   setType(entry.type);
   document.getElementById('modal').classList.add('open');
   document.getElementById('amount').focus();
@@ -2057,6 +2374,8 @@ function editOp(id){
   document.getElementById('cli-suggest').style.display='none';
   document.getElementById('err').style.display='none';
   document.getElementById('op-date').value=o.d;
+  document.getElementById('form-hint').style.display='none';
+  ['srv-add-inp','src-add-inp','cat-add-inp'].forEach(id=>{const el=document.getElementById(id); if(el)el.value=''});
   setType(o.type);
   document.getElementById('modal').classList.add('open');
 }
@@ -2072,13 +2391,14 @@ function dupOp(id){
   document.getElementById('cli-suggest').style.display='none';
   document.getElementById('err').style.display='none';
   document.getElementById('op-date').value=dateToD(new Date());
+  document.getElementById('form-hint').style.display='';
+  ['srv-add-inp','src-add-inp','cat-add-inp'].forEach(id=>{const el=document.getElementById(id); if(el)el.value=''});
   setType(o.type);
   document.getElementById('modal').classList.add('open');
 }
 function closeEntry(){document.getElementById('modal').classList.remove('open')}
 function saveEntry(){
-  const raw=document.getElementById('amount').value.replace(/[^\d,\.]/g,'').replace(',','.');
-  const amount=Math.round(+raw*100)/100;
+  const amount=parseAmount(document.getElementById('amount').value);
   const err=document.getElementById('err');
   if(!amount||amount<=0){err.textContent='Введите сумму больше нуля'; err.style.display='block'; return}
   const pickVal=entry.type==='income'?document.getElementById('sel-src').value:document.getElementById('sel-cat').value;
@@ -2099,7 +2419,7 @@ function saveEntry(){
     persist(); closeEntry(); curMonth=d.slice(0,7); renderAll(); /* слайдер показывает месяц правленой записи */
     toast('Запись обновлена'); return;
   }
-  if(limitReachedFor(d)){closeEntry(); limitInfo(monthKeyOf(d)); return}
+  if(limitReachedFor(d)){closeEntry(); hideToast(); limitInfo(monthKeyOf(d)); return}
   const isDup=entry.mode==='dup';
   S.manualEntryDone=true;
   S.ops.push({id:uid(),d,ts:new Date().toISOString(),type:entry.type,amount,kind:pickVal,
@@ -2146,6 +2466,8 @@ function restoreTrash(id){
     Object.assign(S.notes,d.notes||{});
     Object.assign(S.contacts,d.contacts||{});
     if(d.goal)S.goal=d.goal;
+    if(d.demo!==undefined)S.demo=!!d.demo;
+    if(d.preDemoGoal!==undefined)S.preDemoGoal=d.preDemoGoal||0;
   }
   S.trash.splice(i,1);
   removePrepayFeature();
@@ -2163,7 +2485,7 @@ function renderTrashCard(){
       +'<button onclick="restoreTrash(\''+t.id+'\')">Вернуть</button></div>';
   }).join('');
 }
-function snapshotData(){return {ops:S.ops,sources:S.sources,categories:S.categories,services:S.services,tags:S.tags,clients:S.clients,contacts:S.contacts,notes:S.notes,goal:S.goal}}
+function snapshotData(){return {ops:S.ops,sources:S.sources,categories:S.categories,services:S.services,tags:S.tags,clients:S.clients,contacts:S.contacts,notes:S.notes,goal:S.goal,demo:S.demo,preDemoGoal:S.preDemoGoal||0}}
 
 /* ── данные: экспорт, демо, очистка ── */
 function csvDownload(rows,name){const csv='\uFEFF'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
@@ -2372,7 +2694,7 @@ function exportMeasures(){
 }
 /* резервная копия: все данные одним файлом — перенос на новое устройство и защита от очистки памяти Safari.
    Замеры диагностики едут в копии, корзина остаётся местной (это история откатов устройства, а не данные учёта) */
-const BK_KEYS=['ops','sources','categories','services','tags','clients','contacts','notes','goal','theme','sound','showExpFab','measures','created','pro','lastBackupAt','manualEntryDone'];
+const BK_KEYS=['ops','sources','categories','services','tags','clients','contacts','notes','goal','theme','sound','showExpFab','measures','created','pro','lastBackupAt','manualEntryDone','demo','preDemoGoal'];
 function backupAll(){
   const st={}; BK_KEYS.forEach(k=>st[k]=S[k]); if(!st.notes)st.notes={};
   const pkg={app:'dzin',kind:'backup',v:1,build:APP_VERSION,exportedAt:new Date().toISOString(),
@@ -2417,8 +2739,13 @@ function restoreBackupFile(inp){
 }
 function loadDemo(){
   if(S.ops.length&&!confirm('Загрузить демо-данные? Текущие операции будут заменены.'))return;
-  const snap=snapshotData(), keepPro=S.pro; S=buildDemo(); S.pro=keepPro; pushTrash('all',snap,'Все данные (перед демо-загрузкой)');
-  persist(); renderAll(); toast('Демо-данные за 4 месяца загружены',false,{label:'Вернуть прежние',fn:()=>restoreTrash(S.trash[0].id)});
+  const snap=snapshotData();
+  activateDemoState();
+  pushTrash('all',snap,'Все данные (перед демо-загрузкой)');
+  persist(); renderAll();
+  if(document.getElementById('scr-settings').style.display==='block')renderSettings();
+  toast('Демо-данные за 4 месяца загружены',false,{label:'Вернуть прежние',fn:()=>restoreTrash(S.trash[0].id)});
+  scheduleStartOnboarding();
 }
 function clearAll(){
   if(!confirm('Удалить ВСЕ данные с этого устройства? Экспортируйте CSV, если данные нужны.'))return;
@@ -2475,6 +2802,7 @@ document.addEventListener('click',e=>{
 /* ── служебное ── */
 let toastTimer=null;
 const COIN_SVG='<svg class="tico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="10" r="6.5" fill="#1FBF8F"/><circle cx="9" cy="10" r="3.9" stroke="#FFFFFF" stroke-width="1.1"/><path d="M16.2 7a5.4 5.4 0 0 1 0 6" stroke="#17A67A" stroke-width="1.5" stroke-linecap="round"/></svg>';
+function hideToast(){const t=document.getElementById('toast'); clearTimeout(toastTimer); if(t){t.classList.remove('show'); t.innerHTML='';}}
 function toast(msg,coin,action){const t=document.getElementById('toast');
   t.innerHTML=(coin?COIN_SVG:'')+esc(msg)+(action?' <button class="tact">'+esc(action.label)+'</button>':'');
   t.classList.remove('coin'); if(coin){void t.offsetWidth; t.classList.add('coin')}
@@ -2500,45 +2828,177 @@ function switchTab(name){
     document.getElementById('client-card-view').style.display='none';
     document.getElementById('clients-list-view').style.display='';
     renderClients()}
+  if(name==='home')renderHome();
   if(name==='analytics')renderAnalytics(); if(name==='settings')renderSettings();
   window.scrollTo(0,0);
+}
+/* из онбординга: открыть настройки на справочнике «Мои типы и источники» */
+function openRefs(){
+  switchTab('settings');
+  const el=document.getElementById('card-refs');
+  if(el)setTimeout(()=>{
+    const y=Math.max(0, el.getBoundingClientRect().top + window.scrollY - 24);
+    try{window.scrollTo({top:y, behavior:'smooth'})}catch(e){window.scrollTo(0,y)}
+  },40);
 }
 document.getElementById('cli-input').addEventListener('input',drawSuggest);
 document.getElementById('cli-input').addEventListener('blur',hideSuggest);
 document.getElementById('amount').addEventListener('keydown',e=>{if(e.key==='Enter')saveEntry()});
+[['new-src','sources'],['new-cat','categories'],['new-srv','services'],['new-tag','tags']].forEach(([id,key])=>{
+  const el=document.getElementById(id); if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); addItem(key,id);}});
+});
+(function(){const el=document.getElementById('new-cli-page'); if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); addClientPage();}});})();
+[['srv-add-inp','service'],['src-add-inp','source'],['cat-add-inp','category']].forEach(([id,kind])=>{
+  const el=document.getElementById(id); if(!el)return;
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault(); confirmInlineAdd(kind);} else if(e.key==='Escape'){e.preventDefault(); cancelInlineAdd(kind);}});
+});
 
 /* ── PWA: установка на рабочий стол ──
-   Android — ловим beforeinstallprompt и ставим по кнопке; iPhone — шпаргалка
-   «Поделиться → На экран „Домой"» только в Safari и только на http(s).
-   Шпаргалка показывается раз в сессию (sessionStorage), в установленном виде не появляется */
+   Android/десктоп: ловим beforeinstallprompt и ставим по кнопке; Safari — «Поделиться → На экран „Домой“».
+   Универсальная шторка «Установить Дзынь» показывает шаги под текущий браузер, в том числе для Telegram и других in-app.
+   Как только приложение установлено (открыто с рабочего стола) или браузер прислал appinstalled — кнопки установки прячутся. */
+const APP_URL='https://maximkoles.github.io/dzin/';
 let installEvt=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault(); installEvt=e; renderPwaHint()});
-addEventListener('appinstalled',()=>{installEvt=null; try{sessionStorage.setItem('dzin_pwa_hint','1')}catch(e){}; renderPwaHint()});
-function isStandalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
-function isIosSafari(){
-  const ua=navigator.userAgent;
+function isStandalone(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+function isInstalled(){if(isStandalone())return true; try{return sessionStorage.getItem('dzin_installed')==='1'}catch(e){return false}}
+function detectEnv(){
+  const ua=navigator.userAgent||'';
   const ios=/iP(hone|od|ad)/.test(ua)||(ua.includes('Mac')&&navigator.maxTouchPoints>1);
-  return ios&&/Safari/i.test(ua)&&!/CriOS|FxiOS|EdgiOS|Opt/i.test(ua);
+  const android=/Android/i.test(ua);
+  let inapp=null;
+  if(/Telegram|TelegramBot/i.test(ua)||window.TelegramWebviewProxy)inapp='telegram';
+  else if(/WhatsApp/i.test(ua))inapp='whatsapp';
+  else if(/Instagram/i.test(ua))inapp='instagram';
+  else if(/FBAN|FBAV|FB_IAB/i.test(ua))inapp='facebook';
+  else if(/VKAndroidApp|VKApp|VKShare|vk\.com/i.test(ua))inapp='vk';
+  else if(/OKAndroid|OKApp|OdklApp/i.test(ua))inapp='ok';
+  let browser='other';
+  if(/Edg\//i.test(ua)||/EdgiOS|EdgA/i.test(ua))browser='edge';
+  else if(/OPR\/|Opera|OPiOS/i.test(ua))browser='opera';
+  else if(/SamsungBrowser/i.test(ua))browser='samsung';
+  else if(/YaBrowser/i.test(ua))browser='yandex';
+  else if(/Firefox\/|FxiOS/i.test(ua))browser='firefox';
+  else if(/CriOS/i.test(ua))browser='chrome';
+  else if(/Chrome\//i.test(ua))browser='chrome';
+  else if(/Safari/i.test(ua))browser='safari';
+  const os=ios?'ios':android?'android':'desktop';
+  return {os:os, browser:browser, inapp:inapp, mobile:ios||android, ios:ios, android:android};
 }
+function isIosSafari(){const e=detectEnv(); return e.ios&&e.browser==='safari'&&!e.inapp}
 function httpPage(){return location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'}
 function renderPwaHint(){
   const el=document.getElementById('pwa-hint'); if(!el)return;
-  el.style.display='none';
-  let seen=null; try{seen=sessionStorage.getItem('dzin_pwa_hint')}catch(e){}
-  if(isStandalone()||seen)return;
+  el.style.display='none'; el.innerHTML='';
+  if(isInstalled())return;
+  let until=0; try{until=Number(localStorage.getItem('dzin_pwa_hint_until')||0)}catch(e){}
+  if(until>Date.now())return;
+  /* плашка живёт только первые 7 дней после знакомства с приложением, потом не мешает */
+  try{if(S&&S.created&&Date.now()-new Date(S.created).getTime()>7*24*60*60*1000)return;}catch(e){}
+  const env=detectEnv();
+  if(!httpPage()&&!installEvt)return;
+  if(!env.mobile&&!installEvt)return; /* на компьютере плашку показываем только когда браузер сам предлагает установку */
   if(installEvt){
-    el.innerHTML='<div class="pwa-strip"><div>Поставьте Дзынь на рабочий стол — запуск одним касанием, без адресной строки</div>'
+    el.innerHTML='<div class="pwa-strip"><div>Поставьте Дзынь на рабочий стол — запуск с иконки, без адресной строки</div>'
       +'<button class="pwa-btn" onclick="doInstall()">Установить</button>'
-      +'<button class="pwa-x" title="Скрыть" onclick="dismissPwaHint()">✕</button></div>';
-    el.style.display='block';
-  }else if(isIosSafari()&&httpPage()){
-    el.innerHTML='<div class="pwa-strip"><div>Поставьте Дзынь на рабочий стол: внизу «Поделиться» → «На экран „Домой“» — откроется как приложение с иконкой-монеткой</div>'
-      +'<button class="pwa-x" title="Скрыть" onclick="dismissPwaHint()">✕</button></div>';
-    el.style.display='block';
+      +'<button class="pwa-x" title="Скрыть на 7 дней" aria-label="Скрыть" onclick="dismissPwaHint()">✕</button></div>';
+    el.style.display='block'; return;
   }
+  let txt='';
+  if(env.inapp)txt='Установите Дзынь на телефон: сначала откройте её в браузере — покажем как';
+  else if(env.ios&&env.browser==='safari')txt='Установите Дзынь на рабочий стол: «Поделиться» → «На экран „Домой“»';
+  else if(env.ios)txt='Установите Дзынь на телефон через Safari — покажем как';
+  else if(env.android)txt='Установите Дзынь на рабочий стол — запуск с иконки, без адресной строки';
+  else return;
+  el.innerHTML='<div class="pwa-strip"><div>'+txt+'</div>'
+    +'<button class="pwa-btn" onclick="openInstallSheet()">Как установить</button>'
+    +'<button class="pwa-x" title="Скрыть на 7 дней" aria-label="Скрыть" onclick="dismissPwaHint()">✕</button></div>';
+  el.style.display='block';
 }
-function doInstall(){if(!installEvt)return; installEvt.prompt(); installEvt.userChoice.then(()=>{installEvt=null; renderPwaHint()})}
-function dismissPwaHint(){try{sessionStorage.setItem('dzin_pwa_hint','1')}catch(e){}; renderPwaHint()}
+function dismissPwaHint(){try{localStorage.setItem('dzin_pwa_hint_until',String(Date.now()+7*24*60*60*1000))}catch(e){}; renderPwaHint();}
+function doInstall(){
+  if(!installEvt)return;
+  const ev=installEvt;
+  try{ev.prompt()}catch(e){}
+  const done=()=>{installEvt=null; renderHome(); renderPwaHint(); renderInstallCard(); const im=document.getElementById('install-modal'); if(im&&im.classList.contains('open'))renderInstallSheet();};
+  if(ev.userChoice&&ev.userChoice.then)ev.userChoice.then(done).catch(done); else done();
+}
+const SHARE_SVG='<svg class="shareico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const INAPP_NAMES={telegram:'Telegram', whatsapp:'WhatsApp', instagram:'Instagram', facebook:'Facebook', vk:'ВКонтакте', ok:'Одноклассниках'};
+function installHtml(){
+  const env=detectEnv();
+  if(isInstalled()){
+    return {title:'Дзынь уже установлена', body:'<p>Вы открыли приложение с рабочего стола — устанавливать ещё раз не нужно.</p>', actions:'<button class="btn wide" onclick="closeInstallModal()">Понятно</button>'};
+  }
+  const why='<div class="install-why">Иконка на рабочем столе, запуск без адресной строки, работа без интернета.</div>';
+  let body='', actions='<button class="btn light wide" onclick="closeInstallModal()">Понятно</button>';
+  const copyBtn='<button class="btn light wide" onclick="copyAppLink()">Скопировать ссылку</button>';
+  if(env.inapp){
+    const nm=INAPP_NAMES[env.inapp]||'встроенном браузере';
+    body='<p>Вы открыли Дзынь во встроенном браузере '+nm+'. Установка из него недоступна — сначала откройте страницу в обычном браузере.</p>'
+      +(env.ios
+        ? '<ol class="install-steps"><li>Нажмите «Поделиться» '+SHARE_SVG+' или меню вверху экрана.</li><li>Выберите «Открыть в Safari».</li><li>В Safari нажмите '+SHARE_SVG+' «Поделиться» → «На экран „Домой“» → «Добавить».</li></ol>'
+        : '<ol class="install-steps"><li>Нажмите ⋮ в правом верхнем углу.</li><li>Выберите «Открыть в браузере» (или скопируйте ссылку и откройте её в Chrome).</li><li>В Chrome нажмите «Установить приложение» или меню ⋮ → «Добавить на главный экран».</li></ol>')
+      +'<div class="install-note">Если не получается — скопируйте ссылку и откройте её в Chrome или Safari вручную.</div>';
+    actions='<button class="btn wide" onclick="copyAppLink()">Скопировать ссылку</button><button class="btn light wide" onclick="closeInstallModal()">Понятно</button>';
+  } else if(env.ios){
+    if(env.browser==='safari'){
+      body=why+'<ol class="install-steps"><li>Нажмите значок «Поделиться» '+SHARE_SVG+' внизу экрана.</li><li>Пролистайте меню и выберите «На экран „Домой“».</li><li>Нажмите «Добавить» в правом верхнем углу.</li></ol>'
+        +'<div class="install-note">На рабочем столе появится иконка «Дзынь». Открывайте её как приложение — без адресной строки.</div>';
+    } else {
+      body='<p>В этом браузере на iPhone пункта «На экран „Домой“» может не быть. Откройте страницу в Safari — и установите оттуда.</p>'
+        +'<ol class="install-steps"><li>В меню браузера выберите «Открыть в Safari» (или скопируйте ссылку и вставьте в Safari).</li><li>В Safari нажмите '+SHARE_SVG+' «Поделиться» → «На экран „Домой“» → «Добавить».</li></ol>';
+      actions=copyBtn+actions;
+    }
+  } else if(env.android){
+    if(installEvt){
+      body=why+'<p>Нажмите «Установить» — Дзынь появится на рабочем столе как приложение.</p>';
+      actions='<button class="btn wide" onclick="doInstall()">Установить</button>'+actions;
+    } else if(env.browser==='chrome'||env.browser==='edge'||env.browser==='samsung'||env.browser==='opera'){
+      body=why+'<ol class="install-steps"><li>Нажмите ⋮ в правом верхнем углу браузера.</li><li>Выберите «Установить приложение» или «Добавить на главный экран».</li><li>Подтвердите — на рабочем столе появится иконка «Дзынь».</li></ol>'
+        +'<div class="install-note">Если пункта нет — обновите страницу и попробуйте ещё раз.</div>';
+    } else {
+      body=why+'<ol class="install-steps"><li>Откройте меню браузера (⋮).</li><li>Выберите «Установить» или «Добавить на главный экран».</li><li>Подтвердите установку.</li></ol>'
+        +'<div class="install-note">Если такого пункта нет — откройте ссылку в Chrome и установите оттуда.</div>';
+      actions=copyBtn+actions;
+    }
+  } else {
+    if(installEvt){
+      body=why+'<p>Нажмите «Установить» — Дзынь откроется в отдельном окне как приложение.</p>';
+      actions='<button class="btn wide" onclick="doInstall()">Установить</button>'+actions;
+    } else {
+      body=why+'<ol class="install-steps"><li>В Chrome или Edge нажмите значок установки в адресной строке справа (монитор со стрелкой).</li><li>Нажмите «Установить» — Дзынь откроется в отдельном окне.</li></ol>'
+        +'<div class="install-note">В других браузерах установка может быть недоступна — Дзынь всё равно работает в открытой вкладке.</div>';
+    }
+  }
+  return {title:'Установить Дзынь', body:body, actions:actions};
+}
+function renderInstallSheet(){
+  const c=installHtml();
+  const t=document.getElementById('install-title'), b=document.getElementById('install-body'), a=document.getElementById('install-actions');
+  if(!t||!b||!a)return;
+  t.textContent=c.title; b.innerHTML=c.body; a.innerHTML=c.actions;
+}
+function openInstallSheet(){renderInstallSheet(); document.getElementById('install-modal').classList.add('open');}
+function closeInstallModal(){document.getElementById('install-modal').classList.remove('open');}
+function renderInstallCard(){
+  const el=document.getElementById('install-card-body'); if(!el)return;
+  const env=detectEnv();
+  if(isInstalled()){
+    el.innerHTML='<div class="install-card-line"><b>Дзынь установлена ✓</b> Вы открыли её с рабочего стола — всё готово.</div>';
+    return;
+  }
+  el.innerHTML='<div class="install-card-line">'+(env.mobile
+      ? 'Установите Дзынь на рабочий стол: иконка, запуск без адресной строки, работа без интернета.'
+      : 'Установите Дзынь как приложение на компьютер: отдельное окно и запуск с рабочего стола.')+'</div>'
+    +'<button class="btn wide" onclick="openInstallSheet()">Как установить</button>';
+}
+function copyAppLink(){
+  const done=()=>toast('Ссылка скопирована');
+  const fallback=()=>{try{const ta=document.createElement('textarea'); ta.value=APP_URL; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();}catch(e){toast('Скопируйте ссылку: '+APP_URL);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(APP_URL).then(done).catch(fallback);}else fallback();
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault(); installEvt=e; renderPwaHint(); renderInstallCard(); const im=document.getElementById('install-modal'); if(im&&im.classList.contains('open'))renderInstallSheet();});
+addEventListener('appinstalled',()=>{installEvt=null; try{sessionStorage.setItem('dzin_installed','1')}catch(e){}; renderHome(); renderPwaHint(); renderInstallCard(); const im=document.getElementById('install-modal'); if(im&&im.classList.contains('open'))renderInstallSheet();});
 
 /* ── компьютерная версия: ширина колонок на главной меняется перетаскиванием разделителя ── */
 const HOME_LEFT_KEY='dzin_home_left';
