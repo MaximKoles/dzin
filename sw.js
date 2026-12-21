@@ -1,6 +1,6 @@
 /* Дзынь — service worker для установки и офлайна.
    Навигация: сеть первая, офлайн — из кэша. Ассеты: кэш первый. */
-const CACHE = 'dzin-v3-26';
+const CACHE = 'dzin-v3-27';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
