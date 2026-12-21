@@ -1,6 +1,6 @@
 /* Дзынь — service worker для установки и офлайна.
    Навигация: сеть первая, офлайн — из кэша. Ассеты: кэш первый. */
-const CACHE = 'dzin-v3-24';
+const CACHE = 'dzin-v3-25';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
@@ -28,14 +28,20 @@ self.addEventListener('fetch', (event) => {
 
   const isNav = req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/');
   if (isNav) {
+    const scopePath = new URL('./', self.location).pathname;
+    const isApp = url.pathname === scopePath || url.pathname === scopePath + 'index.html' ||
+      url.pathname === scopePath + 'app/' || url.pathname === scopePath + 'app/index.html';
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            if (isApp) caches.open(CACHE).then((cache) => cache.put('./index.html', copy)).catch(() => {});
+            else caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => isApp ? caches.match('./index.html') : caches.match(req))
     );
     return;
   }
