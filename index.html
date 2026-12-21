@@ -799,7 +799,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div class="card">
         <h2>О приложении</h2>
-        <div class="about"><b>Дзынь · v3.2.4</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
+        <div class="about"><b>Дзынь · v3.2.5</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
       </div>
       <div style="height:8px"></div>
     </div>
@@ -913,7 +913,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.2.4';
+const APP_VERSION='v3.2.5';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -1045,7 +1045,7 @@ function freshState(){
   return {ops:[], sources:['Биржи фриланса','Соцсети','Рекомендации','Поиск','Реклама'],
     categories:['Реклама','Подписки','Налоги','Прочее'],
     services:['Лендинг','Сайт','Поддержка','Аудит','Прочее'],
-    clients:[], contacts:{}, notes:{}, tags:[], goal:0, limit:FREE_LIMIT, theme:'auto', sound:true, showExpFab:true, trash:[], measures:[], pro:null, lastBackupAt:0, backupSnoozeUntil:0, demo:false, created:new Date().toISOString()};
+    clients:[], contacts:{}, notes:{}, tags:[], goal:0, limit:FREE_LIMIT, theme:'auto', sound:true, showExpFab:true, trash:[], measures:[], pro:null, lastBackupAt:0, backupSnoozeUntil:0, demo:false, manualEntryDone:false, created:new Date().toISOString()};
 }
 function buildDemo(){
   const st=freshState(), now=new Date(), ops=[];
@@ -1095,6 +1095,7 @@ function normalizeState(p){
   if(!p.lastBackupAt)p.lastBackupAt=0;
   if(!p.backupSnoozeUntil)p.backupSnoozeUntil=0;
   if(p.demo!==true)p.demo=false;
+  if(p.manualEntryDone!==true)p.manualEntryDone=false;
   p.limit=FREE_LIMIT;
   return p;
 }
@@ -1318,7 +1319,7 @@ function renderHomePie(k){
       return '<div class="dli" title="'+esc(tip)+'"><i style="background:'+it.color+'"></i><span class="nm">'+esc(it.nm)+'</span><span class="amt">'+money(it.v)+' · '+pct+'</span></div>'}).join('')+'</div></div>';
 }
 
-function backupDue(){ if(!S.ops.length)return false; const now=Date.now(); if(S.backupSnoozeUntil&&S.backupSnoozeUntil>now)return false; return !S.lastBackupAt||(now-S.lastBackupAt>7*24*60*60*1000); }
+function backupDue(){ if(!S.manualEntryDone||!S.ops.length)return false; const now=Date.now(); if(S.backupSnoozeUntil&&S.backupSnoozeUntil>now)return false; return !S.lastBackupAt||(now-S.lastBackupAt>7*24*60*60*1000); }
 function renderBackupHint(){
   const el=document.getElementById('backup-hint'); if(!el)return;
   if(!backupDue()){el.style.display='none'; el.innerHTML=''; return;}
@@ -2100,6 +2101,7 @@ function saveEntry(){
   }
   if(limitReachedFor(d)){closeEntry(); limitInfo(monthKeyOf(d)); return}
   const isDup=entry.mode==='dup';
+  S.manualEntryDone=true;
   S.ops.push({id:uid(),d,ts:new Date().toISOString(),type:entry.type,amount,kind:pickVal,
     service:serviceVal,client:clientName,
     comment:document.getElementById('comment').value.trim(),tags:entryTags});
@@ -2370,7 +2372,7 @@ function exportMeasures(){
 }
 /* резервная копия: все данные одним файлом — перенос на новое устройство и защита от очистки памяти Safari.
    Замеры диагностики едут в копии, корзина остаётся местной (это история откатов устройства, а не данные учёта) */
-const BK_KEYS=['ops','sources','categories','services','tags','clients','contacts','notes','goal','theme','sound','showExpFab','measures','created','pro','lastBackupAt'];
+const BK_KEYS=['ops','sources','categories','services','tags','clients','contacts','notes','goal','theme','sound','showExpFab','measures','created','pro','lastBackupAt','manualEntryDone'];
 function backupAll(){
   const st={}; BK_KEYS.forEach(k=>st[k]=S[k]); if(!st.notes)st.notes={};
   const pkg={app:'dzin',kind:'backup',v:1,build:APP_VERSION,exportedAt:new Date().toISOString(),
