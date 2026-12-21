@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дзынь — учёт доходов и расходов фрилансера</title>
+<meta name="description" content="Дзынь — локальный учёт доходов и расходов фрилансера. Бесплатно: 20 ручных записей в месяц и безлимитный импорт из Google Таблиц. Pro — 690 ₽ разово, безлимит ручных записей, без подписки.">
+<meta name="theme-color" content="#F1F2F6">
+<meta property="og:title" content="Дзынь — учёт доходов и расходов фрилансера">
+<meta property="og:description" content="Бесплатно: 20 ручных записей в месяц и безлимитный импорт из Google Таблиц. Pro — 690 ₽ разово, без подписки.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maximkoles.github.io/dzin/about/">
+<meta property="og:image" content="https://maximkoles.github.io/dzin/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon-192.png">
+<style>
+  :root{
+    --accent:#1FBF8F; --accent-deep:#0E7A55; --accent-soft:#E6F7F0;
+    --ink:#1A1D22; --muted:#5C6671; --bg:#F1F2F6; --card:#FFFFFF;
+    --line:#E2E6EC; --dark:#1A1D22; --warn:#7A5200; --tint-warn:#FEF5DC;
+    --shadow:0 2px 6px rgba(26,29,34,.04), 0 14px 34px -10px rgba(26,29,34,.10);
+    --r:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased}
+  a{color:var(--accent-deep)}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  header{padding:18px 0; border-bottom:1px solid var(--line); background:rgba(241,242,246,.92); position:sticky; top:0; z-index:10; backdrop-filter:blur(8px)}
+  .head{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+  .brand svg{width:34px; height:32px; flex:none}
+  .brand b{font-size:20px; letter-spacing:-.2px}
+  .brand span{font-size:12px; color:var(--muted); display:block; margin-top:-4px}
+  nav{display:flex; align-items:center; gap:18px; flex-wrap:wrap; font-size:14px}
+  nav a{text-decoration:none; color:var(--muted); font-weight:600}
+  nav a:hover{color:var(--ink)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:13px 22px; font-size:15px; font-weight:800; text-decoration:none; cursor:pointer; border:none; transition:transform .12s ease, filter .12s ease}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:linear-gradient(135deg,#25CB93 0%,#0EA46F 100%); color:#fff; box-shadow:0 10px 26px -6px rgba(14,164,111,.55)}
+  .btn.dark{background:var(--dark); color:#fff}
+  .btn.light{background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:0 2px 8px rgba(26,29,34,.06)}
+  .btn.small{padding:9px 16px; font-size:13px}
+  .hero{padding:64px 0 44px; display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--accent-deep); font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; margin-bottom:16px}
+  h1{font-size:46px; line-height:1.08; letter-spacing:-1.2px; margin:0 0 16px}
+  h1 span{color:var(--accent-deep)}
+  .lead{font-size:17px; color:var(--muted); margin:0 0 24px; max-width:620px}
+  .cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+  .note{font-size:12.5px; color:var(--muted); margin-top:12px}
+  .hero-card{background:var(--dark); color:#fff; border-radius:28px; padding:26px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+  .hero-card::after{content:''; position:absolute; right:-40px; top:-40px; width:150px; height:150px; border-radius:50%; border:20px solid rgba(31,191,143,.14)}
+  .hero-card .big{font-size:34px; font-weight:800; letter-spacing:-.6px; margin:8px 0 4px}
+  .hero-card .sub{color:#A9AFB8; font-size:13px; margin-bottom:16px}
+  .mini{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .mini span{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:6px 11px; font-size:12px; color:#E8ECF1}
+  .features{padding:28px 0 10px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{background:var(--card); border-radius:var(--r); padding:22px; box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px; font-size:18px}
+  .card p{margin:0; color:var(--muted); font-size:14px}
+  .ico{width:38px; height:38px; border-radius:12px; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px; font-weight:800}
+  section{padding:42px 0}
+  h2{font-size:30px; letter-spacing:-.6px; margin:0 0 8px}
+  .sec-lead{color:var(--muted); margin:0 0 24px; max-width:720px}
+  .plans{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch}
+  .plan{background:var(--card); border-radius:26px; padding:26px; box-shadow:var(--shadow); border:1px solid transparent; display:flex; flex-direction:column}
+  .plan.pro{background:var(--dark); color:#fff; position:relative; overflow:hidden}
+  .plan.pro::after{content:''; position:absolute; right:-50px; bottom:-50px; width:180px; height:180px; border-radius:50%; border:24px solid rgba(31,191,143,.16); pointer-events:none}
+  .plan h3{margin:0 0 4px; font-size:21px}
+  .price{font-size:36px; font-weight:800; letter-spacing:-.8px; margin:6px 0 2px}
+  .price small{font-size:14px; font-weight:600; color:var(--muted); letter-spacing:0}
+  .plan.pro .price small{color:#A9AFB8}
+  .plan .tagline{font-size:13px; color:var(--muted); margin-bottom:16px}
+  .plan.pro .tagline{color:#A9AFB8}
+  .plan ul{list-style:none; padding:0; margin:0 0 22px; display:grid; gap:9px; font-size:14px}
+  .plan li{display:flex; gap:9px; align-items:flex-start}
+  .plan li::before{content:'✓'; color:var(--accent); font-weight:800; flex:none}
+  .plan.pro li::before{color:#3BD1A0}
+  .plan .spacer{flex:1}
+  .plan .note{color:var(--muted)}
+  .plan.pro .note{color:#A9AFB8}
+  .plan.pro .btn.light{background:#fff; color:var(--ink); border:none}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .step b{display:block; font-size:15px; margin-bottom:4px}
+  .step span{font-size:13.5px; color:var(--muted)}
+  .warn{background:var(--tint-warn); color:var(--warn); border-radius:16px; padding:14px 16px; font-size:13.5px; margin-top:16px; line-height:1.55}
+  .faq{display:grid; gap:10px; max-width:820px}
+  details{background:var(--card); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow)}
+  summary{cursor:pointer; font-weight:700; font-size:15px}
+  details p{margin:10px 0 0; color:var(--muted); font-size:14px}
+  footer{padding:30px 0 44px; border-top:1px solid var(--line); margin-top:20px; color:var(--muted); font-size:13.5px}
+  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center}
+  .foot a{color:var(--ink); font-weight:600; text-decoration:none}
+  .foot a:hover{color:var(--accent-deep)}
+  @media(max-width:820px){
+    .hero{grid-template-columns:1fr; padding-top:38px; gap:24px}
+    h1{font-size:36px}
+    .features,.steps,.plans{grid-template-columns:1fr}
+    h2{font-size:26px}
+    nav{gap:12px; font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 26 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="12" r="6.8" fill="#1FBF8F"/><circle cx="9.5" cy="12" r="4.1" stroke="#FFFFFF" stroke-width="1.3"/><path d="M19 8.4a6.2 6.2 0 0 1 0 7.2" stroke="#17A67A" stroke-width="1.8" stroke-linecap="round"/><path d="M22.4 6a10.4 10.4 0 0 1 0 12" stroke="#17A67A" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></svg>
+      <div><b>Дзынь</b><span>учёт доходов фрилансера</span></div>
+    </a>
+    <nav>
+      <a href="#features">Возможности</a>
+      <a href="#pro">Тарифы</a>
+      <a href="#install">Установка</a>
+      <a href="#faq">Вопросы</a>
+      <a href="../">Открыть Дзынь</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">Бесплатно · данные на устройстве · без рекламы</div>
+      <h1>Доходы и расходы фрилансера — <span>за 10 секунд</span></h1>
+      <p class="lead">«Дзынь» — лёгкое приложение для учёта доходов и расходов: сумма, источник и клиент в пару касаний. Аналитика по месяцам, клиенты и импорт из Google Таблиц уже внутри. Данные остаются в вашем браузере.</p>
+      <div class="cta">
+        <a class="btn primary" href="../">Открыть Дзынь бесплатно</a>
+        <a class="btn light" href="#pro">Дзынь Pro — 690 ₽</a>
+      </div>
+      <div class="note">Бесплатная версия: 20 ручных записей в месяц. Импорт из Google Таблиц — без ограничений.</div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="sub">Доход за декабрь</div>
+      <div class="big">128 500 ₽</div>
+      <div class="sub">+18% к ноябрю</div>
+      <div class="mini"><span>Лендинг · 42 000 ₽</span><span>Сайт · 38 000 ₽</span><span>Аудит · 25 000 ₽</span><span>Расходы · 12 300 ₽</span></div>
+    </div>
+  </section>
+
+  <section class="wrap features" id="features">
+    <div class="card"><div class="ico">⚡</div><h3>Быстрая запись</h3><p>Сумма, тип дохода, клиент и источник. Дата и ₽ подставляются сами, а после сохранения звучит «дзынь».</p></div>
+    <div class="card"><div class="ico">📥</div><h3>Импорт из Google Таблиц</h3><p>Скачайте CSV из Google Таблицы и перенесите операции в «Дзынь». Импорт бесплатный и не ограничен лимитом.</p></div>
+    <div class="card"><div class="ico">📊</div><h3>Аналитика и клиенты</h3><p>Доход по месяцам, доли типов и источников, история клиентов, поиск и фильтры. Экспорт в CSV и резервная копия JSON — всегда бесплатно.</p></div>
+  </section>
+
+  <section class="wrap" id="pro">
+    <h2>Честные тарифы</h2>
+    <p class="sec-lead">Без подписки, скрытых списаний и рекламы. Бесплатная версия остаётся бесплатной — Pro добавляет безлимит ручных записей.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Бесплатно</h3>
+        <div class="price">0 ₽ <small>навсегда</small></div>
+        <div class="tagline">Чтобы вести учёт спокойно и без спешки</div>
+        <ul>
+          <li>20 ручных записей в месяц</li>
+          <li>Импорт из Google Таблиц (CSV) — без ограничений</li>
+          <li>Все возможности: клиенты, типы, источники, теги, поиск</li>
+          <li>Аналитика, графики и цель месяца</li>
+          <li>Экспорт CSV, резервная копия JSON и восстановление</li>
+          <li>Данные на устройстве, без рекламы и обязательных аккаунтов</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn dark" href="../">Открыть бесплатно</a>
+        <div class="note">Лимит 20 — только на новые ручные записи. Просмотр, аналитика и экспорт не ограничены никогда.</div>
+      </div>
+      <div class="plan pro">
+        <h3>Дзынь Pro</h3>
+        <div class="price">690 ₽ <small>один раз · без подписки</small></div>
+        <div class="tagline">Навсегда: безлимит ручных записей и обновления линейки 3.x</div>
+        <ul>
+          <li>Безлимит ручных записей — лимит 20 в месяц снят</li>
+          <li>Всё из бесплатной версии</li>
+          <li>Импорт из Google Таблиц по-прежнему без ограничений</li>
+          <li>Обновления линейки 3.x</li>
+          <li>Офлайн-ключ активации: проверяется на устройстве, без аккаунта и сервера</li>
+          <li>Цена и условия объявлены заранее и не ухудшаются для тех, кто купил</li>
+        </ul>
+        <div class="spacer"></div>
+        <a class="btn light" href="mailto:info@max-taplink.ru?subject=%D0%94%D0%B7%D1%8B%D0%BD%D1%8C%20Pro%20%E2%80%94%20690%20%E2%82%BD">Купить Pro — 690 ₽</a>
+        <div class="note">Оплата вручную: напишите на <a href="mailto:info@max-taplink.ru" style="color:#fff">info@max-taplink.ru</a> или в Telegram <a href="https://t.me/max_taplink" target="_blank" rel="noopener" style="color:#fff">@max_taplink</a>. Пришлём реквизиты и ключ активации. Ключ вводится в приложении: «Настройки → Дзынь Pro».</div>
+      </div>
+    </div>
+    <div class="warn"><b>Почему импорт бесплатный, а ручные записи ограничены?</b> Чтобы вы могли перенести свою таблицу и посмотреть аналитику без оплаты. Pro нужен тем, кто хочет вести учёт руками каждый день и не думать о лимите.</div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>Как начать</h2>
+    <p class="sec-lead">Ничего устанавливать из магазинов не нужно. «Дзынь» работает в браузере и ставится на телефон как приложение.</p>
+    <div class="steps">
+      <div class="card step"><b>1. Откройте приложение</b><span>Перейдите на <a href="../">maximkoles.github.io/dzin/</a>. Работает на телефоне и компьютере.</span></div>
+      <div class="card step"><b>2. Добавьте на экран «Домой»</b><span>В Chrome нажмите «Установить», в Safari на iPhone — «Поделиться → На экран „Домой“». Приложение откроется с иконкой и работает офлайн.</span></div>
+      <div class="card step"><b>3. Перенесите данные и сделайте копию</b><span>Импортируйте CSV из Google Таблицы или начните с первой записи. В настройках скачайте резервную копию JSON — она защитит данные при очистке браузера.</span></div>
+    </div>
+    <div class="warn"><b>Важно о сохранности:</b> данные хранятся только в вашем браузере (IndexedDB + localStorage) и никуда не отправляются. Очистка данных браузера, режим инкогнито или смена устройства без резервной копии удалят записи — скачивайте копию регулярно.</div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details open><summary>Что входит в бесплатную версию?</summary><p>20 ручных записей в месяц, импорт из Google Таблиц без ограничений, все текущие функции: клиенты, типы дохода, источники, теги, поиск, аналитика, графики и цель месяца. Просмотр, аналитика, экспорт CSV и резервная копия JSON всегда бесплатны, даже когда лимит ручных записей достигнут.</p></details>
+      <details><summary>Чем отличается Дзынь Pro?</summary><p>Pro снимает лимит на ручные записи: можно добавлять сколько угодно доходов и расходов в месяц. Цена — 690 ₽ один раз, без подписки и автосписаний. Других отличий сейчас нет; обновления линейки 3.x входят.</p></details>
+      <details><summary>Это подписка? Меня будут списывать?</summary><p>Нет. 690 ₽ платятся один раз. Мы не храним карту и не оформляем автосписаний. После оплаты вы получаете офлайн-ключ активации.</p></details>
+      <details><summary>Как купить Pro и активировать ключ?</summary><p>Напишите на <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> или в Telegram <a href="https://t.me/max_taplink" target="_blank" rel="noopener">@max_taplink</a>. Мы пришлём реквизиты для оплаты, после оплаты — ключ вида DZIN-XXXX-XXXX-XXXX-XXXX. Откройте приложение → «Настройки» → «Дзынь Pro» → «У меня есть ключ Pro» → вставьте ключ. Проверка проходит на устройстве, интернет для активации не нужен.</p></details>
+      <details><summary>Что будет с моими данными?</summary><p>Они хранятся в браузере на вашем устройстве (IndexedDB + localStorage) и не передаются на сервер. В приложении нет рекламы, аналитики и обязательных аккаунтов. Для переноса на другое устройство и защиты от очистки браузера используйте резервную копию JSON в настройках.</p></details>
+      <details><summary>Можно ли перенести операции из Google Таблицы?</summary><p>Да. В Google Таблице выберите «Файл → Скачать → CSV», затем в «Дзынь»: «Настройки → Данные → Импорт из CSV». Импорт понимает колонки «Дата, Сумма, Тип, Описание, Имя, Контакты, Источник, Коммент», а также собственный экспорт «Дзынь». Импорт не ограничен лимитом.</p></details>
+      <details><summary>Если Pro не подойдёт или ключ не активируется?</summary><p>Напишите на <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> — поможем с активацией или вернём оплату, если Pro не работает.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Дзынь · учёт доходов и расходов фрилансера</div>
+    <div>Связь: <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> · <a href="https://t.me/max_taplink" target="_blank" rel="noopener">Telegram @max_taplink</a> · <a href="https://github.com/MaximKoles/dzin" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>
