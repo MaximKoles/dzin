@@ -177,6 +177,8 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   #client-sort-chips .chip{flex:1 1 0; min-width:0; padding:8px 4px; font-size:12px; white-space:nowrap; text-align:center}
   /* воронка и поиск справа от заголовка операций + поповеры */
   .opshead{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .ops-hint{display:none; font-size:11.5px; color:var(--muted); line-height:1.4; margin:-4px 0 8px}
+  @media (hover: none), (pointer: coarse){ .ops-hint{display:block} }
   .opbtns{display:flex; align-items:center; gap:6px; flex:none}
   #op-filter-btn,#op-search-btn{flex:none; width:32px; height:32px; border-radius:10px; border:none; cursor:pointer;
     background:var(--track); color:var(--muted); display:flex; align-items:center; justify-content:center; position:relative;
@@ -713,6 +715,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div class="card" id="ops-card" style="position:relative">
         <h2 class="opshead"><span>Последние операции</span><span class="opbtns"><button id="op-search-btn" title="Поиск" aria-label="Поиск" onclick="toggleSearchPop()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.6 4.6"/></svg><i class="fdot"></i></button><button id="op-filter-btn" title="Фильтры" aria-label="Фильтры" onclick="toggleFilterPop()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.2v5l-4 2.3v-7.3L3 5Z"/></svg><i class="fdot"></i></button></span></h2>
+        <div class="ops-hint" id="ops-hint">Нажмите на запись, чтобы изменить или удалить</div>
         <div id="search-pop">
           <input id="op-search" type="search" placeholder="Поиск: клиент, услуга, комментарий" oninput="filterQuery=this.value;renderHome()">
         </div>
@@ -876,7 +879,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       </div>
       <div class="card">
         <h2>О приложении</h2>
-        <div class="about"><b>Дзынь · v3.3.0</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
+        <div class="about"><b>Дзынь · v3.3.1</b> Сборка от 21 декабря 2026. Учёт доходов и расходов фрилансера: быстрая запись, аналитика, клиенты, импорт из Google Таблиц, экспорт CSV/JSON. Бесплатно — 20 ручных записей в месяц, импорт из CSV без ограничений; Дзынь Pro — 690 ₽ разово, безлимит ручных записей, без подписки.<br>Данные хранятся на устройстве (IndexedDB + localStorage) и не передаются на сервер.</div>
       </div>
       <div style="height:8px"></div>
     </div>
@@ -1021,7 +1024,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.0';
+const APP_VERSION='v3.3.1';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -1555,7 +1558,7 @@ const ICO={
 };
 
 /* строка операции: withClient — показывать имя клиента (на главной).
-   Действия спрятаны за свайпом влево; на десктопе — по ховеру, с клавиатуры — по фокусу */
+   Действия открываются свайпом влево или тапом по записи (на сенсорных экранах); на десктопе — по ховеру, с клавиатуры — по фокусу */
 function opRowHTML(o,withClient){
   const dd=new Date(o.d+'T12:00:00');
   const badges=o.tags.length?'<span class="badges">'+o.tags.map(t=>{const i=S.tags.indexOf(t);return '<span class="bdg t'+(i>=0?Math.min(i,2):0)+'">'+esc(t)+'</span>'}).join('')+'</span>':'';
@@ -2756,8 +2759,10 @@ function clearAll(){
   toast('Данные очищены',false,{label:'Вернуть всё',fn:()=>restoreTrash(S.trash[0].id)});
 }
 
-/* ── свайп влево открывает действия записи (горизонталь — свайп, вертикаль — скролл) ── */
-let sw=null;
+/* ── свайп влево открывает действия записи (горизонталь — свайп, вертикаль — скролл);
+      на сенсорных экранах то же самое делает обычный тап по записи ── */
+let sw=null, suppressOpClickUntil=0;
+function touchUI(){try{return matchMedia('(hover: none)').matches||matchMedia('(pointer: coarse)').matches}catch(e){return false}}
 document.addEventListener('touchstart',e=>{
   const el=e.target.closest('.op,.crow'), wrap=el?el.closest('.opwrap'):null;
   sw=wrap?{wrap,op:el,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,open:wrap.classList.contains('open'),moved:false}:null;
@@ -2776,15 +2781,26 @@ document.addEventListener('touchmove',e=>{
 document.addEventListener('touchend',()=>{
   if(!sw)return;
   const wrap=sw.wrap; sw.op.style.transition=''; sw.op.style.transform='';
-  if(sw.moved){ sw.dx<-ACTW*.45?openRow(wrap):closeRow(wrap) }
+  if(sw.moved){ sw.dx<-ACTW*.45?openRow(wrap):closeRow(wrap); suppressOpClickUntil=Date.now()+450; }
   sw=null;
 });
+document.addEventListener('touchcancel',()=>{sw=null});
 function openRow(wrap){document.querySelectorAll('.opwrap.open').forEach(w=>{if(w!==wrap)w.classList.remove('open')}); wrap.classList.add('open')}
 function closeRow(wrap){wrap.classList.remove('open')}
 /* тап по действию закрывает строку; тап мимо открытой строки — тоже */
 document.addEventListener('click',e=>{
   if(e.target.closest('.op-acts')||!e.target.closest('.opwrap.open'))
     document.querySelectorAll('.opwrap.open').forEach(w=>w.classList.remove('open'));
+});
+/* тап по самой записи на сенсорном экране = свайп влево: открыть действия; повторный тап — закрыть.
+   Сразу после настоящего свайпа клик игнорируется, чтобы строка не закрылась обратно */
+document.addEventListener('click',e=>{
+  if(Date.now()<suppressOpClickUntil)return;
+  if(!touchUI())return;
+  if(e.target.closest('.op-acts'))return;
+  const op=e.target.closest('.op'); if(!op)return;
+  const wrap=op.closest('.opwrap'); if(!wrap)return;
+  if(wrap.classList.contains('open'))closeRow(wrap); else openRow(wrap);
 });
 /* клик мимо поповеров поиска и фильтров закрывает их */
 document.addEventListener('click',e=>{
