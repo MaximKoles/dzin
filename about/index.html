@@ -19,10 +19,10 @@
 <style>
   :root{
     --accent:#1FBF8F; --accent-deep:#0E7A55; --accent-soft:#E6F7F0; --accent-ink:#0B2A20;
-    --btn:#0E7A55; --btn-hover:#0B6A48; --btn-ink:#FFFFFF;
+    --btn:#1FBF8F; --btn-hover:#17AD81; --btn-ink:#0B2A20;
     --ink:#1A1D22; --ink-strong:#111418; --muted:#5C6671; --bg:#F1F2F6; --card:#FFFFFF;
     --line:#ECEEF2; --line-strong:#DDE1E8; --track:#ECEEF2;
-    --red:#C23636; --amber:#E8A416; --blue:#5B8DEF;
+    --red:#C23636; --amber:#E8A416; --blue:#5B8DEF; --warm:#FF9A2E;
     --shadow-card:0 2px 6px rgba(26,29,34,.04), 0 18px 40px -18px rgba(26,29,34,.18);
     --shadow-soft:0 2px 10px rgba(26,29,34,.06);
     --shadow-float:0 18px 36px -14px rgba(17,20,24,.32);
@@ -38,7 +38,7 @@
   :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:8px}
   .wrap{width:min(1120px, 100% - 40px); margin:0 auto}
   .sec{padding:72px 0; scroll-margin-top:64px}
-  .sec-title{font-size:clamp(32px,6vw,56px); line-height:1.05; letter-spacing:-1.2px; font-weight:800; margin-bottom:28px}
+  .sec-title{font-size:clamp(36px,7.4vw,68px); line-height:1.03; letter-spacing:-1.6px; font-weight:800; margin-bottom:32px}
 
   /* ── движение: общие ── */
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
@@ -47,6 +47,7 @@
   @keyframes pulseGlow{0%,100%{transform:translateX(-50%) scale(.92); opacity:.55}50%{transform:translateX(-50%) scale(1.1); opacity:.9}}
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes ring{0%{transform:scale(1); opacity:.45}70%{transform:scale(1.45); opacity:0}100%{transform:scale(1.45); opacity:0}}
+  @keyframes sheen{0%{background-position:100% 0}100%{background-position:0% 0}}
   @keyframes rowIn{from{opacity:0; transform:translateY(-8px)}to{opacity:1; transform:none}}
   @keyframes fadeIn{from{opacity:0; transform:translateY(-4px)}to{opacity:1; transform:none}}
   @keyframes blink{50%{opacity:0}}
@@ -88,10 +89,16 @@
   .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 26px; border-radius:999px; border:1px solid transparent; font:inherit; font-size:15.5px; font-weight:700; text-decoration:none; cursor:pointer; white-space:nowrap; transition:transform .35s var(--ease), background .2s, box-shadow .35s, border-color .2s}
   .btn:hover{transform:translateY(-2px)}
   .btn:active{transform:scale(.97)}
-  .btn-main{background:var(--btn); color:var(--btn-ink); box-shadow:0 12px 24px -12px rgba(14,122,85,.7); position:relative}
+  .btn-main{background:var(--btn); color:var(--btn-ink); box-shadow:0 12px 24px -12px rgba(31,191,143,.85); position:relative}
   .btn-main::after{content:''; position:absolute; inset:-3px; border-radius:inherit; border:2px solid var(--accent); opacity:0; pointer-events:none}
   .btn-main:hover::after{animation:ring 1s ease-out}
   .btn-main:hover{background:var(--btn-hover)}
+  /* кнопка hero: блик по мятной заливке + расходящиеся кольца */
+  .btn-hero{min-height:58px; padding:0 30px; font-size:16.5px; background:linear-gradient(110deg,#1FBF8F 0%,#1FBF8F 32%,#6FE3C1 46%,#3BD1A0 54%,#1FBF8F 68%,#1FBF8F 100%); background-size:240% 100%; animation:sheen 4.2s linear infinite}
+  .btn-hero:hover{background-color:var(--btn-hover); filter:brightness(1.04)}
+  .btn-hero::before,.btn-hero::after{content:''; position:absolute; inset:0; border-radius:inherit; border:2px solid var(--accent); opacity:0; pointer-events:none; animation:ring 2.6s ease-out infinite}
+  .btn-hero::after{animation-delay:1.3s}
+  .btn-hero:hover::after{animation:ring 2.6s ease-out 1.3s infinite}
   .btn-soft{background:var(--card); color:var(--ink); border-color:var(--line); box-shadow:var(--shadow-soft)}
   .btn-soft:hover{border-color:var(--line-strong)}
   .btn-sm{min-height:40px; padding:0 18px; font-size:14px}
@@ -100,10 +107,10 @@
   /* hero */
   .hero{position:relative; padding:104px 0 64px; overflow:hidden}
   .hero::before,.hero::after{content:''; position:absolute; border-radius:50%; pointer-events:none; z-index:0}
-  .hero::before{width:520px; height:520px; right:-140px; top:-80px; background:radial-gradient(circle, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 66%); animation:drift 12s ease-in-out infinite alternate}
-  .hero::after{width:460px; height:460px; left:-200px; bottom:-220px; background:radial-gradient(circle, color-mix(in srgb, var(--amber) 16%, transparent) 0%, transparent 66%); animation:drift 15s ease-in-out infinite alternate-reverse}
+  .hero::before{width:520px; height:520px; right:-140px; top:-80px; background:radial-gradient(circle, color-mix(in srgb, var(--warm) 34%, transparent) 0%, transparent 66%); animation:drift 12s ease-in-out infinite alternate}
+  .hero::after{width:460px; height:460px; left:-200px; bottom:-220px; background:radial-gradient(circle, color-mix(in srgb, var(--amber) 20%, transparent) 0%, transparent 66%); animation:drift 15s ease-in-out infinite alternate-reverse}
   .hero-grid{position:relative; z-index:1; display:grid; gap:40px; align-items:center}
-  h1{font-size:clamp(34px,9vw,64px); line-height:1.04; letter-spacing:-1.6px; font-weight:800; margin-bottom:18px}
+  h1{font-size:clamp(40px,9.6vw,68px); line-height:1.03; letter-spacing:-1.9px; font-weight:800; margin-bottom:20px}
   .hl{color:var(--accent-deep); white-space:nowrap}
   .lead{font-size:clamp(17px,2.2vw,19px); color:var(--muted); max-width:520px; margin-bottom:26px}
   .cta{display:flex; gap:12px; flex-wrap:wrap}
@@ -124,8 +131,6 @@
   .fc-a{left:-16px; top:-18px}
   .fc-b{left:-16px; bottom:-18px; animation-delay:-2.8s}
   .fc-b b{color:var(--accent-deep)}
-  .coin-orb{position:absolute; z-index:6; right:-8px; top:-22px; width:54px; height:54px; animation:bob 6.2s ease-in-out infinite; animation-delay:-1.4s; filter:drop-shadow(0 14px 18px rgba(14,122,85,.35))}
-  .coin-orb svg{width:100%; height:100%; animation:spin 16s linear infinite}
 
   /* phone (остаётся светлым как устройство) */
   .phone{position:relative; width:100%; padding:9px; border-radius:46px; background:#1A1D22; box-shadow:0 30px 60px -24px rgba(17,20,24,.5); cursor:pointer; z-index:2; transition:transform .5s var(--ease); transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); will-change:transform}
@@ -205,7 +210,7 @@
   .caret{display:inline-block; width:2px; height:34px; background:var(--accent-deep); margin-left:2px; animation:blink 1s steps(1) infinite}
   .pill{align-self:flex-start; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:13px; font-weight:700; color:var(--muted)}
   .tags{display:flex; gap:6px; flex-wrap:wrap}
-  .tags span{font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--muted); transition:transform .2s}
+  .tags span{font-size:12.5px; font-weight:700; padding:7px 10px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--muted); transition:transform .2s}
   .tags span:hover{transform:translateY(-2px)}
   .tags .on{background:var(--accent); border-color:var(--accent); color:#0B2A20; animation:bobSm 3.6s ease-in-out infinite}
   .who{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; font-size:14px; font-weight:700}
@@ -239,12 +244,12 @@
   .js .in .chart .main{stroke-dashoffset:0}
   .legend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--muted)}
   .legend i{display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:6px}
-  .donut-row{display:flex; align-items:center; gap:16px; padding-top:4px}
-  .donut{width:118px; height:118px; border-radius:50%; flex:none; background:conic-gradient(#1FBF8F 0 42%, #5B8DEF 42% 73%, #E8A416 73% 100%); display:flex; align-items:center; justify-content:center; position:relative}
+  .donut-row{display:flex; align-items:center; gap:14px; padding-top:4px}
+  .donut{width:110px; height:110px; border-radius:50%; flex:none; background:conic-gradient(#1FBF8F 0 42%, #5B8DEF 42% 73%, #E8A416 73% 100%); display:flex; align-items:center; justify-content:center; position:relative}
   .donut::after{content:''; position:absolute; inset:-8px; border-radius:50%; border:1.5px dashed color-mix(in srgb, var(--accent) 50%, transparent); animation:spin 24s linear infinite}
-  .donut-in{width:72px; height:72px; border-radius:50%; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:10px; color:var(--muted); font-weight:700; text-align:center}
+  .donut-in{width:68px; height:68px; border-radius:50%; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:10px; color:var(--muted); font-weight:700; text-align:center}
   .donut-in b{font-size:12.5px; color:var(--ink)}
-  .dlist{display:grid; gap:8px; font-size:13px; color:var(--muted); min-width:0; flex:1}
+  .dlist{display:grid; gap:8px; font-size:12.5px; color:var(--muted); min-width:0; flex:1}
   .dlist div{display:flex; align-items:center; gap:7px; transition:transform .25s var(--ease)}
   .dlist div:hover{transform:translateX(4px)}
   .dlist i{width:9px; height:9px; border-radius:3px; flex:none}
@@ -343,7 +348,6 @@
     .final .btn{min-width:260px}
     .fc-a{left:-34px; top:-20px}
     .fc-b{left:-34px}
-    .coin-orb{right:-24px}
   }
   @media (min-width:760px){
     .nav{display:flex}
@@ -357,14 +361,13 @@
     .chips li{font-size:12px}
   }
   @media (min-width:920px){
-    .hero-grid{grid-template-columns:1.02fr .98fr; gap:56px}
+    .hero-grid{grid-template-columns:1.06fr .94fr; gap:48px}
     .hero-visual{gap:44px}
     .phone-wrap{width:300px}
     .screen{height:580px}
     .scroll-hint{display:flex}
     .fc-a{left:-58px; top:-20px}
     .fc-b{left:auto; right:-58px; bottom:-20px}
-    .coin-orb{right:-38px; top:4%; width:62px; height:62px}
   }
   @media (max-width:360px){
     .hero{padding-top:92px}
@@ -400,7 +403,7 @@
       <a href="#pricing">Сколько стоит</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn btn-main btn-sm" href="../?demo=1">Открыть Дзынь</a>
+    <a class="btn btn-soft btn-sm" href="../?demo=1">Смотреть Демо</a>
   </div>
 </header>
 
@@ -411,8 +414,7 @@
         <h1 data-words data-hero>Учёт доходов фрилансера <span class="hl">за 10 сек</span> с аналитикой</h1>
         <p class="lead reveal" data-d="3">«Дзынь» показывает, какие услуги и источники приносят деньги. Записи хранятся на вашем устройстве.</p>
         <div class="cta reveal" data-d="4">
-          <a class="btn btn-main" href="../?demo=1">Открыть Дзынь</a>
-          <a class="btn btn-soft" href="#pricing">Сколько стоит</a>
+          <a class="btn btn-main btn-hero" href="../?demo=1">Попробовать Дзынь</a>
         </div>
         <p class="fine reveal" data-d="4">Бесплатно. Без рекламы. Без регистрации.</p>
       </div>
@@ -436,9 +438,9 @@
                 </svg>
               </div>
               <div class="s-list">
-                <div class="s-row s-new" id="p-new"><span class="s-date">18<br>дек</span><i class="s-dot" style="background:#1FBF8F"></i><div class="s-main"><b>Лендинг</b><small>Рекомендации · Алексей</small></div><span class="s-amt">+42 000 ₽</span></div>
+                <div class="s-row s-new" id="p-new"><span class="s-date">18<br>дек</span><i class="s-dot" style="background:#1FBF8F"></i><div class="s-main"><b>Консультация</b><small>Рекомендации · Алексей</small></div><span class="s-amt">+42 000 ₽</span></div>
                 <div class="s-row"><span class="s-date">14<br>дек</span><i class="s-dot" style="background:#5B8DEF"></i><div class="s-main"><b>Сайт</b><small>Соцсети · Мария</small></div><span class="s-amt">+38 000 ₽</span></div>
-                <div class="s-row"><span class="s-date">09<br>дек</span><i class="s-dot" style="background:#E8A416"></i><div class="s-main"><b>Аудит</b><small>Рекомендации · ООО «Вектор»</small></div><span class="s-amt">+25 000 ₽</span></div>
+                <div class="s-row"><span class="s-date">09<br>дек</span><i class="s-dot" style="background:#E8A416"></i><div class="s-main"><b>Партнёрка</b><small>Рекомендации · ООО «Вектор»</small></div><span class="s-amt">+25 000 ₽</span></div>
               </div>
               <div class="s-fab" id="p-fab">＋ Приход</div>
               <div class="sheet" id="p-sheet">
@@ -447,7 +449,7 @@
                 <div class="sh-toggle"><span class="on">＋ Приход</span><span>− Расход</span></div>
                 <div class="sh-amount"><span id="p-amt">0</span><span>₽</span></div>
                 <div class="sh-lbl">Тип дохода</div>
-                <div class="sh-chips"><span id="p-chip">Лендинг</span><span>Сайт</span><span>Аудит</span></div>
+                <div class="sh-chips"><span id="p-chip">Консультация</span><span>Сайт</span><span>Партнёрка</span></div>
                 <div class="sh-lbl">Клиент</div>
                 <div class="sh-input" id="p-client-box"><span id="p-client"></span></div>
                 <div class="sh-save" id="p-save">Сохранить</div>
@@ -458,9 +460,6 @@
           </div>
           <div class="float-card float-in fc-a" data-d="3" aria-hidden="true"><span class="ico">✓</span>Записано&nbsp;<b>+42 000 ₽</b></div>
           <div class="float-card float-in fc-b" data-d="4" aria-hidden="true"><b>↑ 18%</b>&nbsp;к ноябрю</div>
-          <div class="coin-orb float-in" data-d="3" aria-hidden="true">
-            <svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="#1FBF8F"/><circle cx="27" cy="27" r="25" fill="none" stroke="#0E7A55" stroke-width="2" opacity=".35"/><circle cx="27" cy="27" r="17" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M22 23.5c2.2-2.4 7.8-2.4 10 0M22 30.5c2.2 2.4 7.8 2.4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-          </div>
         </div>
         <ul class="chips">
           <li class="float-in">10 секунд</li>
@@ -474,7 +473,7 @@
 
   <section class="sec" id="record">
     <div class="wrap">
-      <h2 class="sec-title" data-words>Запись за 10 секунд</h2>
+      <h2 class="sec-title" data-words>Запись за <span class="hl">10 секунд</span></h2>
       <div class="steps">
         <article class="card reveal" data-eff="scale">
           <span class="step-n">1</span>
@@ -490,7 +489,7 @@
           <h3>Тип и клиент.</h3>
           <p>Выберите услугу тегом, имя клиента находится по подсказке.</p>
           <div class="viz">
-            <div class="tags"><span class="on">Лендинг</span><span>Сайт</span><span>Аудит</span></div>
+            <div class="tags"><span class="on">Консультация</span><span>Сайт</span><span>Партнёрка</span></div>
             <div class="who"><span>Алексей</span><small>Рекомендации</small></div>
           </div>
         </article>
@@ -512,7 +511,7 @@
 
   <section class="sec" id="insights">
     <div class="wrap">
-      <h2 class="sec-title" data-words>Видно, что приносит деньги</h2>
+      <h2 class="sec-title" data-words>Видно, что приносит <span class="hl">деньги</span></h2>
       <div class="insights">
         <article class="card shot reveal" data-eff="scale">
           <div class="viz shot-visual" data-parallax="0.035">
@@ -536,11 +535,11 @@
           <div class="viz shot-visual" data-parallax="0.085">
             <div class="vh"><span>Доли прихода</span><span class="badge">Декабрь</span></div>
             <div class="donut-row">
-              <div class="donut" role="img" aria-label="Лендинг 42%, сайт 31%, аудит 27%"><div class="donut-in">Всего<b>128 500 ₽</b></div></div>
+              <div class="donut" role="img" aria-label="Консультация 42%, сайт 31%, партнёрка 27%"><div class="donut-in">Всего<b>128 500 ₽</b></div></div>
               <div class="dlist">
-                <div><i style="background:#1FBF8F"></i>Лендинг <b>42%</b></div>
+                <div><i style="background:#1FBF8F"></i>Консультация <b>42%</b></div>
                 <div><i style="background:#5B8DEF"></i>Сайт <b>31%</b></div>
-                <div><i style="background:#E8A416"></i>Аудит <b>27%</b></div>
+                <div><i style="background:#E8A416"></i>Партнёрка <b>27%</b></div>
               </div>
             </div>
           </div>
@@ -564,7 +563,7 @@
 
   <section class="sec" id="pricing">
     <div class="wrap">
-      <h2 class="sec-title" data-words>Сколько стоит</h2>
+      <h2 class="sec-title" data-words><span class="hl">Сколько</span> стоит</h2>
       <div class="plans">
         <article class="plan reveal" data-eff="right">
           <h3>Бесплатно</h3>
@@ -597,7 +596,7 @@
   <section class="sec" id="privacy">
     <div class="wrap data-grid">
       <div class="reveal">
-        <h2 class="sec-title" data-words>Данные остаются у вас</h2>
+        <h2 class="sec-title" data-words>Данные остаются <span class="hl">у вас</span></h2>
         <p class="data-lead">«Дзынь» работает в браузере и хранит записи на устройстве. Аккаунт не нужен, реклама не появляется. Приложение работает офлайн и ставится на экран «Домой». Очистка браузера удалит записи, поэтому в настройках есть резервная копия и напоминание о ней.</p>
       </div>
       <div class="data-visual reveal" data-eff="scale" data-d="1" aria-hidden="true">
@@ -615,7 +614,7 @@
 
   <section class="sec" id="faq">
     <div class="wrap">
-      <h2 class="sec-title" data-words>Частые вопросы</h2>
+      <h2 class="sec-title" data-words>Частые <span class="hl">вопросы</span></h2>
       <div class="faq-list">
         <details class="reveal" data-eff="scale" open>
           <summary>Это бесплатно?</summary>
