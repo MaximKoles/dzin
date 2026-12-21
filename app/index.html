@@ -997,7 +997,7 @@ function sha256Hex(str){
 function normProKey(code){return String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function isPro(){return !!(S&&S.pro&&S.pro.active===true);}
 function checkProKey(code){const n=normProKey(code); if(!n)return null; const h=sha256Hex(n); return PRO_KEY_HASHES.indexOf(h)>=0?h:null;}
-function openProBuy(){closeLimitModal(); closeProModal(); try{window.open(PRO_URL,'_blank','noopener');}catch(e){location.href=PRO_URL;}}
+function openProBuy(){closeLimitModal(); closeProModal(); try{const w=window.open(PRO_URL,'_blank','noopener'); if(!w)location.href=PRO_URL;}catch(e){location.href=PRO_URL;}}
 function openProKey(){closeLimitModal(); const m=document.getElementById('pro-modal'); if(!m)return; const inp=document.getElementById('pro-key-input'); if(inp)inp.value=''; const er=document.getElementById('pro-key-err'); if(er)er.style.display='none'; const ok=document.getElementById('pro-key-ok'); if(ok)ok.style.display='none'; m.classList.add('open'); setTimeout(function(){if(inp)inp.focus();},80);}
 function closeProModal(){const m=document.getElementById('pro-modal'); if(m)m.classList.remove('open');}
 function activatePro(){
@@ -2331,14 +2331,14 @@ function restoreBackupFile(inp){
     const when=pkg.exportedAt?new Date(pkg.exportedAt).toLocaleDateString('ru-RU'):'';
     const pre=pkg.ops!=null?' ('+pkg.ops+' опер.)':'';
     if(!confirm('Восстановить копию'+(when?' от '+when:'')+pre+'? Текущие данные будут заменены.'))return;
-    const snap=snapshotData(), curTrash=S.trash;
+    const snap=snapshotData(), curTrash=S.trash, curPro=S.pro;
     const st2=freshState();
     BK_KEYS.forEach(k=>{if(st[k]!==undefined)st2[k]=st[k]});
     if(!st2.notes||typeof st2.notes!=='object')st2.notes={};
     if(!st2.contacts||typeof st2.contacts!=='object')st2.contacts={};
     ['sources','categories','services','tags','clients'].forEach(k=>{if(!Array.isArray(st2[k]))st2[k]=[]});
     if(!Array.isArray(st2.measures))st2.measures=[];
-    if(!st2.pro||typeof st2.pro!=='object')st2.pro=null;
+    if(!st2.pro||typeof st2.pro!=='object')st2.pro=curPro||null;
     st2.limit=FREE_LIMIT;
     st2.trash=curTrash; S=st2; removePrepayFeature();
     pushTrash('all',snap,'Все данные (перед восстановлением из копии)');
@@ -2349,13 +2349,13 @@ function restoreBackupFile(inp){
 }
 function loadDemo(){
   if(S.ops.length&&!confirm('Загрузить демо-данные? Текущие операции будут заменены.'))return;
-  const snap=snapshotData(); S=buildDemo(); pushTrash('all',snap,'Все данные (перед демо-загрузкой)');
+  const snap=snapshotData(), keepPro=S.pro; S=buildDemo(); S.pro=keepPro; pushTrash('all',snap,'Все данные (перед демо-загрузкой)');
   persist(); renderAll(); toast('Демо-данные за 4 месяца загружены',false,{label:'Вернуть прежние',fn:()=>restoreTrash(S.trash[0].id)});
 }
 function clearAll(){
   if(!confirm('Удалить ВСЕ данные с этого устройства? Экспортируйте CSV, если данные нужны.'))return;
-  const snap=snapshotData(), keep=S.trash;
-  S=freshState(); S.trash=keep;
+  const snap=snapshotData(), keep=S.trash, keepPro=S.pro;
+  S=freshState(); S.trash=keep; S.pro=keepPro;
   pushTrash('all',snap,'Все данные (полная очистка)');
   persist(); renderAll();
   toast('Данные очищены',false,{label:'Вернуть всё',fn:()=>restoreTrash(S.trash[0].id)});
