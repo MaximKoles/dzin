@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Дзынь — учёт доходов и расходов фрилансера</title>
-<meta name="description" content="Дзынь — локальный учёт доходов и расходов фрилансера. Бесплатно: 20 ручных записей в месяц и безлимитный импорт из Google Таблиц. Pro — 690 ₽ разово, безлимит ручных записей, без подписки.">
-<meta name="theme-color" content="#F1F2F6">
-<meta property="og:title" content="Дзынь — учёт доходов и расходов фрилансера">
-<meta property="og:description" content="Бесплатно: 20 ручных записей в месяц и безлимитный импорт из Google Таблиц. Pro — 690 ₽ разово, без подписки.">
+<title>Дзынь — учёт доходов фрилансера за 10 секунд</title>
+<meta name="description" content="«Дзынь» показывает, какие услуги и источники приносят деньги. Записи хранятся на вашем устройстве. Бесплатно 20 записей в месяц, Pro — 690 ₽.">
+<meta name="theme-color" content="#F7F8FA">
+<meta property="og:title" content="Дзынь — учёт доходов фрилансера за 10 секунд">
+<meta property="og:description" content="«Дзынь» показывает, какие услуги и источники приносят деньги. Записи хранятся на вашем устройстве.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maximkoles.github.io/dzin/about/">
 <meta property="og:image" content="https://maximkoles.github.io/dzin/icon-512.png">
@@ -16,89 +16,211 @@
 <style>
   :root{
     --accent:#1FBF8F; --accent-deep:#0E7A55; --accent-soft:#E6F7F0;
-    --ink:#1A1D22; --muted:#5C6671; --bg:#F1F2F6; --card:#FFFFFF;
-    --line:#E2E6EC; --dark:#1A1D22; --warn:#7A5200; --tint-warn:#FEF5DC;
-    --shadow:0 2px 6px rgba(26,29,34,.04), 0 14px 34px -10px rgba(26,29,34,.10);
-    --r:22px;
+    --ink:#1A1D22; --muted:#5C6671; --bg:#F7F8FA; --card:#FFFFFF;
+    --line:#E6E9EF; --track:#ECEEF2; --dark:#1A1D22; --warn-bg:#FEF5DC; --warn-ink:#7A5200;
+    --shadow:0 2px 6px rgba(26,29,34,.04), 0 18px 40px -14px rgba(26,29,34,.14);
+    --shadow-soft:0 2px 10px rgba(26,29,34,.06);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased}
   a{color:var(--accent-deep)}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
-  header{padding:18px 0; border-bottom:1px solid var(--line); background:rgba(241,242,246,.92); position:sticky; top:0; z-index:10; backdrop-filter:blur(8px)}
-  .head{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 22px}
+  header{position:sticky; top:0; z-index:20; background:rgba(247,248,250,.9); backdrop-filter:blur(10px); border-bottom:1px solid rgba(230,233,239,.8)}
+  .head{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
   .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
   .brand svg{width:34px; height:32px; flex:none}
-  .brand b{font-size:20px; letter-spacing:-.2px}
-  .brand span{font-size:12px; color:var(--muted); display:block; margin-top:-4px}
-  nav{display:flex; align-items:center; gap:18px; flex-wrap:wrap; font-size:14px}
-  nav a{text-decoration:none; color:var(--muted); font-weight:600}
+  .brand b{font-size:19px; letter-spacing:-.2px; display:block; line-height:1.05}
+  .brand span{font-size:11.5px; color:var(--muted); display:block}
+  nav{display:flex; align-items:center; gap:20px; font-size:13.5px; font-weight:600}
+  nav a{color:var(--muted); text-decoration:none}
   nav a:hover{color:var(--ink)}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:13px 22px; font-size:15px; font-weight:800; text-decoration:none; cursor:pointer; border:none; transition:transform .12s ease, filter .12s ease}
-  .btn:hover{filter:brightness(1.05)}
+  .nav-cta{background:var(--ink); color:#fff !important; padding:9px 16px; border-radius:999px; font-weight:800}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:14px 24px; font-size:15px; font-weight:800; text-decoration:none; border:none; cursor:pointer; transition:transform .12s ease, filter .12s ease}
+  .btn:hover{filter:brightness(1.06)}
   .btn:active{transform:scale(.98)}
-  .btn.primary{background:linear-gradient(135deg,#25CB93 0%,#0EA46F 100%); color:#fff; box-shadow:0 10px 26px -6px rgba(14,164,111,.55)}
-  .btn.dark{background:var(--dark); color:#fff}
-  .btn.light{background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:0 2px 8px rgba(26,29,34,.06)}
-  .btn.small{padding:9px 16px; font-size:13px}
-  .hero{padding:64px 0 44px; display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center}
-  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); color:var(--accent-deep); font-size:12.5px; font-weight:800; padding:6px 12px; border-radius:999px; margin-bottom:16px}
-  h1{font-size:46px; line-height:1.08; letter-spacing:-1.2px; margin:0 0 16px}
-  h1 span{color:var(--accent-deep)}
-  .lead{font-size:17px; color:var(--muted); margin:0 0 24px; max-width:620px}
-  .cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
-  .note{font-size:12.5px; color:var(--muted); margin-top:12px}
-  .hero-card{background:var(--dark); color:#fff; border-radius:28px; padding:26px; box-shadow:var(--shadow); position:relative; overflow:hidden}
-  .hero-card::after{content:''; position:absolute; right:-40px; top:-40px; width:150px; height:150px; border-radius:50%; border:20px solid rgba(31,191,143,.14)}
-  .hero-card .big{font-size:34px; font-weight:800; letter-spacing:-.6px; margin:8px 0 4px}
-  .hero-card .sub{color:#A9AFB8; font-size:13px; margin-bottom:16px}
-  .mini{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
-  .mini span{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:6px 11px; font-size:12px; color:#E8ECF1}
-  .features{padding:28px 0 10px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
-  .card{background:var(--card); border-radius:var(--r); padding:22px; box-shadow:var(--shadow)}
-  .card h3{margin:0 0 8px; font-size:18px}
-  .card p{margin:0; color:var(--muted); font-size:14px}
-  .ico{width:38px; height:38px; border-radius:12px; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px; font-weight:800}
-  section{padding:42px 0}
-  h2{font-size:30px; letter-spacing:-.6px; margin:0 0 8px}
-  .sec-lead{color:var(--muted); margin:0 0 24px; max-width:720px}
-  .plans{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch}
-  .plan{background:var(--card); border-radius:26px; padding:26px; box-shadow:var(--shadow); border:1px solid transparent; display:flex; flex-direction:column}
-  .plan.pro{background:var(--dark); color:#fff; position:relative; overflow:hidden}
-  .plan.pro::after{content:''; position:absolute; right:-50px; bottom:-50px; width:180px; height:180px; border-radius:50%; border:24px solid rgba(31,191,143,.16); pointer-events:none}
-  .plan h3{margin:0 0 4px; font-size:21px}
-  .price{font-size:36px; font-weight:800; letter-spacing:-.8px; margin:6px 0 2px}
+  .btn.primary{background:linear-gradient(135deg,#25CB93 0%,#0EA46F 100%); color:#fff; box-shadow:0 12px 26px -8px rgba(14,164,111,.6)}
+  .btn.dark{background:var(--ink); color:#fff}
+  .btn.light{background:#fff; color:var(--ink); border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+  .btn.small{padding:10px 18px; font-size:13.5px}
+  /* hero */
+  .hero{display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:62px 0 54px; position:relative}
+  .hero::before{content:''; position:absolute; right:4%; top:6%; width:430px; height:430px; border-radius:50%; background:radial-gradient(circle, rgba(31,191,143,.16) 0%, rgba(31,191,143,0) 68%); pointer-events:none}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--accent-deep); background:var(--accent-soft); padding:6px 12px; border-radius:999px; margin-bottom:18px; letter-spacing:.1px}
+  h1{font-size:50px; line-height:1.06; letter-spacing:-1.4px; margin:0 0 18px; max-width:560px}
+  h1 .hl{color:var(--accent-deep); white-space:nowrap}
+  .lead{font-size:17px; color:var(--muted); margin:0 0 26px; max-width:500px}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+  .trust{font-size:12.5px; color:var(--muted); margin-top:14px}
+  /* phone mockup */
+  .phone-wrap{position:relative; display:flex; justify-content:center; align-items:center; min-height:560px}
+  .float-chip{position:absolute; z-index:3; background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:12px; font-weight:700; color:var(--ink); box-shadow:var(--shadow-soft); white-space:nowrap}
+  .fc1{left:0; top:14%; transform:rotate(-3deg)}
+  .fc2{right:-4px; top:30%; transform:rotate(2deg)}
+  .fc3{left:-2px; bottom:16%; transform:rotate(2deg)}
+  .phone{width:300px; border-radius:46px; background:var(--ink); padding:9px; box-shadow:0 30px 70px -22px rgba(26,29,34,.45), 0 4px 14px rgba(26,29,34,.18); position:relative; z-index:2}
+  .notch{position:absolute; top:16px; left:50%; transform:translateX(-50%); width:82px; height:18px; background:var(--ink); border-radius:999px; z-index:5}
+  .app-screen{background:#F1F2F6; border-radius:38px; overflow:hidden; position:relative; min-height:570px; display:flex; flex-direction:column}
+  .app-top{display:flex; align-items:center; justify-content:space-between; padding:26px 14px 8px}
+  .app-brand{display:flex; align-items:center; gap:6px}
+  .app-brand b{font-size:15px; letter-spacing:-.2px}
+  .app-brand small{font-size:9.5px; color:var(--muted); margin-left:2px}
+  .mini-coin{width:17px; height:17px; border-radius:50%; background:var(--accent); box-shadow:inset 0 0 0 3px var(--accent), inset 0 0 0 4.5px #fff; display:inline-block}
+  .app-limit{font-size:10px; font-weight:800; color:var(--muted); background:var(--track); border-radius:999px; padding:4px 8px}
+  .app-summary{margin:6px 12px 8px; background:#fff; border-radius:18px; padding:12px 13px 11px; box-shadow:0 2px 10px rgba(26,29,34,.05)}
+  .app-month{font-size:9.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted); font-weight:800}
+  .app-big{font-size:25px; font-weight:800; letter-spacing:-.6px; margin-top:2px; font-variant-numeric:tabular-nums}
+  .app-delta{display:inline-block; font-size:10px; font-weight:800; color:var(--accent-deep); background:var(--accent-soft); border-radius:999px; padding:2px 7px; margin-top:5px}
+  .app-meta{display:flex; gap:12px; font-size:9.5px; color:var(--muted); margin-top:8px; border-top:1px solid var(--line); padding-top:7px}
+  .app-meta b{color:var(--ink); display:block; font-size:10.5px}
+  .app-chart{margin:0 12px 8px; background:#fff; border-radius:16px; padding:8px 10px 4px; box-shadow:0 2px 10px rgba(26,29,34,.05)}
+  .app-chart svg{display:block; width:100%; height:auto}
+  .app-list{margin:0 12px; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 2px 10px rgba(26,29,34,.05); flex:1}
+  .app-row{display:flex; align-items:center; gap:7px; padding:8px 9px; border-bottom:1px solid var(--line); font-size:10px}
+  .app-row:last-child{border-bottom:none}
+  .new-row{max-height:0; padding-top:0; padding-bottom:0; opacity:0; overflow:hidden; transition:max-height .35s ease, opacity .35s ease, padding .35s ease; background:var(--accent-soft)}
+  .new-row.show{max-height:52px; padding-top:8px; padding-bottom:8px; opacity:1}
+  .app-date{width:22px; text-align:center; font-size:8.5px; color:var(--muted); line-height:1.15; flex:none}
+  .app-dot{width:7px; height:7px; border-radius:50%; flex:none}
+  .app-row-main{flex:1; min-width:0; line-height:1.25}
+  .app-row-main b{display:block; font-size:10.5px}
+  .app-row-main small{display:block; color:var(--muted); font-size:8.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .app-amt{font-weight:800; font-size:10px; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .app-amt.inc{color:var(--green,#0E7A55)}
+  .sheet{position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:24px 24px 0 0; padding:10px 14px 14px; box-shadow:0 -10px 30px rgba(26,29,34,.18); transform:translateY(0); transition:transform .38s cubic-bezier(.3,.8,.35,1); z-index:6}
+  .sheet.hidden{transform:translateY(108%)}
+  .sheet-grab{width:34px; height:4px; border-radius:2px; background:#D9DDE3; margin:0 auto 8px}
+  .sheet-title{font-size:12px; font-weight:800; margin-bottom:7px}
+  .sheet-toggle{display:flex; gap:6px; margin-bottom:7px}
+  .sheet-toggle span{flex:1; text-align:center; font-size:9.5px; font-weight:800; padding:5px 0; border-radius:9px; border:1px solid var(--line); color:var(--muted)}
+  .sheet-toggle .on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-deep)}
+  .sheet-amount{background:var(--accent-soft); border-radius:12px; padding:8px 10px; text-align:center; font-size:21px; font-weight:800; color:var(--ink); display:flex; align-items:baseline; justify-content:center; gap:3px; margin-bottom:7px; font-variant-numeric:tabular-nums}
+  .sheet-amount span:last-child{font-size:13px; color:var(--accent-deep)}
+  .sheet-lbl{font-size:8.5px; font-weight:700; color:var(--muted); margin:5px 0 4px}
+  .sheet-chips{display:flex; gap:4px; flex-wrap:wrap}
+  .sheet-chips span{font-size:9px; font-weight:700; padding:4px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+  .sheet-chips .on{background:var(--accent); border-color:var(--accent); color:#0B2A20}
+  .sheet-input{border:1px solid var(--line); border-radius:9px; padding:6px 8px; font-size:10px; color:var(--ink)}
+  .sheet-save{margin-top:9px; background:var(--ink); color:#fff; text-align:center; border-radius:999px; padding:8px 0; font-size:11px; font-weight:800; transition:transform .12s ease, filter .12s ease}
+  .phone.saving .sheet-save{transform:scale(.95); filter:brightness(1.2)}
+  .coin-pop{position:absolute; left:50%; top:44%; transform:translate(-50%,-50%) scale(.6); background:var(--ink); color:#fff; font-weight:800; font-size:14px; padding:9px 15px; border-radius:999px; opacity:0; pointer-events:none; z-index:8; transition:opacity .25s ease, transform .35s cubic-bezier(.3,1.4,.5,1); box-shadow:0 12px 24px rgba(26,29,34,.25)}
+  .coin-pop.show{opacity:1; transform:translate(-50%,-50%) scale(1)}
+  /* sections */
+  section{padding:54px 0}
+  .sec-head{max-width:640px; margin-bottom:26px}
+  h2{font-size:34px; line-height:1.12; letter-spacing:-.9px; margin:0 0 10px}
+  .sec-head p{color:var(--muted); margin:0; font-size:16px}
+  .steps-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{background:var(--card); border-radius:22px; padding:22px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.7)}
+  .step-num{width:28px; height:28px; border-radius:50%; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-bottom:14px}
+  .card h3{font-size:18px; letter-spacing:-.2px; margin:0 0 7px}
+  .card p{font-size:14px; color:var(--muted); margin:0}
+  .demo-visual{height:112px; border-radius:16px; background:var(--bg); margin-bottom:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:10px; overflow:hidden}
+  .mini-amount{font-size:28px; font-weight:800; letter-spacing:-.6px; font-variant-numeric:tabular-nums}
+  .mini-amount span{font-size:16px; color:var(--accent-deep)}
+  .mini-field{font-size:10px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:8px; padding:3px 8px}
+  .mini-chips{display:flex; gap:5px}
+  .mini-chips span{font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; background:#fff; border:1px solid var(--line); color:var(--muted)}
+  .mini-chips .on{background:var(--accent); border-color:var(--accent); color:#0B2A20}
+  .mini-client{font-size:11px; font-weight:700; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px}
+  .mini-client small{font-weight:500; color:var(--muted); margin-left:4px}
+  .mini-toast{font-size:11px; font-weight:800; color:#fff; background:var(--ink); border-radius:999px; padding:5px 11px}
+  .mini-coin{font-size:12px; font-weight:800; color:var(--accent-deep); background:var(--accent-soft); border-radius:999px; padding:4px 10px; animation:coinPulse 2.6s ease-in-out infinite}
+  @keyframes coinPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.06)}}
+  .shots-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .shot{background:var(--card); border-radius:22px; padding:18px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.7)}
+  .shot-ui{background:var(--bg); border-radius:16px; padding:14px; height:210px; margin-bottom:15px; overflow:hidden; position:relative}
+  .shot h3{font-size:17px; margin:0 0 5px}
+  .shot p{font-size:13.5px; color:var(--muted); margin:0}
+  .ui-head{display:flex; align-items:center; justify-content:space-between; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; margin-bottom:8px}
+  .ui-badge{font-size:10px; color:var(--accent-deep); background:var(--accent-soft); border-radius:999px; padding:2px 7px; text-transform:none; letter-spacing:0}
+  .ui-chart{width:100%; height:auto; display:block; margin-top:8px}
+  .ui-donut-row{display:flex; align-items:center; gap:14px; padding-top:8px}
+  .ui-donut{width:112px; height:112px; border-radius:50%; background:conic-gradient(#1FBF8F 0 42%, #5B8DEF 42% 73%, #F0B429 73% 100%); display:flex; align-items:center; justify-content:center; flex:none}
+  .ui-donut-in{width:70px; height:70px; border-radius:50%; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:10px; color:var(--muted); font-weight:700}
+  .ui-donut-in b{font-size:12.5px; color:var(--ink)}
+  .ui-legend{display:grid; gap:7px; font-size:11.5px; color:var(--muted); min-width:0}
+  .ui-legend div{display:flex; align-items:center; gap:6px; white-space:nowrap}
+  .ui-legend i{width:8px; height:8px; border-radius:3px; flex:none}
+  .ui-legend b{margin-left:auto; color:var(--ink); font-variant-numeric:tabular-nums}
+  .ui-client{display:flex; align-items:center; gap:9px; padding:8px 0; border-bottom:1px solid var(--line); font-size:11.5px}
+  .ui-client:last-child{border-bottom:none}
+  .ui-ava{width:26px; height:26px; border-radius:50%; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; flex:none}
+  .ui-client-main{flex:1; min-width:0; line-height:1.25}
+  .ui-client-main b{display:block; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .ui-client-main small{display:block; color:var(--muted); font-size:10px}
+  .ui-client-amt{font-weight:800; font-size:11px; white-space:nowrap; font-variant-numeric:tabular-nums}
+  /* pricing */
+  .pricing{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch}
+  .price-card{background:var(--card); border-radius:26px; padding:28px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.8); display:flex; flex-direction:column}
+  .price-card.pro{background:var(--ink); color:#fff; border-color:var(--ink); position:relative; overflow:hidden}
+  .price-card.pro::after{content:''; position:absolute; right:-60px; bottom:-60px; width:200px; height:200px; border-radius:50%; border:28px solid rgba(31,191,143,.16); pointer-events:none}
+  .price-card h3{font-size:20px; margin:0 0 2px}
+  .price{font-size:42px; font-weight:800; letter-spacing:-1.2px; margin:8px 0 14px; line-height:1}
   .price small{font-size:14px; font-weight:600; color:var(--muted); letter-spacing:0}
-  .plan.pro .price small{color:#A9AFB8}
-  .plan .tagline{font-size:13px; color:var(--muted); margin-bottom:16px}
-  .plan.pro .tagline{color:#A9AFB8}
-  .plan ul{list-style:none; padding:0; margin:0 0 22px; display:grid; gap:9px; font-size:14px}
-  .plan li{display:flex; gap:9px; align-items:flex-start}
-  .plan li::before{content:'✓'; color:var(--accent); font-weight:800; flex:none}
-  .plan.pro li::before{color:#3BD1A0}
-  .plan .spacer{flex:1}
-  .plan .note{color:var(--muted)}
-  .plan.pro .note{color:#A9AFB8}
-  .plan.pro .btn.light{background:#fff; color:var(--ink); border:none}
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
-  .step b{display:block; font-size:15px; margin-bottom:4px}
-  .step span{font-size:13.5px; color:var(--muted)}
-  .warn{background:var(--tint-warn); color:var(--warn); border-radius:16px; padding:14px 16px; font-size:13.5px; margin-top:16px; line-height:1.55}
-  .faq{display:grid; gap:10px; max-width:820px}
-  details{background:var(--card); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow)}
-  summary{cursor:pointer; font-weight:700; font-size:15px}
-  details p{margin:10px 0 0; color:var(--muted); font-size:14px}
-  footer{padding:30px 0 44px; border-top:1px solid var(--line); margin-top:20px; color:var(--muted); font-size:13.5px}
-  .foot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center}
-  .foot a{color:var(--ink); font-weight:600; text-decoration:none}
+  .price-card.pro .price small{color:#A9AFB8}
+  .price-card ul{list-style:none; padding:0; margin:0 0 24px; display:grid; gap:10px; font-size:14.5px}
+  .price-card li{display:flex; gap:9px; align-items:flex-start}
+  .price-card li::before{content:'✓'; color:var(--accent); font-weight:800; flex:none}
+  .price-card.pro li::before{color:#3BD1A0}
+  .price-card .spacer{flex:1}
+  .price-card .btn.light{background:#fff; color:var(--ink); border:none}
+  .price-note{font-size:12px; color:var(--muted); margin-top:12px; line-height:1.5}
+  .price-card.pro .price-note{color:#A9AFB8}
+  .price-card.pro .price-note a{color:#fff}
+  /* data */
+  .data-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+  .data-copy p{color:var(--muted); font-size:15.5px; margin:0 0 12px; max-width:540px}
+  .data-visual{background:var(--card); border-radius:24px; padding:22px; box-shadow:var(--shadow); border:1px solid rgba(230,233,239,.8)}
+  .dv-row{display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:13.5px}
+  .dv-row:last-child{border-bottom:none}
+  .dv-ico{width:34px; height:34px; border-radius:12px; background:var(--accent-soft); color:var(--accent-deep); display:flex; align-items:center; justify-content:center; font-size:16px; flex:none}
+  .dv-row b{display:block; font-size:13.5px}
+  .dv-row small{display:block; color:var(--muted); font-size:12px}
+  /* FAQ */
+  .faq{display:grid; gap:10px; max-width:860px}
+  details{background:var(--card); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow-soft); border:1px solid rgba(230,233,239,.8)}
+  summary{cursor:pointer; font-weight:700; font-size:15.5px; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+'; font-size:20px; font-weight:400; color:var(--muted); line-height:1}
+  details[open] summary::after{content:'−'}
+  details .ans{padding-top:12px; color:var(--muted); font-size:14px; line-height:1.65}
+  details .ans p{margin:0 0 8px}
+  details .ans b{color:var(--ink)}
+  details .ans ol{margin:4px 0 12px; padding-left:20px}
+  details .ans li{margin-bottom:4px}
+  details .ans a{color:var(--accent-deep); font-weight:600}
+  .final{padding:30px 0 60px; text-align:center}
+  .final h2{font-size:36px; margin-bottom:10px}
+  .final p{color:var(--muted); margin:0 0 22px}
+  footer{border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:13px}
+  .foot{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center}
+  .foot a{color:var(--ink); text-decoration:none; font-weight:600}
   .foot a:hover{color:var(--accent-deep)}
-  @media(max-width:820px){
-    .hero{grid-template-columns:1fr; padding-top:38px; gap:24px}
-    h1{font-size:36px}
-    .features,.steps,.plans{grid-template-columns:1fr}
-    h2{font-size:26px}
-    nav{gap:12px; font-size:13px}
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.visible{opacity:1; transform:none}
+  @media(max-width:920px){
+    .hero{grid-template-columns:1fr; gap:26px; padding:38px 0 34px}
+    h1{font-size:38px}
+    .lead{font-size:16px}
+    .phone-wrap{min-height:0; padding:12px 0}
+    .fc1{left:2%; top:6%}.fc2{right:0; top:24%}.fc3{left:0; bottom:8%}
+    .steps-grid,.shots-grid{grid-template-columns:1fr}
+    .pricing{grid-template-columns:1fr}
+    .data-grid{grid-template-columns:1fr}
+    h2{font-size:29px}
+    nav a:not(.nav-cta){display:none}
+  }
+  @media(max-width:480px){
+    .float-chip{display:none}
+    .phone{width:280px}
+    .app-screen{min-height:548px}
+    h1{font-size:33px}
+    .final h2{font-size:29px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+    .reveal{opacity:1; transform:none}
   }
 </style>
 </head>
@@ -107,14 +229,13 @@
   <div class="wrap head">
     <a class="brand" href="./">
       <svg viewBox="0 0 26 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="12" r="6.8" fill="#1FBF8F"/><circle cx="9.5" cy="12" r="4.1" stroke="#FFFFFF" stroke-width="1.3"/><path d="M19 8.4a6.2 6.2 0 0 1 0 7.2" stroke="#17A67A" stroke-width="1.8" stroke-linecap="round"/><path d="M22.4 6a10.4 10.4 0 0 1 0 12" stroke="#17A67A" stroke-width="1.8" stroke-linecap="round" opacity=".5"/></svg>
-      <div><b>Дзынь</b><span>учёт доходов фрилансера</span></div>
+      <span><b>Дзынь</b><span>учёт доходов фрилансера</span></span>
     </a>
     <nav>
       <a href="#features">Возможности</a>
-      <a href="#pro">Тарифы</a>
-      <a href="#install">Установка</a>
+      <a href="#pricing">Сколько стоит</a>
       <a href="#faq">Вопросы</a>
-      <a href="../">Открыть Дзынь</a>
+      <a class="nav-cta" href="../?demo=1">Открыть Дзынь</a>
     </nav>
   </div>
 </header>
@@ -122,99 +243,310 @@
 <main>
   <section class="wrap hero">
     <div>
-      <div class="eyebrow">Бесплатно · данные на устройстве · без рекламы</div>
-      <h1>Доходы и расходы фрилансера — <span>за 10 секунд</span></h1>
-      <p class="lead">«Дзынь» — лёгкое приложение для учёта доходов и расходов: сумма, источник и клиент в пару касаний. Аналитика по месяцам, клиенты и импорт из Google Таблиц уже внутри. Данные остаются в вашем браузере.</p>
-      <div class="cta">
-        <a class="btn primary" href="../">Открыть Дзынь бесплатно</a>
-        <a class="btn light" href="#pro">Дзынь Pro — 690 ₽</a>
+      <div class="eyebrow">Для фрилансеров</div>
+      <h1>Учёт доходов фрилансера <span class="hl">за 10 сек</span> с аналитикой</h1>
+      <p class="lead">«Дзынь» показывает, какие услуги и источники приносят деньги. Записи хранятся на вашем устройстве.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="../?demo=1">Открыть Дзынь</a>
+        <a class="btn light" href="#pricing">Сколько стоит</a>
       </div>
-      <div class="note">Бесплатная версия: 20 ручных записей в месяц. Импорт из Google Таблиц — без ограничений.</div>
+      <div class="trust">Бесплатно. Без рекламы. Без регистрации.</div>
     </div>
-    <div class="hero-card" aria-hidden="true">
-      <div class="sub">Доход за декабрь</div>
-      <div class="big">128 500 ₽</div>
-      <div class="sub">+18% к ноябрю</div>
-      <div class="mini"><span>Лендинг · 42 000 ₽</span><span>Сайт · 38 000 ₽</span><span>Аудит · 25 000 ₽</span><span>Расходы · 12 300 ₽</span></div>
+    <div class="phone-wrap">
+      <span class="float-chip fc1">10 секунд</span>
+      <span class="float-chip fc2">Данные на устройстве</span>
+      <span class="float-chip fc3">Работает офлайн</span>
+      <div class="phone" id="hero-phone" aria-hidden="true">
+        <div class="notch"></div>
+        <div class="app-screen">
+          <div class="app-top">
+            <div class="app-brand"><span class="mini-coin"></span><b>Дзынь</b><small>учёт доходов</small></div>
+            <span class="app-limit">3 / 20</span>
+          </div>
+          <div class="app-summary">
+            <div class="app-month">Декабрь</div>
+            <div class="app-big" id="hero-amount">128 500 ₽</div>
+            <div class="app-delta">↑ 18% к ноябрю</div>
+            <div class="app-meta"><span>Прибыль <b>116 200 ₽</b></span><span>Расход <b>12 300 ₽</b></span></div>
+          </div>
+          <div class="app-chart">
+            <svg viewBox="0 0 260 70" role="img" aria-label="График дохода">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FBF8F" stop-opacity=".25"/><stop offset="1" stop-color="#1FBF8F" stop-opacity="0"/></linearGradient></defs>
+              <path d="M8 54 C38 48 46 34 78 38 C108 42 116 24 148 27 C178 30 190 16 220 18 C236 19 246 12 252 10 L252 66 L8 66 Z" fill="url(#g1)"/>
+              <path d="M8 54 C38 48 46 34 78 38 C108 42 116 24 148 27 C178 30 190 16 220 18 C236 19 246 12 252 10" fill="none" stroke="#1FBF8F" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="252" cy="10" r="4" fill="#1FBF8F"/>
+              <circle cx="148" cy="27" r="3" fill="#fff" stroke="#1FBF8F" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="app-list">
+            <div class="app-row new-row" id="hero-new-row"><span class="app-date">18<br>дек</span><i class="app-dot" style="background:#1FBF8F"></i><div class="app-row-main"><b>Лендинг</b><small>Рекомендации · Алексей</small></div><span class="app-amt inc">+42 000 ₽</span></div>
+            <div class="app-row"><span class="app-date">14<br>дек</span><i class="app-dot" style="background:#5B8DEF"></i><div class="app-row-main"><b>Сайт</b><small>Соцсети · Мария</small></div><span class="app-amt inc">+38 000 ₽</span></div>
+            <div class="app-row"><span class="app-date">09<br>дек</span><i class="app-dot" style="background:#F0B429"></i><div class="app-row-main"><b>Аудит</b><small>Рекомендации · ООО «Вектор»</small></div><span class="app-amt inc">+25 000 ₽</span></div>
+          </div>
+          <div class="sheet" id="hero-sheet">
+            <div class="sheet-grab"></div>
+            <div class="sheet-title">Новая запись</div>
+            <div class="sheet-toggle"><span class="on">＋ Приход</span><span>− Расход</span></div>
+            <div class="sheet-amount"><span id="hero-input">0</span><span>₽</span></div>
+            <div class="sheet-lbl">Тип дохода</div>
+            <div class="sheet-chips"><span class="on">Лендинг</span><span>Сайт</span><span>Аудит</span></div>
+            <div class="sheet-lbl">Клиент</div>
+            <div class="sheet-input">Алексей</div>
+            <div class="sheet-save" id="hero-save">Сохранить</div>
+          </div>
+          <div class="coin-pop" id="hero-coin">+42 000 ₽</div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap features" id="features">
-    <div class="card"><div class="ico">⚡</div><h3>Быстрая запись</h3><p>Сумма, тип дохода, клиент и источник. Дата и ₽ подставляются сами, а после сохранения звучит «дзынь».</p></div>
-    <div class="card"><div class="ico">📥</div><h3>Импорт из Google Таблиц</h3><p>Скачайте CSV из Google Таблицы и перенесите операции в «Дзынь». Импорт бесплатный и не ограничен лимитом.</p></div>
-    <div class="card"><div class="ico">📊</div><h3>Аналитика и клиенты</h3><p>Доход по месяцам, доли типов и источников, история клиентов, поиск и фильтры. Экспорт в CSV и резервная копия JSON — всегда бесплатно.</p></div>
+  <section class="wrap" id="features">
+    <div class="sec-head reveal">
+      <h2>Запись за 10 секунд</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="card reveal">
+        <div class="demo-visual">
+          <div class="mini-amount">42 000 <span>₽</span></div>
+          <div class="mini-field">18 декабря · Приход</div>
+        </div>
+        <div class="step-num">1</div>
+        <h3>Сумма и дата</h3>
+        <p>Крупное поле, знак ₽ подставляется сам.</p>
+      </div>
+      <div class="card reveal">
+        <div class="demo-visual">
+          <div class="mini-chips"><span class="on">Лендинг</span><span>Сайт</span><span>Аудит</span></div>
+          <div class="mini-client">Алексей <small>Рекомендации</small></div>
+        </div>
+        <div class="step-num">2</div>
+        <h3>Тип и клиент</h3>
+        <p>Выберите услугу тегом, имя клиента находится по подсказке.</p>
+      </div>
+      <div class="card reveal">
+        <div class="demo-visual">
+          <div class="mini-toast">✓ Записано</div>
+          <div class="mini-coin">+42 000 ₽</div>
+        </div>
+        <div class="step-num">3</div>
+        <h3>Готово</h3>
+        <p>Запись в списке, цифры в сводке и аналитике уже обновились.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="wrap" id="pro">
-    <h2>Честные тарифы</h2>
-    <p class="sec-lead">Без подписки, скрытых списаний и рекламы. Бесплатная версия остаётся бесплатной — Pro добавляет безлимит ручных записей.</p>
-    <div class="plans">
-      <div class="plan">
+  <section class="wrap">
+    <div class="sec-head reveal">
+      <h2>Видно, что приносит деньги</h2>
+    </div>
+    <div class="shots-grid">
+      <div class="shot reveal">
+        <div class="shot-ui">
+          <div class="ui-head"><span>Доход по месяцам</span><span class="ui-badge">+18% к ноябрю</span></div>
+          <svg class="ui-chart" viewBox="0 0 260 130" role="img" aria-label="График дохода по месяцам">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FBF8F" stop-opacity=".24"/><stop offset="1" stop-color="#1FBF8F" stop-opacity="0"/></linearGradient></defs>
+            <line x1="8" y1="108" x2="252" y2="108" stroke="#E6E9EF" stroke-width="1"/>
+            <path d="M12 92 C40 88 48 72 78 76 C108 80 118 58 148 62 C178 66 190 40 220 38 C236 37 246 30 250 26 L250 108 L12 108 Z" fill="url(#g2)"/>
+            <path d="M12 92 C40 88 48 72 78 76 C108 80 118 58 148 62 C178 66 190 40 220 38 C236 37 246 30 250 26" fill="none" stroke="#1FBF8F" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="78" cy="76" r="3.2" fill="#fff" stroke="#1FBF8F" stroke-width="2"/>
+            <circle cx="148" cy="62" r="3.2" fill="#fff" stroke="#1FBF8F" stroke-width="2"/>
+            <circle cx="220" cy="38" r="3.2" fill="#fff" stroke="#1FBF8F" stroke-width="2"/>
+            <text x="12" y="124" font-size="9" fill="#5C6671">авг</text><text x="78" y="124" font-size="9" fill="#5C6671">сен</text><text x="144" y="124" font-size="9" fill="#5C6671">окт</text><text x="210" y="124" font-size="9" fill="#5C6671">ноя</text>
+          </svg>
+        </div>
+        <h3>Доход по месяцам</h3>
+        <p>График и сравнение с прошлым месяцем за те же дни.</p>
+      </div>
+      <div class="shot reveal">
+        <div class="shot-ui">
+          <div class="ui-head"><span>Доли прихода</span><span class="ui-badge">Декабрь</span></div>
+          <div class="ui-donut-row">
+            <div class="ui-donut"><div class="ui-donut-in">Всего<b>128 500 ₽</b></div></div>
+            <div class="ui-legend">
+              <div><i style="background:#1FBF8F"></i>Лендинг <b>42%</b></div>
+              <div><i style="background:#5B8DEF"></i>Сайт <b>31%</b></div>
+              <div><i style="background:#F0B429"></i>Аудит <b>27%</b></div>
+            </div>
+          </div>
+        </div>
+        <h3>Доли прихода</h3>
+        <p>Типы услуг и источники: что кормит, а что нет.</p>
+      </div>
+      <div class="shot reveal">
+        <div class="shot-ui">
+          <div class="ui-head"><span>Клиенты</span><span class="ui-badge">3 клиента</span></div>
+          <div class="ui-client"><div class="ui-ava">А</div><div class="ui-client-main"><b>Алексей</b><small>3 операции</small></div><div class="ui-client-amt">67 000 ₽</div></div>
+          <div class="ui-client"><div class="ui-ava">М</div><div class="ui-client-main"><b>Мария</b><small>2 операции</small></div><div class="ui-client-amt">45 500 ₽</div></div>
+          <div class="ui-client"><div class="ui-ava">К</div><div class="ui-client-main"><b>Студия «Кедр»</b><small>1 операция</small></div><div class="ui-client-amt">38 000 ₽</div></div>
+        </div>
+        <h3>Клиенты</h3>
+        <p>История операций, контакты и сумма по каждому.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="pricing">
+    <div class="sec-head reveal">
+      <h2>Сколько стоит</h2>
+    </div>
+    <div class="pricing">
+      <div class="price-card reveal">
         <h3>Бесплатно</h3>
-        <div class="price">0 ₽ <small>навсегда</small></div>
-        <div class="tagline">Чтобы вести учёт спокойно и без спешки</div>
+        <div class="price">0 ₽</div>
         <ul>
-          <li>20 ручных записей в месяц</li>
-          <li>Импорт из Google Таблиц (CSV) — без ограничений</li>
-          <li>Все возможности: клиенты, типы, источники, теги, поиск</li>
-          <li>Аналитика, графики и цель месяца</li>
-          <li>Экспорт CSV, резервная копия JSON и восстановление</li>
-          <li>Данные на устройстве, без рекламы и обязательных аккаунтов</li>
+          <li>20 записей в месяц</li>
+          <li>Аналитика, клиенты, экспорт</li>
+          <li>Работает офлайн</li>
+          <li>Без рекламы и аккаунтов</li>
         </ul>
         <div class="spacer"></div>
-        <a class="btn dark" href="../">Открыть бесплатно</a>
-        <div class="note">Лимит 20 — только на новые ручные записи. Просмотр, аналитика и экспорт не ограничены никогда.</div>
+        <a class="btn dark" href="../?demo=1">Открыть Дзынь</a>
       </div>
-      <div class="plan pro">
+      <div class="price-card pro reveal">
         <h3>Дзынь Pro</h3>
-        <div class="price">690 ₽ <small>один раз · без подписки</small></div>
-        <div class="tagline">Навсегда: безлимит ручных записей и обновления линейки 3.x</div>
+        <div class="price">690 ₽</div>
         <ul>
-          <li>Безлимит ручных записей — лимит 20 в месяц снят</li>
+          <li>Безлимит записей</li>
           <li>Всё из бесплатной версии</li>
-          <li>Импорт из Google Таблиц по-прежнему без ограничений</li>
           <li>Обновления линейки 3.x</li>
-          <li>Офлайн-ключ активации: проверяется на устройстве, без аккаунта и сервера</li>
-          <li>Цена и условия объявлены заранее и не ухудшаются для тех, кто купил</li>
+          <li>Без подписки</li>
         </ul>
         <div class="spacer"></div>
-        <a class="btn light" href="mailto:info@max-taplink.ru?subject=%D0%94%D0%B7%D1%8B%D0%BD%D1%8C%20Pro%20%E2%80%94%20690%20%E2%82%BD">Купить Pro — 690 ₽</a>
-        <div class="note">Оплата вручную: напишите на <a href="mailto:info@max-taplink.ru" style="color:#fff">info@max-taplink.ru</a> или в Telegram <a href="https://t.me/max_taplink" target="_blank" rel="noopener" style="color:#fff">@max_taplink</a>. Пришлём реквизиты и ключ активации. Ключ вводится в приложении: «Настройки → Дзынь Pro».</div>
+        <a class="btn light" href="mailto:info@max-taplink.ru?subject=%D0%94%D0%B7%D1%8B%D0%BD%D1%8C%20Pro">Купить Pro</a>
+        <div class="price-note">Оплата вручную: напишите на <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> или в Telegram <a href="https://t.me/max_taplink" target="_blank" rel="noopener">@max_taplink</a>. Пришлём реквизиты и офлайн-ключ активации.</div>
       </div>
     </div>
-    <div class="warn"><b>Почему импорт бесплатный, а ручные записи ограничены?</b> Чтобы вы могли перенести свою таблицу и посмотреть аналитику без оплаты. Pro нужен тем, кто хочет вести учёт руками каждый день и не думать о лимите.</div>
   </section>
 
-  <section class="wrap" id="install">
-    <h2>Как начать</h2>
-    <p class="sec-lead">Ничего устанавливать из магазинов не нужно. «Дзынь» работает в браузере и ставится на телефон как приложение.</p>
-    <div class="steps">
-      <div class="card step"><b>1. Откройте приложение</b><span>Перейдите на <a href="../">maximkoles.github.io/dzin/</a>. Работает на телефоне и компьютере.</span></div>
-      <div class="card step"><b>2. Добавьте на экран «Домой»</b><span>В Chrome нажмите «Установить», в Safari на iPhone — «Поделиться → На экран „Домой“». Приложение откроется с иконкой и работает офлайн.</span></div>
-      <div class="card step"><b>3. Перенесите данные и сделайте копию</b><span>Импортируйте CSV из Google Таблицы или начните с первой записи. В настройках скачайте резервную копию JSON — она защитит данные при очистке браузера.</span></div>
+  <section class="wrap">
+    <div class="data-grid">
+      <div class="data-copy reveal">
+        <h2>Данные остаются у вас</h2>
+        <p>«Дзынь» работает в браузере и хранит записи на устройстве. Аккаунт не нужен, банковские доступы не запрашиваются, реклама не появляется. Приложение работает офлайн и ставится на экран «Домой».</p>
+        <p>Очистка браузера удалит записи, поэтому в настройках есть резервная копия JSON и напоминание о ней.</p>
+      </div>
+      <div class="data-visual reveal" aria-hidden="true">
+        <div class="dv-row"><div class="dv-ico">🔒</div><div><b>Только на устройстве</b><small>IndexedDB + localStorage в вашем браузере</small></div></div>
+        <div class="dv-row"><div class="dv-ico">✈️</div><div><b>Работает офлайн</b><small>Можно установить на экран «Домой»</small></div></div>
+        <div class="dv-row"><div class="dv-ico">💾</div><div><b>Резервная копия JSON</b><small>Один файл со всеми записями и клиентами</small></div></div>
+      </div>
     </div>
-    <div class="warn"><b>Важно о сохранности:</b> данные хранятся только в вашем браузере (IndexedDB + localStorage) и никуда не отправляются. Очистка данных браузера, режим инкогнито или смена устройства без резервной копии удалят записи — скачивайте копию регулярно.</div>
   </section>
 
   <section class="wrap" id="faq">
-    <h2>Частые вопросы</h2>
-    <div class="faq">
-      <details open><summary>Что входит в бесплатную версию?</summary><p>20 ручных записей в месяц, импорт из Google Таблиц без ограничений, все текущие функции: клиенты, типы дохода, источники, теги, поиск, аналитика, графики и цель месяца. Просмотр, аналитика, экспорт CSV и резервная копия JSON всегда бесплатны, даже когда лимит ручных записей достигнут.</p></details>
-      <details><summary>Чем отличается Дзынь Pro?</summary><p>Pro снимает лимит на ручные записи: можно добавлять сколько угодно доходов и расходов в месяц. Цена — 690 ₽ один раз, без подписки и автосписаний. Других отличий сейчас нет; обновления линейки 3.x входят.</p></details>
-      <details><summary>Это подписка? Меня будут списывать?</summary><p>Нет. 690 ₽ платятся один раз. Мы не храним карту и не оформляем автосписаний. После оплаты вы получаете офлайн-ключ активации.</p></details>
-      <details><summary>Как купить Pro и активировать ключ?</summary><p>Напишите на <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> или в Telegram <a href="https://t.me/max_taplink" target="_blank" rel="noopener">@max_taplink</a>. Мы пришлём реквизиты для оплаты, после оплаты — ключ вида DZIN-XXXX-XXXX-XXXX-XXXX. Откройте приложение → «Настройки» → «Дзынь Pro» → «У меня есть ключ Pro» → вставьте ключ. Проверка проходит на устройстве, интернет для активации не нужен.</p></details>
-      <details><summary>Что будет с моими данными?</summary><p>Они хранятся в браузере на вашем устройстве (IndexedDB + localStorage) и не передаются на сервер. В приложении нет рекламы, аналитики и обязательных аккаунтов. Для переноса на другое устройство и защиты от очистки браузера используйте резервную копию JSON в настройках.</p></details>
-      <details><summary>Можно ли перенести операции из Google Таблицы?</summary><p>Да. В Google Таблице выберите «Файл → Скачать → CSV», затем в «Дзынь»: «Настройки → Данные → Импорт из CSV». Импорт понимает колонки «Дата, Сумма, Тип, Описание, Имя, Контакты, Источник, Коммент», а также собственный экспорт «Дзынь». Импорт не ограничен лимитом.</p></details>
-      <details><summary>Если Pro не подойдёт или ключ не активируется?</summary><p>Напишите на <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> — поможем с активацией или вернём оплату, если Pro не работает.</p></details>
+    <div class="sec-head reveal">
+      <h2>Частые вопросы</h2>
     </div>
+    <div class="faq">
+      <details open>
+        <summary>Это бесплатно?</summary>
+        <div class="ans"><p>Да. В бесплатной версии 20 записей в месяц, аналитика, клиенты и экспорт. Pro снимает лимит записей за 690 ₽.</p></div>
+      </details>
+      <details>
+        <summary>Это подписка?</summary>
+        <div class="ans"><p>Нет. 690 ₽ платятся один раз, автосписаний нет.</p></div>
+      </details>
+      <details>
+        <summary>Куда попадают данные?</summary>
+        <div class="ans"><p>В браузер на вашем устройстве. На сервер они не отправляются.</p></div>
+      </details>
+      <details>
+        <summary>Как установить на телефон?</summary>
+        <div class="ans">
+          <p><b>iPhone или iPad (Safari):</b></p>
+          <ol>
+            <li>Откройте <a href="../">maximkoles.github.io/dzin/</a> в Safari.</li>
+            <li>Нажмите кнопку «Поделиться» (квадрат со стрелкой вверх) в нижней панели.</li>
+            <li>Пролистайте меню вниз и выберите «На экран „Домой“».</li>
+            <li>Нажмите «Добавить» в правом верхнем углу.</li>
+            <li>Иконка «Дзынь» появится на экране «Домой». Открывайте приложение с неё.</li>
+          </ol>
+          <p><b>Android (Chrome):</b></p>
+          <ol>
+            <li>Откройте <a href="../">maximkoles.github.io/dzin/</a> в Chrome.</li>
+            <li>Нажмите меню из трёх точек в правом верхнем углу.</li>
+            <li>Выберите «Установить приложение» или «Добавить на главный экран».</li>
+            <li>Подтвердите установку.</li>
+            <li>Иконка «Дзынь» появится на главном экране.</li>
+          </ol>
+          <p><b>Компьютер (Chrome или Edge):</b></p>
+          <ol>
+            <li>Откройте <a href="../">maximkoles.github.io/dzin/</a>.</li>
+            <li>Нажмите значок установки в адресной строке или откройте меню браузера.</li>
+            <li>Выберите «Установить Дзынь».</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap final">
+    <h2>Начните вести доходы за 10 секунд</h2>
+    <p>Бесплатно. Без регистрации.</p>
+    <a class="btn primary" href="../?demo=1">Открыть Дзынь</a>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>© 2026 Дзынь · учёт доходов и расходов фрилансера</div>
+    <div>© 2026 Дзынь · учёт доходов фрилансера</div>
     <div>Связь: <a href="mailto:info@max-taplink.ru">info@max-taplink.ru</a> · <a href="https://t.me/max_taplink" target="_blank" rel="noopener">Telegram @max_taplink</a> · <a href="https://github.com/MaximKoles/dzin" target="_blank" rel="noopener">GitHub</a></div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  var phone = document.getElementById('hero-phone');
+  var sheet = document.getElementById('hero-sheet');
+  var amount = document.getElementById('hero-amount');
+  var input = document.getElementById('hero-input');
+  var coin = document.getElementById('hero-coin');
+  var newRow = document.getElementById('hero-new-row');
+  if(!phone) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ input.textContent = '42 000'; return; }
+  function reset(){
+    phone.classList.remove('saving','done');
+    sheet.classList.remove('hidden');
+    coin.classList.remove('show');
+    newRow.classList.remove('show');
+    amount.textContent = '128 500 ₽';
+    input.textContent = '0';
+  }
+  function cycle(){
+    reset();
+    var start = null;
+    var dur = 650;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      input.textContent = new Intl.NumberFormat('ru-RU').format(Math.round(42000 * p));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    setTimeout(function(){ phone.classList.add('saving'); }, 2300);
+    setTimeout(function(){
+      phone.classList.add('done');
+      sheet.classList.add('hidden');
+      amount.textContent = '170 500 ₽';
+      newRow.classList.add('show');
+      coin.classList.add('show');
+    }, 2850);
+    setTimeout(function(){ coin.classList.remove('show'); }, 4300);
+  }
+  cycle();
+  setInterval(cycle, 8200);
+})();
+</script>
 </body>
 </html>
