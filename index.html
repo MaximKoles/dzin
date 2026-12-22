@@ -30,7 +30,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     /* ── примитивы · светлая тема · «мягкий светлый дашборд» (по референсам) ── */
     --accent:#1FBF8F; --accent-deep:#0E7A55; --accent-soft:#E6F7F0;
     --dark:#1A1D22; --ink:#1A1D22; --ink-strong:#111418; --muted:#5C6671;
-    --bg:#F1F2F6; --bg-glow:#F3F4F8; --card:#FFFFFF; --bg-body:#E2E4E9; --fab-fade:rgba(241,242,246,.86);
+    --bg:#F1F2F6; --bg-glow:#F3F4F8; --card:#FFFFFF; --bg-body:#E2E4E9; --fab-fade:rgba(241,242,246,.86); --pop-glass:rgba(255,255,255,.88);
     --line:#EFF1F4; --track:#ECEEF2; --grab:#D9DDE3; --placeholder:#AEB5BE; --disabled:#D3D7DE;
     --green:#0E7A55; --red:#C23636; --amber:#E8A416;
     --tint-in:#E6F7F0; --tint-exp:#FDECEC;
@@ -61,7 +61,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   /* тёмная тема: переопределяются только токены — компоненты не дублируются */
   :root[data-theme="dark"]{
     --ink:#E8ECF1; --ink-strong:#F2F5F8; --muted:#8D99A8;
-    --bg:#12161D; --bg-glow:#1C2534; --card:#1B2430; --bg-body:#0A0D12; --fab-fade:rgba(18,22,29,.82);
+    --bg:#12161D; --bg-glow:#1C2534; --card:#1B2430; --bg-body:#0A0D12; --fab-fade:rgba(18,22,29,.82); --pop-glass:rgba(27,36,48,.88);
     --line:#2A3543; --track:#243040; --grab:#3A4757; --placeholder:#5A6875; --disabled:#3A4757;
     --green:#5BAE72; --red:#E0725E; --amber:#D9A93E;
     --tint-in:#1E2E26; --tint-exp:#34221E;
@@ -309,7 +309,11 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .infobtn[aria-expanded="true"]{background:var(--accent-soft); color:var(--accent-deep)}
   /* карточка с открытой справкой поднимается над соседними блоками; слой ниже меню (40) и модалок (50), но выше кнопок записи (30) */
   .card.info-open{position:relative; z-index:38}
-  .infopop{position:absolute; right:0; top:calc(100% + 2px); z-index:39; width:min(300px, calc(100vw - 48px)); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px 12px; box-shadow:var(--shadow-modal); font-size:12px; line-height:1.5; font-weight:400; letter-spacing:normal; text-transform:none; text-align:left; color:var(--muted); animation:cardIn .18s ease backwards}
+  /* справка «i»: как у модалок — мятное свечение (--modal-glow) и «стеклянный» фон с размытием того, что под ней */
+  .infopop{position:absolute; right:0; top:calc(100% + 2px); z-index:39; width:min(300px, calc(100vw - 48px)); background:var(--pop-glass); border:none; border-radius:14px; padding:12px 14px 13px; box-shadow:var(--modal-glow);
+    -webkit-backdrop-filter:blur(12px) saturate(1.12); backdrop-filter:blur(12px) saturate(1.12);
+    font-size:12px; line-height:1.5; font-weight:400; letter-spacing:normal; text-transform:none; text-align:left; color:var(--muted); animation:cardIn .18s ease backwards}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .infopop{background:var(--card)} }
   .infopop[hidden]{display:none}
   .infopop .ipt{font-size:12px; font-weight:700; color:var(--ink); margin-bottom:5px}
   .infopop .ipr{margin:0 0 4px}
@@ -1047,7 +1051,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         </div>
         <div class="card" id="card-about">
           <h2>О приложении</h2>
-          <div class="about"><b>Дзынь · v3.3.10</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
+          <div class="about"><b>Дзынь · v3.3.11</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
           <div style="height:10px"></div>
           <button id="update-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="checkUpdates()">Проверить обновления</button>
           <div class="update-status" id="update-status"></div>
@@ -1196,7 +1200,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', HOME_PIE_KEY='dzin_home_pie_collapsed', HOME_PIE_KEY_M='dzin_home_pie_collapsed_m', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.10';
+const APP_VERSION='v3.3.11';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
