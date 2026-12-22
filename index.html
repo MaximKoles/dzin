@@ -121,8 +121,9 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .probox .pt{font-weight:700; font-size:14px; color:var(--pro-ink); margin-bottom:4px}
   .probox .px{font-size:12.5px; line-height:1.55; color:var(--pro-sub); margin-bottom:10px}
   .probox .btn{background:var(--pro-btn-bg); color:var(--pro-btn-ink)}
-  /* кнопки записи: пара «＋ Приход» / «− Расход» — главный акцент экрана; подложка не выходит за колонку приложения */
-  #fabs{position:fixed; bottom:64px; left:50%; transform:translateX(-50%); width:100%; max-width:430px; z-index:30; display:flex; justify-content:center; gap:10px; pointer-events:none;
+  /* кнопки записи: пара «＋ Приход» / «− Расход» — главный акцент экрана; подложка не выходит за колонку приложения.
+     Низ подложки стыкуется с верхом нижнего меню (--nav-h измеряется в syncBottomNav), чтобы под кнопками не было щели */
+  #fabs{position:fixed; bottom:calc(var(--nav-h, 49px) - 1px); left:50%; transform:translateX(-50%); width:100%; max-width:430px; z-index:30; display:flex; justify-content:center; gap:10px; pointer-events:none;
     padding:14px 0 10px; background:linear-gradient(180deg,rgba(241,242,246,0) 0%,var(--bg) 38%,var(--bg) 100%)}
   #fabs button{pointer-events:auto; border:none; border-radius:999px; padding:13px 0; width:150px;
     font-size:15px; font-weight:800; letter-spacing:.2px; cursor:pointer;
@@ -967,7 +968,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         </div>
         <div class="card" id="card-about">
           <h2>О приложении</h2>
-          <div class="about"><b>Дзынь · v3.3.6</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
+          <div class="about"><b>Дзынь · v3.3.7</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
           <div style="height:10px"></div>
           <button id="update-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="checkUpdates()">Проверить обновления</button>
           <div class="update-status" id="update-status"></div>
@@ -1116,7 +1117,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', HOME_PIE_KEY='dzin_home_pie_collapsed', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.6';
+const APP_VERSION='v3.3.7';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -3142,6 +3143,22 @@ function copyAppLink(){
 addEventListener('beforeinstallprompt',e=>{e.preventDefault(); installEvt=e; renderPwaHint(); renderInstallCard(); const im=document.getElementById('install-modal'); if(im&&im.classList.contains('open'))renderInstallSheet();});
 addEventListener('appinstalled',()=>{installEvt=null; try{sessionStorage.setItem('dzin_installed','1')}catch(e){}; renderHome(); renderPwaHint(); renderInstallCard(); const im=document.getElementById('install-modal'); if(im&&im.classList.contains('open'))renderInstallSheet();});
 
+/* ── нижнее меню: его высоту отдаём в CSS (--nav-h), чтобы кнопки записи стояли вплотную к меню
+      и под ними не оставалось щели с просвечивающими записями (в том числе в установленном приложении на iOS) ── */
+function syncBottomNav(){
+  const nav=document.querySelector('nav'); if(!nav)return;
+  const h=nav.getBoundingClientRect().height;
+  if(h>0)document.documentElement.style.setProperty('--nav-h',h.toFixed(2)+'px');
+}
+function initBottomNavSync(){
+  const nav=document.querySelector('nav'); if(!nav)return;
+  syncBottomNav();
+  if('ResizeObserver' in window){try{new ResizeObserver(syncBottomNav).observe(nav)}catch(e){}}
+  window.addEventListener('resize',syncBottomNav);
+  window.addEventListener('orientationchange',()=>setTimeout(syncBottomNav,150));
+  if(window.visualViewport){try{window.visualViewport.addEventListener('resize',syncBottomNav)}catch(e){}}
+}
+
 /* ── компьютерная версия: ширина колонок на главной меняется перетаскиванием разделителя ── */
 const HOME_LEFT_KEY='dzin_home_left';
 function initHomeSplitter(){
@@ -3248,7 +3265,7 @@ function applyUpdate(v){
 /* после обновления убираем служебный параметр _u из адресной строки */
 try{const _u=new URL(location.href); if(_u.searchParams.has('_u')){_u.searchParams.delete('_u'); history.replaceState(null,'',_u.pathname+_u.search+_u.hash)}}catch(e){}
 
-load(); applyTheme(); renderHome(); renderPwaHint(); initHomeSplitter(); initStorage();
+load(); applyTheme(); renderHome(); renderPwaHint(); initBottomNavSync(); initHomeSplitter(); initStorage();
 try{const uv=sessionStorage.getItem('dzin_updated_to'); if(uv){sessionStorage.removeItem('dzin_updated_to'); setTimeout(()=>toast('Дзынь обновлена до '+uv), 500)}}catch(e){}
 /* офлайн-кэш: service worker только на http(s) — с file:// регистрация невозможна и не нужна */
 if('serviceWorker' in navigator&&httpPage()){
