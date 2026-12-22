@@ -290,12 +290,33 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   #home-splitter{display:none}
   .card h2.piehead{margin-bottom:10px}
   .pie-toggle{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:28px; border:none; background:none; padding:0; margin:0; font:inherit; font-weight:700; letter-spacing:inherit; text-transform:inherit; color:inherit; cursor:pointer; text-align:left}
-  .pie-toggle .pietitle{display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:0 8px; min-width:0}
-  .pie-toggle .pietitle>span{font-size:11.5px; color:var(--muted); font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; text-transform:none}
+  .pie-toggle .pietitle{display:inline-flex; align-items:baseline; min-width:0}
   .piechev{flex:none; width:18px; height:18px; color:var(--muted); transition:transform var(--tr); align-self:center}
   #home-pie-card.collapsed .piechev{transform:rotate(-90deg)}
   #home-pie-card.collapsed .piehead{margin-bottom:0}
   #home-pie-card.collapsed #home-pie-body{display:none}
+  /* заголовок карточки с кнопкой-справкой «i» в углу и кратким пояснением под ней */
+  .cardhead{position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:10px}
+  .cardhead>h2{margin-bottom:0}
+  .cardhead>.h2row{flex:1; min-width:0}
+  .infobtn{flex:none; width:30px; height:30px; margin:-7px -8px -7px 0; padding:0; border:none; background:none; color:var(--muted); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background var(--tr-fast), color var(--tr-fast)}
+  .infobtn svg{width:20px; height:20px; display:block}
+  .infobtn[aria-expanded="true"]{background:var(--accent-soft); color:var(--accent-deep)}
+  .infopop{position:absolute; right:0; top:calc(100% + 2px); z-index:46; width:min(300px, calc(100vw - 48px)); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px 12px; box-shadow:var(--shadow-modal); font-size:12px; line-height:1.5; font-weight:400; letter-spacing:normal; text-transform:none; text-align:left; color:var(--muted); animation:cardIn .18s ease both}
+  .infopop[hidden]{display:none}
+  .infopop .ipt{font-size:12px; font-weight:700; color:var(--ink); margin-bottom:5px}
+  .infopop .ipr{margin:0 0 4px}
+  .infopop .ipr:last-child{margin-bottom:0}
+  .infopop .ipr b{color:var(--ink); font-weight:700}
+  .infopop .ipn{margin-top:7px; padding-top:7px; border-top:1px solid var(--line); font-size:11.5px; line-height:1.45}
+  @media (hover: hover){
+    .infobtn:hover{background:var(--track); color:var(--ink)}
+    .infobtn[aria-expanded="true"]:hover{background:var(--accent-soft); color:var(--accent-deep)}
+  }
+  @media (hover: none), (pointer: coarse){
+    .infobtn{width:40px; height:40px; margin:-12px -10px -12px 0}
+    .infopop{font-size:12.5px; line-height:1.5; padding:12px 14px 13px}
+  }
   /* слайдер месяцев на главной: лента «месяц + доход» с горизонтальной прокруткой */
   .mslider{display:flex; overflow-x:auto; margin:0 -16px 8px; padding:0 16px 2px; scrollbar-width:none}
   .mslider::-webkit-scrollbar{display:none}
@@ -743,8 +764,18 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
       <div id="backup-hint" style="display:none"></div>
       <div id="demo-badge" style="display:none"></div>
       <div class="card" id="summary-card">
-        <h2 id="sum-title">Сводка месяца</h2>
-        <div class="bigcap" id="sum-cap">Доход за месяц</div>
+        <div class="cardhead">
+          <h2 id="sum-title">Сводка месяца</h2>
+          <button type="button" class="infobtn" id="sum-info-btn" aria-expanded="false" aria-controls="sum-info" aria-label="Что такое приход, расход и прибыль" title="Что такое приход, расход и прибыль" onclick="toggleInfo('sum-info',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.3"/><circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"/></svg></button>
+          <div class="infopop" id="sum-info" role="note" hidden>
+            <div class="ipt">Что такое приход, расход и прибыль</div>
+            <div class="ipr"><b>Приход</b> — все деньги, которые поступили за месяц.</div>
+            <div class="ipr"><b>Расход</b> — траты за этот же месяц.</div>
+            <div class="ipr"><b>Прибыль</b> — приход минус расход: сколько осталось.</div>
+            <div class="ipn">Стрелка рядом с суммой показывает изменение к прошлому месяцу.</div>
+          </div>
+        </div>
+        <div class="bigcap" id="sum-cap">Приход за месяц</div>
         <div class="sumbig"><div class="big" id="s-prof">—</div><span class="delta" id="sum-delta" style="display:none"></span></div>
         <div class="lrow" id="prof-row"><span class="lico in">↑</span>Прибыль<b id="s-in">—</b></div>
         <div class="lrow" id="exp-row"><span class="lico exp">↓</span>Расход<b id="s-exp">—</b></div>
@@ -756,7 +787,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <button id="fab-exp" onclick="openEntry('expense')"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>Расход</button>
       </div>
       <div class="card homepie" id="home-pie-card">
-        <h2 class="piehead"><button type="button" class="pie-toggle" id="home-pie-toggle" aria-expanded="true" aria-controls="home-pie-body" onclick="toggleHomePie()"><span class="pietitle">Доли прихода <span id="home-pie-range"></span></span><svg class="piechev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <h2 class="piehead"><button type="button" class="pie-toggle" id="home-pie-toggle" aria-expanded="true" aria-controls="home-pie-body" onclick="toggleHomePie()"><span class="pietitle">Доли прихода</span><svg class="piechev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
         <div id="home-pie-body">
           <div class="chips" id="home-pie-chips"></div>
           <div style="height:8px"></div>
@@ -844,7 +875,17 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   <div id="scr-analytics" class="tabscr" style="display:none">
     <div class="wrap">
       <div class="card">
-        <h2 class="h2row">Доход по месяцам <span id="an-range"></span></h2>
+        <div class="cardhead">
+          <h2 class="h2row">Доход по месяцам <span id="an-range"></span></h2>
+          <button type="button" class="infobtn" aria-expanded="false" aria-controls="an-info-1" aria-label="Пояснение к блоку «Доход по месяцам»" title="Пояснение к блоку" onclick="toggleInfo('an-info-1',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.3"/><circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"/></svg></button>
+          <div class="infopop" id="an-info-1" role="note" hidden>
+            <div class="ipt">Как читать блок</div>
+            <div class="ipr"><b>Средний доход в месяц</b> — приход за месяцы с операциями, делённый на их число.</div>
+            <div class="ipr"><b>График:</b> сплошная линия — доход месяца, пунктир — средний доход за последние 3 месяца.</div>
+            <div class="ipr"><b>Лучший</b> — месяц с максимальным доходом; <b>доход за год</b> (или период) — сумма прихода за выбранный период; <b>месяцев с доходом</b> — сколько месяцев периода с приходом.</div>
+            <div class="ipn">Нажмите на месяц на графике, чтобы увидеть точные цифры.</div>
+          </div>
+        </div>
         <div class="chips" id="period-chips"></div>
         <div class="avgrow">
           <div class="avglbl">Средний доход в месяц</div>
@@ -860,7 +901,16 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         </div>
       </div>
       <div class="card">
-        <h2>Доли прихода · по месяцам</h2>
+        <div class="cardhead">
+          <h2>Доли прихода · по месяцам</h2>
+          <button type="button" class="infobtn" aria-expanded="false" aria-controls="an-info-2" aria-label="Пояснение к блоку «Доли прихода по месяцам»" title="Пояснение к блоку" onclick="toggleInfo('an-info-2',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.3"/><circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"/></svg></button>
+          <div class="infopop" id="an-info-2" role="note" hidden>
+            <div class="ipt">Как читать блок</div>
+            <div class="ipr"><b>Полосы</b> — месяцы: каждый цветной сегмент показывает долю типа дохода (или источника) в приходе месяца.</div>
+            <div class="ipr"><b>Легенда и таблица</b> — расшифровка цветов, суммы по месяцам и итог за выбранный период.</div>
+            <div class="ipn">Переключатель «Типы / Источники» меняет разрез.</div>
+          </div>
+        </div>
         <div class="chips" id="mix-chips"></div>
         <div style="height:8px"></div>
         <div id="mix-months"></div>
@@ -868,12 +918,30 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         <div id="mix-table"></div>
       </div>
       <div class="card">
-        <h2>Доли прихода · за период</h2>
+        <div class="cardhead">
+          <h2>Доли прихода · за период</h2>
+          <button type="button" class="infobtn" aria-expanded="false" aria-controls="an-info-3" aria-label="Пояснение к блоку «Доли прихода за период»" title="Пояснение к блоку" onclick="toggleInfo('an-info-3',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.3"/><circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"/></svg></button>
+          <div class="infopop" id="an-info-3" role="note" hidden>
+            <div class="ipt">Как читать блок</div>
+            <div class="ipr"><b>Кольцо</b> — доли типов дохода (или источников) в общем приходе за выбранный период; в центре — вся сумма.</div>
+            <div class="ipr"><b>Справа</b> — название, сумма и процент от общего прихода.</div>
+            <div class="ipn">Переключатель «Типы / Источники» меняет разрез.</div>
+          </div>
+        </div>
         <div class="chips" id="pie-chips"></div>
         <div id="pie-box"></div>
       </div>
       <div class="card">
-        <h2>Приход и расход · по месяцам</h2>
+        <div class="cardhead">
+          <h2>Приход и расход · по месяцам</h2>
+          <button type="button" class="infobtn" aria-expanded="false" aria-controls="an-info-4" aria-label="Пояснение к блоку «Приход и расход по месяцам»" title="Пояснение к блоку" onclick="toggleInfo('an-info-4',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.3"/><circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"/></svg></button>
+          <div class="infopop" id="an-info-4" role="note" hidden>
+            <div class="ipt">Как читать блок</div>
+            <div class="ipr"><b>Зелёная линия</b> — приход, <b>красная</b> — расход.</div>
+            <div class="ipr"><b>Прибыль</b> = приход − расход.</div>
+            <div class="ipn">Нажмите на месяц на графике, чтобы увидеть приход, расход и прибыль за него.</div>
+          </div>
+        </div>
         <div id="inexp-chart"></div>
         <div class="chartinfo" id="inexp-info" style="display:none"></div>
         <div class="legend" id="inexp-legend"></div>
@@ -968,7 +1036,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         </div>
         <div class="card" id="card-about">
           <h2>О приложении</h2>
-          <div class="about"><b>Дзынь · v3.3.7</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
+          <div class="about"><b>Дзынь · v3.3.8</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
           <div style="height:10px"></div>
           <button id="update-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="checkUpdates()">Проверить обновления</button>
           <div class="update-status" id="update-status"></div>
@@ -1114,10 +1182,10 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 <script>
 'use strict';
 /* ── состояние ── */
-const KEY='dzin_v1', HOME_PIE_KEY='dzin_home_pie_collapsed', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
+const KEY='dzin_v1', HOME_PIE_KEY='dzin_home_pie_collapsed', HOME_PIE_KEY_M='dzin_home_pie_collapsed_m', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.7';
+const APP_VERSION='v3.3.8';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -1128,7 +1196,6 @@ let S=null, entry={mode:'new',editId:null,type:'income',pick:null,tags:[],servic
     mixBy='service', pieBy='service', homePieBy='service', /* группировка долей прихода: типы услуг или источники */
     anSelMonth=null, /* выбранный месяц на графиках аналитики */
     clientSort='name'; /* сортировка списка клиентов: name | ops | income */
-let homePieCollapsed=false; try{homePieCollapsed=localStorage.getItem(HOME_PIE_KEY)==='1'}catch(e){}
 const MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const PALETTE=['#1FBF8F','#5B8DEF','#F0B429','#8B7CF6','#F27059','#3AB3C0','#E26A9A','#6BAF5F','#B98A3E','#8A94A3'];
 const SCEN=[
@@ -1455,7 +1522,7 @@ function renderHome(){
   if(isEmpty)curMonth=null;
   renderMonthSlider();
   document.getElementById('sum-title').textContent=capMonth(monthLabel(k));
-  document.getElementById('sum-cap').textContent='Доход за '+MONTHS[+k.slice(5,7)-1];
+  document.getElementById('sum-cap').textContent='Приход за '+MONTHS[+k.slice(5,7)-1];
   document.getElementById('s-prof').textContent=money(s.inc);
   document.getElementById('s-in').textContent=money(s.prof);
   document.getElementById('s-exp').textContent=money(s.exp);
@@ -1548,15 +1615,32 @@ function renderHome(){
   ops.forEach(o=>list.insertAdjacentHTML('beforeend',opRowHTML(o,true)));
   renderHomePie(k);
 }
-/* «Доли прихода» на главной можно свернуть и развернуть: выбор запоминается на устройстве */
+/* «Доли прихода» на главной сворачиваются: на телефоне по умолчанию свёрнуты, на компьютере — развёрнуты.
+   Ручной выбор запоминается отдельно для телефона и компьютера */
+function isDesktopLayout(){return window.matchMedia('(min-width:1024px)').matches}
+function homePieKey(){return isDesktopLayout()?HOME_PIE_KEY:HOME_PIE_KEY_M}
+function homePieCollapsedNow(){
+  let v=null; try{v=localStorage.getItem(homePieKey())}catch(e){}
+  if(v==='1')return true; if(v==='0')return false;
+  return !isDesktopLayout();
+}
 function applyHomePieState(){
   const card=document.getElementById('home-pie-card'); if(!card)return;
-  card.classList.toggle('collapsed',homePieCollapsed);
-  const btn=document.getElementById('home-pie-toggle'); if(btn)btn.setAttribute('aria-expanded',homePieCollapsed?'false':'true');
+  const collapsed=homePieCollapsedNow();
+  card.classList.toggle('collapsed',collapsed);
+  const btn=document.getElementById('home-pie-toggle'); if(btn)btn.setAttribute('aria-expanded',collapsed?'false':'true');
 }
 function toggleHomePie(){
-  homePieCollapsed=!homePieCollapsed;
-  try{localStorage.setItem(HOME_PIE_KEY,homePieCollapsed?'1':'0')}catch(e){}
+  const collapsed=!homePieCollapsedNow();
+  try{localStorage.setItem(homePieKey(),collapsed?'1':'0')}catch(e){}
+  applyHomePieState();
+}
+function initHomePiePref(){
+  try{
+    const mq=window.matchMedia('(min-width:1024px)');
+    if(mq.addEventListener)mq.addEventListener('change',applyHomePieState);
+    else if(mq.addListener)mq.addListener(applyHomePieState);
+  }catch(e){}
   applyHomePieState();
 }
 /* радиальная аналитика «Доли прихода» под сводкой месяца: показывает выбранный месяц по типам или источникам */
@@ -1576,7 +1660,6 @@ function renderHomePie(k){
   const vals={}; let total=0;
   monthOps(k).forEach(o=>{if(o.type==='income'){const nm=o[gk]||emptyNm; vals[nm]=(vals[nm]||0)+o.amount; total+=o.amount}});
   card.classList.toggle('has-data',total>0);
-  document.getElementById('home-pie-range').textContent=capMonth(monthLabel(k));
   if(!total){box.innerHTML=''; return}
   const items=Object.entries(vals).map(([nm,v])=>({nm,v,color:colorOf(nm===emptyNm?'':nm,list)})).sort((a,b)=>b.v-a.v);
   box.innerHTML='<div class="donutrow">'+donutSVG(items,total)+donutLegendHTML(items,total)+'</div>';
@@ -2952,6 +3035,22 @@ function toast(msg,coin,action){const t=document.getElementById('toast');
   toastTimer=setTimeout(()=>{t.classList.remove('show'); t.innerHTML=''},action?6000:2600);
   if(action){const b=t.querySelector('.tact'); if(b)b.onclick=()=>{clearTimeout(toastTimer); t.classList.remove('show'); action.fn()}}
 }
+/* ── краткие справки «i» у блоков с данными: открываются по нажатию, одновременно открыта только одна ── */
+function closeInfos(){
+  document.querySelectorAll('.infopop').forEach(p=>{p.hidden=true});
+  document.querySelectorAll('.infobtn').forEach(b=>b.setAttribute('aria-expanded','false'));
+}
+function toggleInfo(id,btn){
+  const pop=document.getElementById(id); if(!pop)return;
+  const open=pop.hidden;
+  closeInfos();
+  if(open){pop.hidden=false; if(btn)btn.setAttribute('aria-expanded','true');}
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.infobtn')||e.target.closest('.infopop'))return;
+  closeInfos();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfos()});
 function renderAll(){
   renderHome();
   if(document.getElementById('scr-clients').style.display==='block'){
@@ -2960,6 +3059,7 @@ function renderAll(){
   }
 }
 function switchTab(name){
+  closeInfos();
   ['home','clients','analytics','settings'].forEach(n=>{
     document.getElementById('scr-'+n).style.display=n===name?'block':'none';
     document.getElementById('tab-'+n).className=n===name?'on':'';
@@ -3265,7 +3365,7 @@ function applyUpdate(v){
 /* после обновления убираем служебный параметр _u из адресной строки */
 try{const _u=new URL(location.href); if(_u.searchParams.has('_u')){_u.searchParams.delete('_u'); history.replaceState(null,'',_u.pathname+_u.search+_u.hash)}}catch(e){}
 
-load(); applyTheme(); renderHome(); renderPwaHint(); initBottomNavSync(); initHomeSplitter(); initStorage();
+load(); applyTheme(); renderHome(); initHomePiePref(); renderPwaHint(); initBottomNavSync(); initHomeSplitter(); initStorage();
 try{const uv=sessionStorage.getItem('dzin_updated_to'); if(uv){sessionStorage.removeItem('dzin_updated_to'); setTimeout(()=>toast('Дзынь обновлена до '+uv), 500)}}catch(e){}
 /* офлайн-кэш: service worker только на http(s) — с file:// регистрация невозможна и не нужна */
 if('serviceWorker' in navigator&&httpPage()){
