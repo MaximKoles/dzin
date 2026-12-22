@@ -30,7 +30,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     /* ── примитивы · светлая тема · «мягкий светлый дашборд» (по референсам) ── */
     --accent:#1FBF8F; --accent-deep:#0E7A55; --accent-soft:#E6F7F0;
     --dark:#1A1D22; --ink:#1A1D22; --ink-strong:#111418; --muted:#5C6671;
-    --bg:#F1F2F6; --bg-glow:#F3F4F8; --card:#FFFFFF; --bg-body:#E2E4E9;
+    --bg:#F1F2F6; --bg-glow:#F3F4F8; --card:#FFFFFF; --bg-body:#E2E4E9; --fab-fade:rgba(241,242,246,.86);
     --line:#EFF1F4; --track:#ECEEF2; --grab:#D9DDE3; --placeholder:#AEB5BE; --disabled:#D3D7DE;
     --green:#0E7A55; --red:#C23636; --amber:#E8A416;
     --tint-in:#E6F7F0; --tint-exp:#FDECEC;
@@ -58,7 +58,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   /* тёмная тема: переопределяются только токены — компоненты не дублируются */
   :root[data-theme="dark"]{
     --ink:#E8ECF1; --ink-strong:#F2F5F8; --muted:#8D99A8;
-    --bg:#12161D; --bg-glow:#1C2534; --card:#1B2430; --bg-body:#0A0D12;
+    --bg:#12161D; --bg-glow:#1C2534; --card:#1B2430; --bg-body:#0A0D12; --fab-fade:rgba(18,22,29,.82);
     --line:#2A3543; --track:#243040; --grab:#3A4757; --placeholder:#5A6875; --disabled:#3A4757;
     --green:#5BAE72; --red:#E0725E; --amber:#D9A93E;
     --tint-in:#1E2E26; --tint-exp:#34221E;
@@ -124,7 +124,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   /* кнопки записи: пара «＋ Приход» / «− Расход» — главный акцент экрана; подложка не выходит за колонку приложения.
      Низ подложки стыкуется с верхом нижнего меню (--nav-h измеряется в syncBottomNav), чтобы под кнопками не было щели */
   #fabs{position:fixed; bottom:calc(var(--nav-h, 49px) - 1px); left:50%; transform:translateX(-50%); width:100%; max-width:430px; z-index:30; display:flex; justify-content:center; gap:10px; pointer-events:none;
-    padding:14px 0 10px; background:linear-gradient(180deg,rgba(241,242,246,0) 0%,var(--bg) 38%,var(--bg) 100%)}
+    padding:14px 0 10px; background:linear-gradient(180deg,rgba(0,0,0,0) 0%,var(--fab-fade) 38%,var(--fab-fade) 100%)}
   #fabs button{pointer-events:auto; border:none; border-radius:999px; padding:13px 0; width:150px;
     font-size:15px; font-weight:800; letter-spacing:.2px; cursor:pointer;
     transition:transform var(--tr-fast), filter var(--tr-fast), box-shadow var(--tr-fast)}
@@ -194,7 +194,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   #op-filter-btn.on-f,#op-search-btn.on-s{background:var(--accent-soft); color:var(--accent-deep)}
   #op-filter-btn .fdot,#op-search-btn .fdot{display:none; position:absolute; top:4px; right:4px; width:7px; height:7px; border-radius:50%; background:var(--accent); border:1.5px solid var(--card)}
   #op-filter-btn.has-f .fdot,#op-search-btn.has-q .fdot{display:block}
-  #filter-pop,#search-pop{display:none; position:absolute; right:12px; top:46px; z-index:45; width:min(300px, calc(100% - 24px));
+  #filter-pop,#search-pop{display:none; position:absolute; right:12px; top:46px; z-index:39; width:min(300px, calc(100% - 24px));
     background:var(--card); border-radius:var(--r-md); padding:12px 12px 13px; box-shadow:var(--shadow-modal); border:1px solid var(--line)}
   #search-pop{padding:10px}
   #filter-pop.open,#search-pop.open{display:block; animation:cardIn .22s ease}
@@ -302,7 +302,9 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .infobtn{flex:none; width:30px; height:30px; margin:-7px -8px -7px 0; padding:0; border:none; background:none; color:var(--muted); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background var(--tr-fast), color var(--tr-fast)}
   .infobtn svg{width:20px; height:20px; display:block}
   .infobtn[aria-expanded="true"]{background:var(--accent-soft); color:var(--accent-deep)}
-  .infopop{position:absolute; right:0; top:calc(100% + 2px); z-index:46; width:min(300px, calc(100vw - 48px)); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px 12px; box-shadow:var(--shadow-modal); font-size:12px; line-height:1.5; font-weight:400; letter-spacing:normal; text-transform:none; text-align:left; color:var(--muted); animation:cardIn .18s ease both}
+  /* карточка с открытой справкой поднимается над соседними блоками; слой ниже меню (40) и модалок (50), но выше кнопок записи (30) */
+  .card.info-open{position:relative; z-index:38}
+  .infopop{position:absolute; right:0; top:calc(100% + 2px); z-index:39; width:min(300px, calc(100vw - 48px)); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px 12px; box-shadow:var(--shadow-modal); font-size:12px; line-height:1.5; font-weight:400; letter-spacing:normal; text-transform:none; text-align:left; color:var(--muted); animation:cardIn .18s ease backwards}
   .infopop[hidden]{display:none}
   .infopop .ipt{font-size:12px; font-weight:700; color:var(--ink); margin-bottom:5px}
   .infopop .ipr{margin:0 0 4px}
@@ -468,7 +470,9 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   }
   /* появление экранов и карточек */
   .tabscr{animation:scrIn .28s ease}
-  .wrap>.card{animation:cardIn .35s ease both}
+  /* backwards, а не both: после появления карточка не сохраняет transform, иначе каждая карточка навсегда
+     становится отдельным stacking context и всплывающие подсказки соседних блоков прячутся под следующими карточками */
+  .wrap>.card{animation:cardIn .35s ease backwards}
   .wrap>.card:nth-child(2){animation-delay:40ms} .wrap>.card:nth-child(3){animation-delay:80ms}
   .wrap>.card:nth-child(4){animation-delay:120ms} .wrap>.card:nth-child(n+5){animation-delay:150ms}
   /* модал: выезд шторки и фон */
@@ -1036,7 +1040,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         </div>
         <div class="card" id="card-about">
           <h2>О приложении</h2>
-          <div class="about"><b>Дзынь · v3.3.8</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
+          <div class="about"><b>Дзынь · v3.3.9</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
           <div style="height:10px"></div>
           <button id="update-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="checkUpdates()">Проверить обновления</button>
           <div class="update-status" id="update-status"></div>
@@ -1185,7 +1189,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', HOME_PIE_KEY='dzin_home_pie_collapsed', HOME_PIE_KEY_M='dzin_home_pie_collapsed_m', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.8';
+const APP_VERSION='v3.3.9';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -3039,12 +3043,17 @@ function toast(msg,coin,action){const t=document.getElementById('toast');
 function closeInfos(){
   document.querySelectorAll('.infopop').forEach(p=>{p.hidden=true});
   document.querySelectorAll('.infobtn').forEach(b=>b.setAttribute('aria-expanded','false'));
+  document.querySelectorAll('.card.info-open').forEach(c=>c.classList.remove('info-open'));
 }
 function toggleInfo(id,btn){
   const pop=document.getElementById(id); if(!pop)return;
   const open=pop.hidden;
   closeInfos();
-  if(open){pop.hidden=false; if(btn)btn.setAttribute('aria-expanded','true');}
+  if(open){
+    pop.hidden=false;
+    if(btn)btn.setAttribute('aria-expanded','true');
+    const card=pop.closest('.card'); if(card)card.classList.add('info-open');
+  }
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('.infobtn')||e.target.closest('.infopop'))return;
