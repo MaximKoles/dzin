@@ -42,7 +42,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     --btn-light-bg:#FFFFFF; --btn-light-ink:#1A1D22;
     --pro-btn-bg:#FFFFFF; --pro-btn-ink:#1A1D22;
     --pro-bg:#1A1D22; --pro-ink:#FFFFFF; --pro-sub:#A9AFB8;
-    --toast-bg:#1A1D22; --backdrop:rgba(20,24,30,.5);
+    --toast-bg:#1A1D22; --backdrop:rgba(20,24,30,.42);
     --header-grad:linear-gradient(180deg,#F1F2F6 0%,#EFF1F5 100%); --header-sub:#66707B;
     --ring-soft:rgba(31,191,143,.22);
     /* ── шкала шрифтов ── */
@@ -52,6 +52,9 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     --shadow:0 2px 6px rgba(26,29,34,.04), 0 14px 34px -10px rgba(26,29,34,.10);
     --shadow-lift:0 10px 26px -6px rgba(26,29,34,.24);
     --shadow-modal:0 -8px 40px rgba(16,20,26,.22);
+    /* цветное мятное свечение модальных окон: обычное (по центру) и для нижней шторки */
+    --modal-glow:0 0 0 1px rgba(31,191,143,.30), 0 0 46px rgba(31,191,143,.32), 0 26px 64px -18px rgba(16,20,26,.42);
+    --modal-glow-up:0 0 0 1px rgba(31,191,143,.30), 0 0 46px rgba(31,191,143,.32), 0 -16px 48px -14px rgba(16,20,26,.36);
     --tr:.18s ease; --tr-fast:.12s ease;
     color-scheme:light;
   }
@@ -70,10 +73,12 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     --btn-light-bg:#232E3C; --btn-light-ink:#E8ECF1;
     --pro-btn-bg:#F2F5F8; --pro-btn-ink:#141B24;
     --pro-bg:#232E3C; --pro-ink:#F2F5F8;
-    --toast-bg:#232E3C; --backdrop:rgba(4,8,14,.62);
+    --toast-bg:#232E3C; --backdrop:rgba(4,8,14,.52);
     --header-grad:linear-gradient(180deg,#12161D 0%,#151B24 100%); --header-sub:#8D99A8;
     --shadow:0 2px 12px rgba(0,0,0,.45);
     --shadow-lift:0 6px 18px rgba(0,0,0,.5);
+    --modal-glow:0 0 0 1px rgba(31,191,143,.40), 0 0 62px rgba(31,191,143,.42), 0 26px 70px -14px rgba(0,0,0,.7);
+    --modal-glow-up:0 0 0 1px rgba(31,191,143,.40), 0 0 62px rgba(31,191,143,.42), 0 -16px 56px -12px rgba(0,0,0,.6);
     color-scheme:dark;
   }
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
@@ -207,7 +212,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   /* модалка лимита бесплатного тарифа */
   #limit-modal{position:fixed; inset:0; background:var(--backdrop); z-index:55; display:none; align-items:center; justify-content:center; padding:20px}
   #limit-modal.open{display:flex; animation:fadeIn .25s ease}
-  #limit-modal .lmodal{background:var(--card); width:min(330px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--shadow-modal); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1)}
+  #limit-modal .lmodal{background:var(--card); width:min(330px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--modal-glow); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1)}
   #limit-modal .lmt{font-size:16px; font-weight:800; margin-bottom:8px}
   #limit-modal .lmx{font-size:13px; line-height:1.6; color:var(--muted)}
   #limit-modal .lmx b{color:var(--ink)}
@@ -406,10 +411,12 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   nav button.on{color:var(--accent-deep)}
   nav button.on .tabc::before{opacity:1}
   nav button.on .nl{max-width:96px; opacity:1; margin-left:6px}
+  /* все модальные окна: фон за ними размывается, а карточка получает цветное мятное свечение (--modal-glow) */
+  #modal,#limit-modal,#pro-modal,#start-modal,#install-modal{-webkit-backdrop-filter:blur(10px) saturate(1.12); backdrop-filter:blur(10px) saturate(1.12)}
   /* модал записи */
   #modal{position:fixed; inset:0; background:var(--backdrop); z-index:50; display:none; align-items:flex-end; justify-content:center}
   #modal.open{display:flex}
-  .sheet{background:var(--card); width:100%; max-width:430px; border-radius:var(--r-xl) var(--r-xl) 0 0; padding:16px 18px 0; max-height:92vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow-modal); transition:background var(--tr)}
+  .sheet{background:var(--card); width:100%; max-width:430px; border-radius:var(--r-xl) var(--r-xl) 0 0; padding:16px 18px 0; max-height:92vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--modal-glow-up); transition:background var(--tr)}
   .sheet-body{overflow-y:auto; min-height:0; flex:1 1 auto; padding:0 2px 8px; margin:0 -2px; -webkit-overflow-scrolling:touch}
   .sheet-foot{flex:none; padding:8px 0 max(18px,env(safe-area-inset-bottom)); background:var(--card)}
   .sheet-foot .err{margin:0 0 6px}
@@ -607,7 +614,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
     #set-cards .card{break-inside:avoid; margin-bottom:20px}
     /* запись — центрированное окно вместо нижней шторки */
     #modal{align-items:center; padding:24px}
-    .sheet{max-width:500px; border-radius:var(--r-xl); padding:22px 24px 0; max-height:88vh}
+    .sheet{max-width:500px; border-radius:var(--r-xl); padding:22px 24px 0; max-height:88vh; box-shadow:var(--modal-glow)}
     .sheet-foot{padding-bottom:20px}
     .sheet .grab{display:none}
     #modal.open .sheet{animation:cardIn .25s ease}
@@ -625,13 +632,13 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .prokey-ok{color:var(--green); font-size:12.5px; margin-top:6px; display:none}
   #pro-modal{position:fixed; inset:0; background:var(--backdrop); z-index:56; display:none; align-items:center; justify-content:center; padding:20px}
   #pro-modal.open{display:flex; animation:fadeIn .25s ease}
-  #pro-modal .lmodal{background:var(--card); width:min(350px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--shadow-modal); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1)}
+  #pro-modal .lmodal{background:var(--card); width:min(350px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--modal-glow); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1)}
   #pro-modal .lmt{font-size:16px; font-weight:800; margin-bottom:8px}
   #pro-modal .lmx{font-size:13px; line-height:1.6; color:var(--muted)}
   #pro-modal .lmx b{color:var(--ink)}
   #start-modal{position:fixed; inset:0; background:var(--backdrop); z-index:57; display:none; align-items:center; justify-content:center; padding:20px}
   #start-modal.open{display:flex; animation:fadeIn .25s ease}
-  #start-modal .lmodal{background:var(--card); width:min(360px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--shadow-modal); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1)}
+  #start-modal .lmodal{background:var(--card); width:min(360px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--modal-glow); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1)}
   #start-modal .lmt{font-size:16px; font-weight:800; margin-bottom:8px}
   #start-modal .lmx{font-size:13px; line-height:1.65; color:var(--muted)}
   #start-modal .lmx b{color:var(--ink)}
@@ -667,7 +674,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
   .pwa-x{flex:none; background:none; border:none; color:var(--muted); font-size:15px; cursor:pointer; width:36px; height:36px; margin:-6px -8px -6px 0; display:flex; align-items:center; justify-content:center}
   #install-modal{position:fixed; inset:0; background:var(--backdrop); z-index:58; display:none; align-items:center; justify-content:center; padding:20px}
   #install-modal.open{display:flex; animation:fadeIn .25s ease}
-  #install-modal .lmodal{background:var(--card); width:min(390px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--shadow-modal); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1); max-height:88vh; overflow:auto}
+  #install-modal .lmodal{background:var(--card); width:min(390px, 100%); border-radius:var(--r-xl); padding:20px; box-shadow:var(--modal-glow); animation:sheetUp .3s cubic-bezier(.3,.8,.35,1); max-height:88vh; overflow:auto}
   #install-modal .lmt{font-size:17px; font-weight:800; margin-bottom:8px}
   #install-modal .lmx{font-size:13px; line-height:1.6; color:var(--muted)}
   #install-modal .lmx b{color:var(--ink)}
@@ -1040,7 +1047,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         </div>
         <div class="card" id="card-about">
           <h2>О приложении</h2>
-          <div class="about"><b>Дзынь · v3.3.9</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
+          <div class="about"><b>Дзынь · v3.3.10</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
           <div style="height:10px"></div>
           <button id="update-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="checkUpdates()">Проверить обновления</button>
           <div class="update-status" id="update-status"></div>
@@ -1189,7 +1196,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', HOME_PIE_KEY='dzin_home_pie_collapsed', HOME_PIE_KEY_M='dzin_home_pie_collapsed_m', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.9';
+const APP_VERSION='v3.3.10';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
