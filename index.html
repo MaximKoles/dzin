@@ -1051,7 +1051,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
         </div>
         <div class="card" id="card-about">
           <h2>О приложении</h2>
-          <div class="about"><b>Дзынь · v3.3.11</b> · сборка 22.12.2026<br>Данные хранятся только на устройстве и никуда не передаются.</div>
+          <div class="about"><b>Дзынь · v3.3.12</b> · сборка 23.12.2026<br>Записи и суммы хранятся только на устройстве. Счётчик активности получает лишь анонимный ID установки, дни, версию и платформу.</div>
           <div style="height:10px"></div>
           <button id="update-btn" class="btn light" style="padding:6px 14px; font-size:12.5px" onclick="checkUpdates()">Проверить обновления</button>
           <div class="update-status" id="update-status"></div>
@@ -1200,7 +1200,7 @@ document.documentElement.dataset.theme=th==='auto'?(matchMedia('(prefers-color-s
 const KEY='dzin_v1', HOME_PIE_KEY='dzin_home_pie_collapsed', HOME_PIE_KEY_M='dzin_home_pie_collapsed_m', LEGACY=['chervonets_v1','honorar_mvp_v1']; /* старые ключи читаются один раз — данные переезжают сами */
 const FREE_LIMIT=20; /* лимит ручных записей бесплатного тарифа: не настройка пользователя */
 const PRO_PRICE=690, PRO_URL='https://maximkoles.github.io/dzin/about/#pro', PRO_SITE='https://maximkoles.github.io/dzin/about/', SUPPORT_EMAIL='info@max-taplink.ru', SUPPORT_TG='@max_taplink';
-const APP_VERSION='v3.3.11';
+const APP_VERSION='v3.3.12';
 const DEMO_CLIENTS=['Алексей','Мария','Студия «Кедр»','ООО «Вектор»'];
 const WANT_DEMO=/[?&]demo=1(?:&|$)/.test(location.search);
 /* SHA-256 хеши офлайн-ключей Pro: в публичном репозитории только хеши, сами ключи хранятся у автора */
@@ -1468,6 +1468,7 @@ function afterStorageReady(){
   const demoLoaded=maybeLoadDemo();
   if(demoLoaded){persist(); applyTheme(); renderHome(); if(document.getElementById('scr-settings').style.display==='block')renderSettings();}
   scheduleStartOnboarding();
+  try{initActivityPing()}catch(e){}
 }
 async function initStorage(){
   IDB=await openIdb();
@@ -1494,6 +1495,7 @@ async function initStorage(){
     idbPut(IDB,IDB_KEY,{state:S,savedAt:now});
     scheduleStartOnboarding();
   }
+  try{initActivityPing()}catch(e){}
 }
 
 
@@ -3277,6 +3279,67 @@ function initBottomNavSync(){
   window.addEventListener('resize',syncBottomNav);
   window.addEventListener('orientationchange',()=>setTimeout(syncBottomNav,150));
   if(window.visualViewport){try{window.visualViewport.addEventListener('resize',syncBottomNav)}catch(e){}}
+}
+
+/* ── счётчик активных пользователей: анонимный пинг раз в день ──
+   Отправляет только случайный ID установки, дни активности (включая офлайн-дни), версию приложения,
+   платформу, режим (приложение или браузер) и флаги Pro и демо. Записи, суммы, клиенты и комментарии
+   не отправляются. Ошибки сети игнорируются — офлайн приложение работает как обычно.
+   Адрес воркера — в PING_URL; если воркер развёрнут под другим workers.dev-субдоменом, поменяйте эту строку. */
+const PING_URL='https://dzin-ping.maximkoles.workers.dev/ping';
+const PING_ID_KEY='dzin_install_id', PING_DAYS_KEY='dzin_ping_days', PING_SENT_KEY='dzin_ping_sent_day';
+function pingId(){
+  let id=''; try{id=localStorage.getItem(PING_ID_KEY)||''}catch(e){}
+  if(/^[a-z0-9]{16,40}$/.test(id))return id;
+  id='';
+  try{if(window.crypto&&crypto.randomUUID)id=crypto.randomUUID().replace(/-/g,'')}catch(e){}
+  if(!id){const a=new Uint8Array(16); try{crypto.getRandomValues(a); id=Array.prototype.map.call(a,x=>('0'+x.toString(16)).slice(-2)).join('')}catch(e){}}
+  if(!id)id=(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+'00000000').slice(0,32).replace(/[^a-z0-9]/g,'');
+  try{localStorage.setItem(PING_ID_KEY,id)}catch(e){}
+  return id;
+}
+function pingToday(){const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function pingLoadDays(){
+  let a=[]; try{a=JSON.parse(localStorage.getItem(PING_DAYS_KEY)||'[]')}catch(e){}
+  if(!Array.isArray(a))return [];
+  return a.filter(d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+}
+let pingBusy=false;
+function pingActivity(){
+  if(!PING_URL||!httpPage())return;
+  let sent=''; try{sent=localStorage.getItem(PING_SENT_KEY)||''}catch(e){}
+  const today=pingToday();
+  let days=pingLoadDays();
+  if(today!==sent&&days.indexOf(today)<0)days.push(today);
+  if(days.length>31)days=days.slice(-31);
+  try{localStorage.setItem(PING_DAYS_KEY,JSON.stringify(days))}catch(e){}
+  if(!days.length||pingBusy||navigator.onLine===false)return;
+  pingBusy=true;
+  const env=detectEnv();
+  const payload={id:pingId(), days:days, v:APP_VERSION, plat:env.os, mode:isStandalone()?'standalone':'browser', pro:isPro()?1:0, demo:S&&S.demo?1:0};
+  const finish=status=>{
+    pingBusy=false;
+    const ok=status>=200&&status<300;
+    /* 4xx (кроме 408/429) — ошибка запроса, повторять бессмысленно; сеть/5xx — оставляем дни до следующей попытки */
+    const rejected=status>=400&&status<500&&status!==408&&status!==429;
+    if(!ok&&!rejected)return;
+    const left=pingLoadDays().filter(d=>days.indexOf(d)<0);
+    try{if(days.length)localStorage.setItem(PING_SENT_KEY,days[days.length-1]); localStorage.setItem(PING_DAYS_KEY,JSON.stringify(left));}catch(e){}
+    if(ok&&left.length)setTimeout(pingActivity,1500);
+  };
+  try{
+    /* text/plain — «простой» CORS-запрос без preflight: воркер всё равно читает тело как JSON */
+    fetch(PING_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),keepalive:true}).then(r=>finish(r?r.status:0)).catch(()=>finish(0));
+  }catch(e){finish(0)}
+}
+function initActivityPing(){
+  if(!PING_URL||!httpPage())return;
+  pingId();
+  pingActivity();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pingActivity()});
+  window.addEventListener('online',pingActivity);
+  window.addEventListener('pageshow',e=>{if(e.persisted)pingActivity()});
+  setInterval(()=>{if(document.visibilityState==='visible')pingActivity()},15*60*1000);
 }
 
 /* ── компьютерная версия: ширина колонок на главной меняется перетаскиванием разделителя ── */
